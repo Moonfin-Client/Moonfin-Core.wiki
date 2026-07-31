@@ -1,8 +1,8 @@
-# Custom mpv Configuration (Desktop + Android)
+# Custom mpv Configuration (Windows, Linux, and Android)
 
 Moonfin allows power users to fine-tune playback behavior using a custom `mpv.conf` file. This enables advanced options like custom shaders, video scaling algorithms, tone mapping, and more.
 
-This applies to the platforms that play through libmpv. See [Playback and Codecs](Playback-and-Codecs) for which backend each platform uses.
+This applies only to the platforms that actually run libmpv: Windows, Linux, and Android when the mpv playback engine is selected. It doesn't apply to iOS, Apple TV, or macOS, which play through AetherEngine instead. See [Playback and Codecs](Playback-and-Codecs) for which backend each platform uses.
 
 ## Setup
 
@@ -17,7 +17,6 @@ This applies to the platforms that play through libmpv. See [Playback and Codecs
 
 3. **Example File Locations**
    - **Linux**: `~/.config/Moonfin/mpv.conf` or `/home/user/.local/share/Moonfin/mpv.conf`
-   - **macOS**: `~/Library/Application Support/Moonfin/mpv.conf`
    - **Windows**: `C:\Users\YourName\AppData\Local\Moonfin\mpv.conf`
    - **Android**: Keep `mpv.conf` in a normal user folder (for example `Downloads`) and select it via **Custom mpv.conf Path**
 

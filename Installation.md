@@ -14,6 +14,12 @@ Download platform artifacts from the [Releases page](https://github.com/Moonfin-
 | **Web** | served by the Moonbase plugin | Installable PWA, no download needed |
 | **Tizen (Samsung TV)** | build a `.tpk` yourself | Experimental, see below |
 
+Minimum OS versions: Android 6.0, iOS 16.0, tvOS 17.0, macOS 14.0.
+
+## Linux updates
+
+The AppImage supports in-place delta updates via zsync, so an update only downloads what changed. The generic build also works on openSUSE.
+
 ## Arch Linux (AUR)
 
 Install from the AUR using any of these commands:
@@ -34,7 +40,7 @@ Moonfin runs in the browser as an installable PWA served through the [Moonbase s
 
 Tizen is a separate build target driven by the
 [`flutter-tizen`](https://github.com/flutter-tizen/flutter-tizen) wrapper (Samsung
-TVs require the .NET app runner; the platform project lives in `tizen/`). It builds
+TVs require the .NET app runner, and the platform project lives in `tizen/`). It builds
 a signed `.tpk`.
 
 ### Current limitations

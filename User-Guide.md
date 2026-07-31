@@ -19,8 +19,8 @@ Keyboard shortcuts, subtitle downloads, and remote device control. For tuning pl
 - **Up Arrow**: Increase volume
 - **Down Arrow**: Decrease volume
 - **I**: Display stream information overlay (codec, bitrate, resolution, etc.)
-- **Escape**: Exit fullscreen (if in fullscreen); otherwise exit playback
-- **Enter/Space**: Show player controls if hidden; play/pause if controls are visible
+- **Escape**: Exit fullscreen (if in fullscreen), otherwise exit playback
+- **Enter/Space**: Show player controls if hidden, or play/pause if controls are visible
 
 ## Subtitle Downloads
 

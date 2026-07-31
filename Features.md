@@ -5,6 +5,8 @@ The full feature list, section by section. Playback and downloads have their own
 ## Cross-Platform Experience
 - One Flutter codebase spanning phones, tablets, desktop, Android TV, Apple TV, web, and Samsung TV
 - Responsive navigation tuned for touch on mobile, pointer and keyboard on desktop and web, and D-pad and remote on TV
+- Reworked Siri Remote glide navigation on Apple TV
+- Settings search that finds screens and individual settings, shows where each result lives, and jumps straight to it
 - Platform-specific build and release scripts for Android, Android TV, iOS, Apple TV, Linux, macOS, Windows (x64 and ARM64), web, and Tizen (Samsung TV)
 
 ## Ebook & Audiobook Support
@@ -28,6 +30,7 @@ Books and audiobooks download in their **original format** - no transcoding.
 ## Integrated Admin Panel
 - Built-in admin dashboard screens directly in the client
 - Server operations views for settings, users, libraries, logs, devices, and analytics
+- An Identify dialog for admins to match items to the correct metadata
 - Reduced context switching when managing a server from a mobile or desktop client
 
 ## Multi-Server Unified Library
@@ -35,7 +38,13 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Unified library view merges content from all servers - browse, search, and play without switching
 - Libraries display as "Library Name (Server Name)" when multiple servers are active
 - Aggregated Continue Watching, Next Up, and Latest rows pull from every connected server
-- Toggle unified mode on or off per preference; works independently per server type
+- Toggle unified mode on or off per preference. It works independently per server type
+
+## Playlists
+- Every playlist type shows up, including music, audiobook, book, photo, and mixed playlists
+- Group by Type option with per-type filters in the library display settings
+- Chapter markers work when playing from a playlist
+- Playlists can resume where you left off and show watched state on their tracks
 
 ## Featured Media Bar
 - Rotating featured hero content on the home screen with rich backdrop presentation
@@ -56,6 +65,7 @@ Books and audiobooks download in their **original format** - no transcoding.
 ## Discovery with Seerr
 - Optional Seerr discovery rows on the home screen, including Trending, Popular, Upcoming, Recently Added, and Requests
 - Browse by Genres, Studios, and Networks, with request status overlays and media type badges
+- HD and 4K requests can be made independently
 - Seerr navigation and settings hide automatically when a Seerr instance is not configured
 
 ## SyncPlay
@@ -64,9 +74,9 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Built for shared viewing sessions while preserving local playback controls
 
 ## Ratings Integration (MDBList + TMDB)
-- Optional MDBList ratings support with multiple rating sources shown in item details
-- TMDB episode ratings support for episodic content where available
-- Rating display can be customized through settings
+- Optional MDBList ratings support with multiple rating sources shown in item details, including Roger Ebert
+- Episode ratings are routed through TMDB where available
+- Rating display can be customized through settings, with a reset button to restore the defaults
 
 ## Trickplay and Media Segment Controls
 - Trickplay preview support for improved scrubbing and seek navigation
@@ -75,6 +85,7 @@ Books and audiobooks download in their **original format** - no transcoding.
 
 ## Live TV & DVR
 - Built-in Live TV browsing and playback screens
+- Embedded CEA-608/708 closed captions display during Live TV on all platforms
 - Electronic Program Guide (EPG) style scheduling views
 - DVR recordings and schedule management interfaces integrated in-app
 
@@ -86,11 +97,14 @@ Books and audiobooks download in their **original format** - no transcoding.
 ## Advanced Playback Controls
 - Fine-grained subtitle and audio delay adjustment during playback
 - Pre-playback track selection and ongoing track control support
+- Show, hide, and reorder player OSD buttons and details screen action buttons per device type, synced across devices
 - Includes features like still-watching flow support and next-up handling
 
 ## Home Row Customization
 - Reorder and toggle home sections (for example, Continue Watching, Next Up, Latest)
+- A Max Days in Next Up setting controls how far back Next Up reaches
 - Home row preferences are compatible with plugin-backed sync workflows
+- A customization profile reset button restores the defaults
 - Lets users tailor discovery layout to their personal viewing habits
 
 ## Parental Controls & PIN
