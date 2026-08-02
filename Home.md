@@ -12,6 +12,7 @@ For downloads and a quick overview, start with the [README](https://github.com/M
 - **[Retro Games](Retro-Games)** browsing and playing game libraries in-app, cores, controllers, and save states.
 - **[Installation](Installation)** which release file to pick for each of the nine platforms, plus the AUR package and the Tizen toolchain.
 - **[User Guide](User-Guide)** keyboard shortcuts, subtitle downloads, and remote device control.
+- **[Collecting Logs](Collecting-Logs)** capturing a diagnostic report and attaching it to a bug report.
 - **[Custom mpv Configuration](Custom-mpv-Configuration)** tuning playback with your own `mpv.conf`, the allow and block lists, unsafe advanced mode, and SVP on Windows.
 - **[Building from Source](Building-from-Source)** toolchain versions, quick start, and the per-platform build commands.
 - **[Development](Development)** developer notes, contributing guidelines, and the pull request process.
