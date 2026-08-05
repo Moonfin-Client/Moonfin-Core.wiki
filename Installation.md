@@ -10,7 +10,8 @@ Download platform artifacts from the [Releases page](https://github.com/Moonfin-
 | **iOS** | `Moonfin_iOS_v<version>.ipa` | Default workflow output, for self-signing |
 | **Windows** | `Moonfin_Windows_v<version>.exe` | x64 installer, plus a native ARM64 installer |
 | **macOS** | `Moonfin_macOS_v<version>.dmg` | App bundle builds are also supported |
-| **Linux** | `Moonfin_Linux_v<version>.<ext>` | Tarball / AppImage / deb / rpm / snap / flatpak, depending on tools |
+| **Linux (x64)** | `Moonfin_Linux_v<version>.<ext>` | Tarball / AppImage / deb / rpm / snap / flatpak, depending on tools |
+| **Linux (ARM64)** | `Moonfin_LinuxARM64_v<version>.<ext>` | Same formats, built natively for aarch64 |
 | **Web** | served by the Moonbase plugin | Installable PWA, no download needed |
 | **Tizen (Samsung TV)** | build a `.tpk` yourself | Experimental, see below |
 
