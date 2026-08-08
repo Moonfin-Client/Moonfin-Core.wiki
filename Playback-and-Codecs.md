@@ -7,13 +7,31 @@ Moonfin selects the best playback backend for each platform. Android, Windows, L
 | Platform | Backend | Notes |
 |---|---|---|
 | Android, Windows, Linux, Web | media_kit (libmpv) | Broad codec coverage without relying on platform-specific frameworks |
-| Android TV / Google TV | Native Media3 and ExoPlayer | Hardware codec probing, audio passthrough, HDR detection |
+| Android TV / Google TV | Native Media3 and ExoPlayer | Dolby Vision Profile 7 direct play, hardware codec probing, audio passthrough, HDR detection |
 | iOS, Apple TV (tvOS), macOS | AetherEngine (native Apple engine) | Dolby Vision Profile 7 conversion, TrueHD direct play on iOS, HEVC transcodes |
 | Tizen (Samsung TV) | Native AVPlay (`video_player_tizen`) | See the limitations in [Installation](Installation) |
 
 ## AetherEngine on Apple platforms
 
 AetherEngine converts Dolby Vision Profile 7 dual layer to Profile 8.1 in real time via libdovi, so dual layer content keeps Dolby Vision. TrueHD direct plays on iOS, and HEVC transcodes work on Apple platforms.
+
+## Dolby Vision Profile 7 on Android TV
+
+Profile 7 is the Dolby Vision flavor found in UHD Blu-ray remuxes, and no Android client could direct play it because ExoPlayer refuses the profile outright. Moonfin rewrites the Dolby Vision metadata as the stream arrives, so those files direct play and the server does no work. The video is never re-encoded.
+
+What happens depends on the device:
+
+| Device | Result |
+|---|---|
+| Profile 7 decoder, such as an Nvidia Shield | Played untouched |
+| Profile 8 decoder and a Dolby Vision display | Metadata converted to Profile 8.1, real Dolby Vision |
+| Anything else | Metadata stripped, the HDR10 picture underneath plays as plain HEVC |
+
+Dual layer MKV remuxes keep their Dolby Vision data in block additions, which the stock reader discards. Moonfin reads it back out and converts it the same way.
+
+The **Dolby Vision Profile 7 direct play** setting controls this. Auto picks the route for your device, Enabled forces direct play, and Disabled restores the old transcode. An advanced switch always takes the HDR10 path if a converted stream ever looks wrong on your setup.
+
+Playback reports record which route was taken, where the metadata came from, and what the converter produced, so a problem file can be diagnosed from a log alone.
 
 ## Codec support
 
@@ -28,9 +46,15 @@ The libmpv path gives broad codec coverage without relying on platform-specific 
 | **HDR** | Dolby Vision, HDR10+, HDR10, HLG - automatic detection and signaling |
 | **HW Accel** | VA-API, QSV, NVENC, VideoToolbox, V4L2, RKMPP |
 
+The Android TV backend probes the device's own decoders rather than assuming a fixed list, so what direct plays follows the hardware. Formats it can't demux, such as ASF and WMV, are handed back to the server for a remux instead of failing on the device.
+
 ## Audio passthrough
 
-On the TV backends (Android TV via Media3 and Apple TV via AetherEngine), Moonfin also supports bitstream audio passthrough for AC3, EAC3, DTS, DTS-HD, TrueHD, and Atmos to AV receivers, with per-format toggles, alongside Dolby Vision Profile 7 direct play on Android TV.
+On the TV backends (Android TV via Media3 and Apple TV via AetherEngine), Moonfin supports bitstream audio passthrough for AC3, EAC3, DTS, DTS-HD, TrueHD, and Atmos to AV receivers.
+
+Android TV has two modes. **Auto** follows what the hardware probe reports, which suits most setups. **Manual** exposes a toggle per codec for the cases where a device misreports what its receiver accepts. Anything not bitstreamed is decoded in software and sent as PCM, so a track always plays even when passthrough is unavailable.
+
+Because every audio codec Moonfin can decode is advertised to the server, an audio track alone no longer forces a video transcode. When audio does need converting, the video stream is copied rather than re-encoded.
 
 ## Subtitles
 

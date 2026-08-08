@@ -74,6 +74,13 @@ Platform: android
 
 Then one line per entry, in the form `<timestamp> <level> [<category>] <message>`, with any error indented underneath on its own line.
 
+Playback entries carry a lot on their own, which is why a report is worth attaching even when the failure looks obvious:
+
+- The **playback decision** for each item, saying whether it direct played, direct streamed, or transcoded, and what the server gave as its reasons
+- The **audio path**, naming the decoder in use and whether the track was bitstreamed to a receiver or decoded and sent as PCM
+- On Android TV, what the **Dolby Vision** chain did with a Profile 7 file, which route it settled on, where the metadata came from, and what the converter produced
+- **Playback errors** with the underlying cause rather than a bare message, which is usually enough to name the failure without a second round of questions
+
 Reports are written for humans, so have a look before you post one publicly. They can include **your server's address**, device name, library and media titles, and request URLs. They don't include your password. If something in there is sensitive, replace it with `REDACTED` rather than deleting the line, so the surrounding timing still makes sense.
 
 ## Clearing the buffer

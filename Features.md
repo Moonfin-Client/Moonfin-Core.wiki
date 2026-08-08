@@ -33,6 +33,12 @@ Books and audiobooks download in their **original format** - no transcoding.
 - An Identify dialog for admins to match items to the correct metadata
 - Reduced context switching when managing a server from a mobile or desktop client
 
+## Browsing Libraries
+- A local search field finds items inside a library without leaving it
+- Quick Return jumps back to the top, through the back button on a controller or a floating button on desktop and mobile
+- Group By options for Movie and TV libraries, including Decade, Genre, and Parental Rating
+- Libraries can scroll horizontally instead of as a grid
+
 ## Multi-Server Unified Library
 - Connect to multiple Jellyfin and/or Emby servers simultaneously under one UI
 - Unified library view merges content from all servers - browse, search, and play without switching
@@ -53,16 +59,21 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Includes quick-glance metadata like ratings, genres, runtime, and overview
 
 ## Themes and Theme Store
+- OLED Mode renders true black backgrounds for deeper blacks and richer artwork on OLED screens
 - A full theming system with a built-in Theme Store to register, browse, and manage themes
 - An in-browser theme editor for building and previewing themes, with sync back to the server plugin
 - Navbar icon color cycling and a range of bundled themes, including Neon Pulse
 
 ## Cinema Mode and Segment Skipping
-- Cinema Mode pre-rolls and intros play before content and are excluded from progress reporting
+- Cinema Mode pre-rolls and intros play before content and are excluded from progress reporting, for both movies and TV episodes
 - Media segment handling for intros and credits, with skip intro and skip credits controls
+- Skip buttons can hide themselves automatically instead of sitting on screen for the whole segment
 - SponsorBlock integration to skip sponsor and promo segments during trailer playback
 
 ## Discovery with Seerr
+- Seerr lives inside the normal media details screen, with request status, request actions, and Seerr rows alongside everything else
+- Titles that are not in your library open the same details screen, showing the Cast and Seerr tabs
+- Continuing TV series can be requested again as new seasons arrive, and seasons you already have are marked
 - Optional Seerr discovery rows on the home screen, including Trending, Popular, Upcoming, Recently Added, and Requests
 - Browse by Genres, Studios, and Networks, with request status overlays and media type badges
 - HD and 4K requests can be made independently
@@ -93,6 +104,11 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Trailer playback support directly in-app from item detail contexts
 - Uses resilient trailer source resolution for better playback reliability
 - Lets users preview content without leaving the Moonfin experience
+
+## Player Time Labels
+- Six configurable slots around the progress bar, above and below it on the left, center, and right
+- Each slot shows time elapsed, time remaining, the wall clock time the item ends at, or nothing
+- Separate layouts for the video and music players
 
 ## Advanced Playback Controls
 - Fine-grained subtitle and audio delay adjustment during playback
