@@ -22,6 +22,21 @@ Keyboard shortcuts, subtitle downloads, and remote device control. For tuning pl
 - **Escape**: Exit fullscreen (if in fullscreen), otherwise exit playback
 - **Enter/Space**: Show player controls if hidden, or play/pause if controls are visible
 
+### Player (vim style)
+
+The letter keys sit alongside the shortcuts above rather than replacing them, so
+either set works.
+
+- **K**: Play or pause playback
+- **J**: Seek backward, using the same skip length as the Left Arrow
+- **L**: Seek forward, using the same skip length as the Right Arrow
+- **H**: Exit playback
+- **F**: Toggle fullscreen
+- **C**: Turn subtitles off, or put the last track back on. With nothing to put
+  back, the subtitle picker opens
+- **M**: Mute or unmute
+- **,** and **.**: Step the playback speed down or up
+
 ## Subtitle Downloads
 
 Download subtitles directly from the item details screen.
