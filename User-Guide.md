@@ -37,6 +37,19 @@ either set works.
 - **M**: Mute or unmute
 - **,** and **.**: Step the playback speed down or up
 
+## TV On-Screen Keyboard
+
+The keyboard that opens for text fields on TV has a few tools beyond the letter grid:
+
+- **Caret keys** (‹ and ›): move the cursor through the text, so a typo in the middle of a name or URL can be fixed in place instead of deleting back to it. Holding OK keeps the caret walking.
+- **Backspace**: holding OK on the key keeps deleting. On touch screens, a long press clears the whole field.
+- **Paste key** (clipboard icon): inserts the clipboard at the cursor, handy for server addresses or passwords copied from a password manager.
+- **Accents and extra symbols**: keys marked with a small dot in the corner hold more characters. Keep OK held on the key (or long press on touch) to open them, then pick with the direction keys.
+- **Suggestion chips** above the keys offer recent searches on the search screen, previously used usernames at sign in, and known server addresses when adding a server. Passwords never show suggestions.
+- **Number pad**: numeric fields such as PINs and ports get a large phone-style pad.
+- **Layouts**: the letter rows follow the app language, with AZERTY for French and QWERTZ for German, Czech, Slovak, Hungarian, Croatian, and Slovenian.
+- **System keyboard key**: hands the field to the platform keyboard, for voice input or other languages.
+
 ## Subtitle Downloads
 
 Download subtitles directly from the item details screen.
