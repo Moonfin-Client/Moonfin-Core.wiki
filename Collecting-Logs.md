@@ -93,6 +93,24 @@ Turning **Enable diagnostic logging** back off stops collection. It's fine to le
 
 **Administration > Logs** shows your *server's* logs, not the app's. Those are Jellyfin's or Emby's own, they need admin rights, and they are useful for a different class of problem, transcoding decisions in particular. A client report you uploaded with *Send report to server* also lands there, which is why the instructions above point you at that screen to retrieve it.
 
+## Things that look like Moonfin bugs but aren't
+
+Some of what Moonfin shows is passed straight through from another service, so a wrong-looking badge can mean that service is reporting something wrong rather than Moonfin rendering it wrong. Worth ruling these out before capturing a log.
+
+### "4K - Deleted" on something you can actually play
+
+If a title carries a **4K - Deleted** badge but the 4K file is in your library and plays fine, check Seerr before anything else. Moonfin renders the availability Seerr reports, and Seerr tracks HD and 4K as two separate states. A title reported as available in HD and deleted in 4K renders exactly as that badge.
+
+The usual cause is **one physical Radarr added to Seerr twice**, once as the normal server and once as the 4K server with a different quality profile. If the 4K entry loses its `is4k: true` flag, Seerr's scan can't tie the old 4K records back to it, so it returns available for HD and deleted for 4K even though the file is a real 3840 pixel wide copy that plays normally.
+
+To check and fix it:
+
+1. Open Seerr's Radarr and Sonarr settings and confirm the entry you use for 4K is still flagged as a 4K server. The API response for that service should carry `is4k: true`.
+2. If it isn't, set it back and rescan. The title flips to available in HD and unknown in 4K, and the badge disappears.
+3. Seerr recommends against adding the same physical Radarr twice as separate normal and 4K servers. Use two separate Radarr instances if you manage HD and 4K together.
+
+Tracked upstream as [seerr#2953](https://github.com/seerr-team/seerr/issues/2953), with a fix in [seerr#2227](https://github.com/seerr-team/seerr/pull/2227).
+
 ## Filing the issue
 
 Attach the report to a [new issue](https://github.com/Moonfin-Client/Moonfin-Core/issues/new/choose) using the **Bug: Playback** template, and fill in the media details it asks for. The log tells us what the app did, and the media details tell us what it was trying to play. Both together are what makes a playback bug actionable.
