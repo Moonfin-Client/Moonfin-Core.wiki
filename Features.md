@@ -2,6 +2,12 @@
 
 The full feature list, section by section. Playback and downloads have their own pages: [Playback and Codecs](Playback-and-Codecs) and [Downloads](Downloads).
 
+## Setup Wizard
+- A first run wizard after sign in that asks how the app should look, covering the navbar position, the media bar style, the home row style, and the detail screen style
+- Every choice has a live preview built from your own library artwork rather than a description
+- It only asks about things it can't work out on its own, and skips anything you have already chosen
+- The answers are saved as one batch at the end instead of one push per tap
+
 ## Cross-Platform Experience
 - One Flutter codebase spanning phones, tablets, desktop, Android TV, Apple TV, web, and Samsung TV
 - Responsive navigation tuned for touch on mobile, pointer and keyboard on desktop and web, and D-pad and remote on TV
@@ -20,6 +26,8 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Browse and play retro game libraries hosted by the Moonbase server plugin, right inside the app
 - Native libretro playback on Android, desktop, iOS, and Apple TV, with an EmulatorJS web player as a fallback
 - Hardware gamepad, keyboard, on-screen touch, and Siri remote input, plus save states that sync across devices
+- Controller remapping with a capture screen that reads your actual controller, on Android and desktop
+- Arcade support through FBNeo, with the server matching ROMs against pinned FBNeo and MAME data files
 - See [Retro Games](Retro-Games) for setup, cores, and platform support
 
 ## Casting and Session Control
@@ -38,6 +46,8 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Quick Return jumps back to the top, through the back button on a controller or a floating button on desktop and mobile
 - Group By options for Movie and TV libraries, including Decade, Genre, and Parental Rating
 - Libraries can scroll horizontally instead of as a grid
+- Sorts for Date Added, Date Episode Added, Premiere Date, Rating, Runtime, Critic Rating, Community Rating, Last Played, Play Count, Artist, Track Number, Genre, and Folders First, with each library only offering the ones its items can answer
+- Filters for In Progress, Unreleased, Trailers, Extras, Theme Songs, Theme Videos, picture quality, DVD, Blu-ray and ISO sources, year ranges, audio language, and subtitle language, plus a Clear Filters button
 
 ## Multi-Server Unified Library
 - Connect to multiple Jellyfin and/or Emby servers simultaneously under one UI
@@ -54,7 +64,8 @@ Books and audiobooks download in their **original format** - no transcoding.
 
 ## Featured Media Bar
 - Rotating featured hero content on the home screen with rich backdrop presentation
-- Multiple layouts to choose from, including Classic, Bookshelf, Gallery, and Banner
+- Six layouts to choose from: Moonfin, MakD, Bookshelf, Gallery, Banner, and Aya
+- Aya is a rounded hero with the title logo, an ambient background taken from the artwork, expanding focus, and slide transitions
 - Can feature your Collections or trending and library content, with optional in-bar trailer previews
 - Includes quick-glance metadata like ratings, genres, runtime, and overview
 
@@ -68,6 +79,7 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Cinema Mode pre-rolls and intros play before content and are excluded from progress reporting, for both movies and TV episodes
 - Media segment handling for intros and credits, with skip intro and skip credits controls
 - Skip buttons can hide themselves automatically instead of sitting on screen for the whole segment
+- A skip action can be set per media segment type rather than one setting covering all of them
 - SponsorBlock integration to skip sponsor and promo segments during trailer playback
 
 ## Discovery with Seerr
@@ -83,6 +95,13 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Group watch support with synchronized playback across participants
 - SyncPlay entry points are available in app navigation and settings-driven controls
 - Built for shared viewing sessions while preserving local playback controls
+
+## Personal Ratings
+- Rate an item as a like or dislike, out of five stars, or as a score out of ten, and the style you pick is what the rest of the app speaks
+- Your rating shows in the ratings row on the detail screen alongside the other sources
+- Libraries can be sorted by My Rating, which the Moonbase plugin serves since neither server has that sort of its own
+- Libraries can be filtered by liked or disliked
+- A rating set while offline is queued and synced when you reconnect
 
 ## Ratings Integration (MDBList + TMDB)
 - Optional MDBList ratings support with multiple rating sources shown in item details, including Roger Ebert
@@ -127,6 +146,12 @@ Books and audiobooks download in their **original format** - no transcoding.
 - PIN code configuration support for sensitive settings/actions
 - Parental controls include configurable content/rating restrictions
 - Works alongside account and preference-level customization paths
+
+## Diagnostics
+- Crash reports are captured on the device and uploaded to your own server, never anywhere else
+- Reports are written at capture time so a hard kill loses nothing, and they are held until a server that accepts them is reachable
+- A switch in Diagnostics settings stops reports ever leaving the device, while capture itself stays local
+- Playback diagnostics name who declined direct play, the device's video codec capabilities, and the subtitle track mapping
 
 ## Automatic Update Checks
 - Built-in app update checks with configurable cadence behavior

@@ -41,7 +41,9 @@ Moonfin has two emulator backends and picks the right one per system automatical
 ## Cores
 
 - **Android, Windows, and Linux** download cores on demand. Open **Settings > Playback > Emulator Cores** and download the systems you want.
+- **macOS** ships every core in the app bundle, so there is nothing to download.
 - **iOS and Apple TV** ship with a fixed set of six bundled cores and cannot download more, because the App Store forbids downloading executable code.
+- Each core has a **Reset** button next to it. If a setting change stops a core from starting, resetting clears its saved emulator settings so the next load falls back to the defaults.
 
 ## Controls
 
@@ -52,6 +54,8 @@ Input works across every play-capable platform:
 - An on-screen touch pad on phones and tablets
 - The Siri remote on Apple TV
 
+On **Android and desktop** you can remap a controller. The remapping screen reads the actual controller you press, so you bind each RetroPad button by pressing the one you want rather than picking from a list. Android gameplay also runs its input through a dedicated low latency path instead of the app's normal input handling.
+
 ## Save states and downloads
 
 - **Save states** are stored on the server per user and sync between your devices.
@@ -60,8 +64,11 @@ Input works across every play-capable platform:
 
 ## Limitations
 
-- **Web and Samsung TV** can browse but not play.
+- **Web** plays through EmulatorJS only, since a browser has no native core to load.
+- **Linux** plays through the native backend only, because there is no embedded web view for EmulatorJS there.
+- **Samsung TV** can browse but not play.
 - **iOS and Apple TV** are limited to the six bundled cores.
+- **Arcade** runs on FBNeo natively on Android and desktop, and through EmulatorJS on iOS and web. It is deliberately left out of the iOS and Apple TV bundles, because the FBNeo license asks that frontends not redistribute the core, and since Apple TV has no web view there is no arcade path there at all.
 - **N64, PSP, and Nintendo DS** need just-in-time compilation, which is only available on Android and desktop.
 
 `.zip` and `.7z` ROM archives both work: the Moonbase server plugin unpacks them and sends the client the raw ROM, so no archive handling happens on your device.

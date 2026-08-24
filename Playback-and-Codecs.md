@@ -1,13 +1,14 @@
 # Playback and Codecs
 
-Moonfin selects the best playback backend for each platform. Android, Windows, Linux, and web use [media_kit](https://github.com/media-kit/media-kit) (libmpv), Android TV uses a native Media3 and ExoPlayer backend with hardware codec probing and audio passthrough, iOS, Apple TV, and macOS use AetherEngine, a native Apple playback engine, and Samsung TV (Tizen) uses the native AVPlay player. On macOS, media_kit remains only for trailers and theme music.
+Moonfin selects the best playback backend for each platform. All of Android, phones and tablets as well as Android TV, defaults to a native Media3 and ExoPlayer backend with hardware codec probing and audio passthrough, with [media_kit](https://github.com/media-kit/media-kit) (libmpv) still selectable there as the legacy option. Windows, Linux, and web use media_kit, iOS, Apple TV, and macOS use AetherEngine, a native Apple playback engine, and Samsung TV (Tizen) uses the native AVPlay player. On macOS, media_kit remains only for trailers and theme music.
 
 ## Backend by platform
 
 | Platform | Backend | Notes |
 |---|---|---|
-| Android, Windows, Linux, Web | media_kit (libmpv) | Broad codec coverage without relying on platform-specific frameworks |
+| Android phones and tablets | Native Media3 and ExoPlayer (default), media_kit (libmpv) available | Hardware codec probing and HDR detection. Change it under Settings > Playback > Video |
 | Android TV / Google TV | Native Media3 and ExoPlayer | Dolby Vision Profile 7 direct play, hardware codec probing, audio passthrough, HDR detection |
+| Windows, Linux, Web | media_kit (libmpv) | Broad codec coverage without relying on platform-specific frameworks |
 | iOS, Apple TV (tvOS), macOS | AetherEngine (native Apple engine) | Dolby Vision Profile 7 conversion, TrueHD direct play on iOS, HEVC transcodes |
 | Tizen (Samsung TV) | Native AVPlay (`video_player_tizen`) | See the limitations in [Installation](Installation) |
 
@@ -48,6 +49,10 @@ The libmpv path gives broad codec coverage without relying on platform-specific 
 
 The Android TV backend probes the device's own decoders rather than assuming a fixed list, so what direct plays follows the hardware. Formats it can't demux, such as ASF and WMV, are handed back to the server for a remux instead of failing on the device.
 
+## Hardware capability probes
+
+Moonfin asks the device what its display and audio chain actually support rather than assuming a fixed list. On a cold boot those probes can race the HDMI handshake and come back saying the device supports nothing, which forces the server to transcode everything until the app is restarted. The last known good answer is saved and reused on the next launch, and a fresh probe runs when the app resumes. A probe result is only written when it is sound, so the cache can never hold the unenumerated state, and a genuine change like a soundbar being unplugged still lands. Results are keyed to the device build, so a firmware update discards them.
+
 ## Audio passthrough
 
 On the TV backends (Android TV via Media3 and Apple TV via AetherEngine), Moonfin supports bitstream audio passthrough for AC3, EAC3, DTS, DTS-HD, TrueHD, and Atmos to AV receivers.
@@ -59,6 +64,8 @@ Because every audio codec Moonfin can decode is advertised to the server, an aud
 ## Subtitles
 
 Embedded ASS fonts reach the libass renderer on Apple platforms, so styled subtitles render with their intended fonts. Bitmap subtitles like PGS are positioned on the video itself rather than the whole player view. During Live TV, embedded CEA-608/708 closed captions display on all platforms.
+
+HDR content can carry its own subtitle style. What reads well on an SDR picture often blows out on HDR, so the text color, stroke color, background color, size, offset, and weight can all be set separately for HDR playback and are synced through the Moonbase plugin like the SDR ones.
 
 ## Tuning playback
 

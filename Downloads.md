@@ -14,6 +14,14 @@ Media can be downloaded in its **original format** (bit-for-bit copy) or **serve
 
 Books and audiobooks always download in their original format.
 
+## Where downloads work
+
+Downloads are available on phones, tablets, desktop, and Android TV. Other TV platforms have no download backend. On Android TV the item page download actions sit behind an opt in toggle in download settings, since a TV is not where most people expect to be saving files, and removable storage is offered as a destination where the device exposes it.
+
+## Queue and progress
+
+Downloads run through a concurrency queue rather than all starting at once, and anything waiting shows a queued state instead of a stalled bar. A transcoded download also shows the server's own transcode progress and an ETA, read from the transcode job the client itself started, so you can see the server working before a single byte arrives.
+
 ## Folder layout
 
 Downloaded files are organized automatically:
@@ -36,4 +44,4 @@ Books/{BookName}/
 
 ## Offline behavior
 
-Resume position tracking, offline subtitle support, and full playback controls work identically for downloaded content. See [User Guide](User-Guide) for downloading subtitles alongside your media.
+Resume position tracking, offline subtitle support, and full playback controls work identically for downloaded content. Saved episodes group under their series in Saved Media rather than filling the list one at a time. See [User Guide](User-Guide) for downloading subtitles alongside your media.
