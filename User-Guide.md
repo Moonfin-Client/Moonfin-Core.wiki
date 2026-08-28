@@ -62,6 +62,8 @@ Download subtitles directly from the item details screen.
 
 Synchronized subtitle timing is preserved during download. Use your preferred subtitle format (SRT, ASS, VTT, etc.) from your server's available sources.
 
+Each result carries badges under its name saying what it actually is, covering **SDH**, **AI Translated**, **Machine Translated**, and the frame rate it was timed against, so you can tell two similarly named tracks apart before downloading either. Searching and downloading both say so while they run.
+
 ## Remote Device Control
 
 Control other Jellyfin devices on your network directly from Moonfin.

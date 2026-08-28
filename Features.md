@@ -12,6 +12,8 @@ The full feature list, section by section. Playback and downloads have their own
 - One Flutter codebase spanning phones, tablets, desktop, Android TV, Apple TV, web, and Samsung TV
 - Responsive navigation tuned for touch on mobile, pointer and keyboard on desktop and web, and D-pad and remote on TV
 - Reworked Siri Remote glide navigation on Apple TV
+- An optional gamepad navigation mode, off by default, that lets a connected game controller move focus and select items outside of games
+- Play and Resume on the item long press menu, so something can be started without opening it first
 - Settings search that finds screens and individual settings, shows where each result lives, and jumps straight to it
 - Platform-specific build and release scripts for Android, Android TV, iOS, Apple TV, Linux, macOS, Windows (x64 and ARM64), web, and Tizen (Samsung TV)
 
@@ -34,6 +36,13 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Native Google Cast, DLNA, and AirPlay integration paths
 - Playback controls with track selection, delay adjustments, and picture-in-picture support
 - Queue/next-up behavior that works across local and remote playback states
+
+## Messages From Your Server Admin
+- Messages your admin sends through Moonbase arrive in a messages window rather than a dialog that blocks the app
+- An unread badge on the navigation, with a Mark all as read action
+- Markdown is supported, and the order your admin set is kept
+- Links inside a message are held to web addresses before they reach the system launcher
+- The messages button is off by default and turned on under navigation settings
 
 ## Integrated Admin Panel
 - Built-in admin dashboard screens directly in the client
@@ -89,6 +98,7 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Optional Seerr discovery rows on the home screen, including Trending, Popular, Upcoming, Recently Added, and Requests
 - Browse by Genres, Studios, and Networks, with request status overlays and media type badges
 - HD and 4K requests can be made independently
+- Your requests show as a poster grid on desktop and TV, with a progress bar for anything still downloading that reports real byte counts and how much is left
 - Seerr navigation and settings hide automatically when a Seerr instance is not configured
 
 ## SyncPlay
@@ -102,6 +112,7 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Libraries can be sorted by My Rating, which the Moonbase plugin serves since neither server has that sort of its own
 - Libraries can be filtered by liked or disliked
 - A rating set while offline is queued and synced when you reconnect
+- Works on Emby servers as well as Jellyfin
 
 ## Ratings Integration (MDBList + TMDB)
 - Optional MDBList ratings support with multiple rating sources shown in item details, including Roger Ebert
@@ -109,8 +120,11 @@ Books and audiobooks download in their **original format** - no transcoding.
 - Rating display can be customized through settings, with a reset button to restore the defaults
 
 ## Trickplay and Media Segment Controls
-- Trickplay preview support for improved scrubbing and seek navigation
-- Media segment handling for intros, credits, and other detected segments
+- Trickplay previews while scrubbing, shown as a single thumbnail, a filmstrip of the frames either side of where you are, or full screen
+- Preview size, distance from the seekbar, and whether the preview slides along with your scrub position are all configurable, with a live preview in settings you can drag
+- Frames are prefetched so scrubbing stops waiting on the network
+- Works on Emby servers as well as Jellyfin, using the preview images the server already generates
+- Media segment handling for intros, credits, and other detected segments, with a skip action set per segment type
 - Playback controls remain consistent across streaming and offline scenarios
 
 ## Live TV & DVR

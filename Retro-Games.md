@@ -54,7 +54,17 @@ Input works across every play-capable platform:
 - An on-screen touch pad on phones and tablets
 - The Siri remote on Apple TV
 
-On **Android and desktop** you can remap a controller. The remapping screen reads the actual controller you press, so you bind each RetroPad button by pressing the one you want rather than picking from a list. Android gameplay also runs its input through a dedicated low latency path instead of the app's normal input handling.
+On **Android and desktop** you can remap a controller. The remapping screen reads the actual controller you press, so you bind each RetroPad button by pressing the one you want rather than picking from a list. Bindings are one to one, and menus always fall back to the default layout, so a remapped pad can never lock you out of the pause menu. Android gameplay also runs its input through a dedicated low latency path instead of the app's normal input handling.
+
+Analog sticks and triggers work during native gameplay on those platforms, and an infrared or TV remote can play as well, rather than being held back until a real controller shows up.
+
+### Multiple players
+
+Several controllers can play the same game. Each pad is assigned a player port, and a pad that drops and reconnects reclaims the port it had rather than being pushed to the back.
+
+### Controller test panel
+
+The mapping screen has a read-only test panel showing live stick positions and button presses, so you can see exactly what the app is receiving from a pad before binding anything to it. It's the first place to look when a controller behaves oddly.
 
 ## Save states and downloads
 
