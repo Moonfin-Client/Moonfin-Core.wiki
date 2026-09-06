@@ -4,8 +4,8 @@ For pre-built packages instead, see [Installation](Installation).
 
 ## Required toolchain versions
 
-- Flutter SDK: stable channel, 3.41+
-- Dart SDK: 3.11+ (see `environment.sdk` in `pubspec.yaml`)
+- Flutter SDK: stable channel, 3.47+
+- Dart SDK: 3.13+ (see `environment.sdk` in `pubspec.yaml`)
 
 ## Prerequisites
 
