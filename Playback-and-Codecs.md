@@ -1,6 +1,6 @@
 # Playback and Codecs
 
-Moonfin selects the best playback backend for each platform. All of Android, phones and tablets as well as Android TV, defaults to a native Media3 and ExoPlayer backend with hardware codec probing and audio passthrough, with [media_kit](https://github.com/media-kit/media-kit) (libmpv) still selectable there as the legacy option. Windows, Linux, and web use media_kit, iOS, Apple TV, and macOS use AetherEngine, a native Apple playback engine, and Samsung TV (Tizen) uses the native AVPlay player. On macOS, media_kit remains only for trailers and theme music.
+Moonfin selects the best playback backend for each platform. All of Android, phones and tablets as well as Android TV, defaults to a native Media3 and ExoPlayer backend with hardware codec probing and audio passthrough, with [media_kit](https://github.com/media-kit/media-kit) (libmpv) still selectable there as the legacy option. Windows, Linux, and web use media_kit, and iOS, Apple TV, and macOS use AetherEngine, a native Apple playback engine. On macOS, media_kit remains only for trailers and theme music.
 
 ## Backend by platform
 
@@ -10,7 +10,6 @@ Moonfin selects the best playback backend for each platform. All of Android, pho
 | Android TV / Google TV | Native Media3 and ExoPlayer | Dolby Vision Profile 7 direct play, hardware codec probing, audio passthrough, HDR detection |
 | Windows, Linux, Web | media_kit (libmpv) | Broad codec coverage without relying on platform-specific frameworks |
 | iOS, Apple TV (tvOS), macOS | AetherEngine (native Apple engine) | Dolby Vision Profile 7 conversion, TrueHD direct play on iOS, HEVC transcodes |
-| Tizen (Samsung TV) | Native AVPlay (`video_player_tizen`) | See the limitations in [Installation](Installation) |
 
 ## AetherEngine on Apple platforms
 

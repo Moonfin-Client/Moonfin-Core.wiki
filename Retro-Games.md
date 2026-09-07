@@ -27,9 +27,8 @@ During play, hold **Start + Select** (or the equivalent on your input device) to
 | iOS | Yes | Yes |
 | Apple TV (tvOS) | Yes | Yes |
 | Web | Yes | No |
-| Tizen (Samsung TV) | Yes | No |
 
-On web and Samsung TV you can browse a game library but not launch a game.
+On web you can browse a game library but not launch a game.
 
 ### Playback backend
 

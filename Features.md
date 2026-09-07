@@ -15,7 +15,7 @@ The full feature list, section by section. Playback and downloads have their own
 - An optional gamepad navigation mode, off by default, that lets a connected game controller move focus and select items outside of games
 - Play and Resume on the item long press menu, so something can be started without opening it first
 - Settings search that finds screens and individual settings, shows where each result lives, and jumps straight to it
-- Platform-specific build and release scripts for Android, Android TV, iOS, Apple TV, Linux, macOS, Windows (x64 and ARM64), web, and Tizen (Samsung TV)
+- Platform-specific build and release scripts for Android, Android TV, iOS, Apple TV, Linux, macOS, Windows (x64 and ARM64), and web
 
 ## Ebook & Audiobook Support
 **Ebooks** - Read EPUB, MOBI, AZW/AZW3, and PDF directly in-app. Comic archives (CBZ, CBR, CB7, CBT) render with two-page spread on desktop, zoom/pan, and page caching. Reader themes include Light, Dark, and Sepia.

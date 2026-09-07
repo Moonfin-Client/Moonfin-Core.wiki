@@ -70,7 +70,3 @@ flutter build macos --release
 ```powershell
 flutter build windows --release
 ```
-
-## Tizen (Samsung TV)
-
-Tizen needs the `flutter-tizen` wrapper, Tizen Studio, and a signing profile. The full toolchain setup and the `build-tizen.sh` invocation are on [Installation](Installation#tizen-samsung-tv-experimental).
