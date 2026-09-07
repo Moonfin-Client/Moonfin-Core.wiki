@@ -1,95 +1,79 @@
 # User Guide
 
-Keyboard shortcuts, subtitle downloads, and remote device control. For tuning playback with your own `mpv.conf`, see [Custom mpv Configuration](Custom-mpv-Configuration).
+Keyboard shortcuts, the TV keyboard, subtitle downloads, and remote device control. For tuning playback with your own `mpv.conf`, see [Custom mpv Configuration](Custom-mpv-Configuration).
 
 ## Keyboard Shortcuts (Desktop)
 
 ### App-wide
 
-- **Escape**: Navigate back to the previous screen, or return to home if no history remains
-- **Enter/Return**: Activate the currently focused item
-- **F11**: Toggle fullscreen mode
-- **Ctrl+Q**: Quit the application
+| Key | Action |
+|---|---|
+| Escape | Go back, or return to home if there's no history |
+| Enter / Return | Activate the focused item |
+| F11 | Toggle fullscreen |
+| Ctrl+Q | Quit the app |
 
 ### Player
 
-- **Space**: Play or pause playback
-- **Left Arrow**: Seek backward (default 10 seconds)
-- **Right Arrow**: Seek forward (default 30 seconds)
-- **Up Arrow**: Increase volume
-- **Down Arrow**: Decrease volume
-- **I**: Display stream information overlay (codec, bitrate, resolution, etc.)
-- **Escape**: Exit fullscreen (if in fullscreen), otherwise exit playback
-- **Enter/Space**: Show player controls if hidden, or play/pause if controls are visible
-- **K**: Play or pause playback
-- **J**: Seek backward, using the same skip length as the Left Arrow
-- **L**: Seek forward, using the same skip length as the Right Arrow
-- **H**: Exit playback
-- **F**: Toggle fullscreen
-- **C**: Turn subtitles off, or put the last track back on. With nothing to put
-  back, the subtitle picker opens
-- **M**: Mute or unmute
-- **,** and **.**: Step the playback speed down or up
+| Key | Action |
+|---|---|
+| Space or K | Play or pause |
+| Left Arrow or J | Seek backward (default 10 seconds) |
+| Right Arrow or L | Seek forward (default 30 seconds) |
+| Up / Down Arrow | Volume up or down |
+| M | Mute or unmute |
+| F | Toggle fullscreen |
+| C | Subtitles off, or put the last track back on. With nothing to put back, the subtitle picker opens |
+| I | Show the stream information overlay (codec, bitrate, resolution) |
+| , and . | Step the playback speed down or up |
+| H | Exit playback |
+| Escape | Exit fullscreen first, then exit playback |
+| Enter / Space | Show player controls if hidden, or play and pause if visible |
 
 ## TV On-Screen Keyboard
 
 The keyboard that opens for text fields on TV has a few tools beyond the letter grid:
 
-- **Caret keys** (‹ and ›): move the cursor through the text, so a typo in the middle of a name or URL can be fixed in place instead of deleting back to it. Holding OK keeps the caret walking.
-- **Backspace**: holding OK on the key keeps deleting. On touch screens, a long press clears the whole field.
-- **Paste key** (clipboard icon): inserts the clipboard at the cursor, handy for server addresses or passwords copied from a password manager.
-- **Accents and extra symbols**: keys marked with a small dot in the corner hold more characters. Keep OK held on the key (or long press on touch) to open them, then pick with the direction keys.
-- **Suggestion chips** above the keys offer recent searches on the search screen, previously used usernames at sign in, and known server addresses when adding a server. Passwords never show suggestions.
+- **Caret keys** (‹ and ›) move the cursor through the text, so you can fix a typo in place. Holding OK keeps the caret walking.
+- **Backspace**: holding OK keeps deleting. On touch screens, a long press clears the whole field.
+- **Paste key** (clipboard icon) inserts the clipboard at the cursor. Handy for server addresses or passwords copied from a password manager.
+- **Accents and extra symbols**: keys marked with a small dot hold more characters. Hold OK on the key (or long press on touch), then pick with the direction keys.
+- **Suggestion chips** above the keys offer recent searches, previously used usernames at sign-in, and known server addresses. Passwords never show suggestions.
 - **Number pad**: numeric fields such as PINs and ports get a large phone-style pad.
-- **Layouts**: the letter rows follow the app language, with AZERTY for French and QWERTZ for German, Czech, Slovak, Hungarian, Croatian, and Slovenian.
-- **System keyboard key**: hands the field to the platform keyboard, for voice input or other languages.
+- **Layouts** follow the app language, with AZERTY for French and QWERTZ for German, Czech, Slovak, Hungarian, Croatian, and Slovenian.
+- **System keyboard key** hands the field to the platform keyboard, for voice input or other languages.
 
 ## Subtitle Downloads
 
-Download subtitles directly from the item details screen.
+Download subtitles from the item details screen:
 
-1. Open any **Movie** or **Episode** details screen.
-2. In the details area, locate the **Subtitles** section.
-3. Tap or click the **download icon** next to available subtitles.
-4. Subtitles are saved in your downloads folder organized by media type and library structure.
-5. Downloaded subtitles are automatically available for offline playback.
+1. Open any Movie or Episode details screen.
+2. Find the **Subtitles** section in the details area.
+3. Tap or click the **download icon** next to the subtitles you want.
 
-Synchronized subtitle timing is preserved during download. Use your preferred subtitle format (SRT, ASS, VTT, etc.) from your server's available sources.
+Downloaded subtitles are saved with your media and work offline automatically.
 
-Each result carries badges under its name saying what it actually is, covering **SDH**, **AI Translated**, **Machine Translated**, and the frame rate it was timed against, so you can tell two similarly named tracks apart before downloading either. Searching and downloading both say so while they run.
+<details>
+<summary><b>Advanced:</b> telling similar tracks apart</summary>
+
+Each search result carries badges under its name saying what it actually is: **SDH**, **AI Translated**, **Machine Translated**, and the frame rate it was timed against. That lets you tell two similarly named tracks apart before downloading either. Synchronized timing is preserved during download, and you can pick your preferred format (SRT, ASS, VTT) from what your server offers.
+
+</details>
 
 ## Remote Device Control
 
-Control other Jellyfin devices on your network directly from Moonfin.
-
-### How to use
+Control other Jellyfin devices on your network from Moonfin:
 
 1. Tap or click the **user avatar** in the top toolbar.
-2. A dialog menu will appear with account and device options.
-3. Select **Remote Control** from the menu.
-4. A list of available Jellyfin devices on your server will appear, showing:
-   - Device name
-   - Current playback status (if applicable)
-   - Device type icon
+2. Select **Remote Control** from the menu.
+3. Pick a device from the list. Each shows its name, playback status, and a device type icon.
+4. Send it commands: play something on it, pause, stop, change volume, or seek.
 
-5. Select a device to send playback commands:
-   - **Play on Device**: Start playback on the remote device
-   - **Pause**: Pause playback on the remote device
-   - **Stop**: Stop playback on the remote device
-   - **Volume Control**: Adjust device volume if supported
-   - **Seek**: Control playback position
+<details>
+<summary><b>Advanced:</b> what has to be true for this to work</summary>
 
-### Supported device types
+- Works with desktop clients, mobile apps, web players, smart TV apps, and other Jellyfin-compatible players.
+- The target device must be registered with your Jellyfin server, online, and connected to the same server instance.
+- You must have playback permission for the content.
 
-- Desktop clients
-- Mobile apps
-- Web players
-- Smart TV apps
-- Media players (via Jellyfin server compatibility)
-
-### Requirements
-
-- Device must be registered with your Jellyfin server
-- Device must be actively online and connected to the network
-- You must have playback permission for the content
-- Both devices must be connected to the same Jellyfin server instance
+</details>

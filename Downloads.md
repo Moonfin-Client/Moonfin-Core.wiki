@@ -1,30 +1,61 @@
 # Downloads
 
-Media can be downloaded in its **original format** (bit-for-bit copy) or **server-transcoded** to a smaller file before saving. Transcoded downloads use **HEVC (H.265) video + AAC audio in an MP4 container**, which delivers roughly 50% smaller files compared to H.264 at equivalent perceived quality.
+Save movies, shows, music, and books onto your device and play them with no internet connection. You can keep the original file, or let the server shrink it first so it takes less space.
 
-## Quality presets
+## Picking a quality
 
-| Preset | Resolution | Video Bitrate | Audio Bitrate | Est. Size/hr |
-|--------|-----------|---------------|---------------|--------------|
-| Original | Source | Source | Source | Varies |
-| High | 1080p | 4 Mbps | 192 kbps | ~1.8 GB |
-| Medium | 720p | 2 Mbps | 128 kbps | ~950 MB |
-| Low | 480p | 1 Mbps | 96 kbps | ~490 MB |
-| Mobile | 360p | 500 kbps | 64 kbps | ~250 MB |
+**Original** downloads the exact file from your server. It gives the best quality and the biggest file.
+
+The other presets ask the server to convert the file to a smaller one before it downloads:
+
+| Preset | Resolution | Approximate size per hour |
+|--------|-----------|---------------------------|
+| Original | Source | Varies |
+| High | 1080p | ~1.8 GB |
+| Medium | 720p | ~950 MB |
+| Low | 480p | ~490 MB |
+| Mobile | 360p | ~250 MB |
 
 Books and audiobooks always download in their original format.
 
+<details>
+<summary><b>Advanced:</b> what the presets encode</summary>
+
+Transcoded downloads use HEVC (H.265) video and AAC audio in an MP4 container. Compared with H.264, this gives files roughly 50% smaller at the same perceived quality.
+
+| Preset | Video bitrate | Audio bitrate |
+|--------|---------------|---------------|
+| High | 4 Mbps | 192 kbps |
+| Medium | 2 Mbps | 128 kbps |
+| Low | 1 Mbps | 96 kbps |
+| Mobile | 500 kbps | 64 kbps |
+
+</details>
+
 ## Where downloads work
 
-Downloads are available on phones, tablets, desktop, and Android TV. Other TV platforms have no download backend. On Android TV the item page download actions sit behind an opt in toggle in download settings, since a TV is not where most people expect to be saving files, and removable storage is offered as a destination where the device exposes it.
+Downloads work on phones, tablets, desktop, and Android TV. The other TV platforms can't download.
 
-## Queue and progress
+On Android TV, the download buttons are off by default. Turn them on in the download settings. A TV that has removable storage can also save to it.
 
-Downloads run through a concurrency queue rather than all starting at once, and anything waiting shows a queued state instead of a stalled bar. A transcoded download also shows the server's own transcode progress and an ETA, read from the transcode job the client itself started, so you can see the server working before a single byte arrives.
+## Watching a download
 
-## Folder layout
+Downloaded items play with the same controls as streamed ones. Your resume position is tracked, and downloaded subtitles work offline. Saved episodes group under their series in Saved Media.
 
-Downloaded files are organized automatically:
+To download subtitles alongside your media, see the [User Guide](User-Guide).
+
+<details>
+<summary><b>Advanced:</b> the download queue</summary>
+
+Downloads run through a concurrency queue rather than all starting at once. Anything waiting shows a queued state instead of a stalled bar.
+
+A transcoded download also shows the server's own transcode progress and an ETA, read from the transcode job the client started. So you can see the server working before the first byte arrives.
+
+</details>
+
+## Where the files go
+
+Downloads are organized into folders automatically:
 
 ```
 Movies/{Title (Year)}/
@@ -34,14 +65,15 @@ Audiobooks/{Author}/{Collection}/
 Books/{BookName}/
 ```
 
-## Where files are stored
+On desktop you can set a custom download folder in settings.
 
-**Android** downloads are saved under the app's external storage directory (`Android/data/com.moonfin.app/files/Moonfin/`). This uses `getExternalStorageDirectory()`, which provides more space than internal app storage and avoids counting against the device's internal storage quota. If external storage is unavailable, it falls back to the app's internal documents directory.
+<details>
+<summary><b>Advanced:</b> exact storage paths</summary>
 
-**iOS** downloads are saved under the app's Documents directory (`Documents/Moonfin/`). This is the standard sandboxed location iOS provides for user-generated content. Files here are included in iCloud/iTunes backups by default and persist across app updates.
+**Android** saves under the app's external storage directory, `Android/data/org.moonfin.androidtv/files/Moonfin/`. External storage gives more space than internal app storage and doesn't count against the internal storage quota. If external storage isn't available, the app falls back to its internal documents directory.
 
-**Desktop** downloads are saved under the application support directory by default, but you can configure a custom download path in settings.
+**iOS** saves under the app's Documents directory, `Documents/Moonfin/`. This is the standard sandboxed location for user content. Files there are included in iCloud and iTunes backups by default and survive app updates.
 
-## Offline behavior
+**Desktop** saves under the application support directory by default. You can change this in settings.
 
-Resume position tracking, offline subtitle support, and full playback controls work identically for downloaded content. Saved episodes group under their series in Saved Media rather than filling the list one at a time. See [User Guide](User-Guide) for downloading subtitles alongside your media.
+</details>

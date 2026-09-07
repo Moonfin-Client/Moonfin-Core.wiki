@@ -1,6 +1,6 @@
 # Moonfin Wiki
 
-Moonfin is a premium Jellyfin and Emby client for mobile, tablet, desktop, TV, and web, built with Flutter. A single shared codebase powers phones and tablets, Windows, macOS, and Linux, Android TV and Apple TV, and the browser.
+Moonfin is a premium Jellyfin and Emby client for mobile, tablet, desktop, TV, and web, built with Flutter. A single shared codebase powers phones and tablets, Windows, macOS, and Linux, Android TV, Fire TV, and Apple TV, and the browser.
 
 For downloads and a quick overview, start with the [README](https://github.com/Moonfin-Client/Moonfin-Core#readme). This wiki holds the deeper reference material.
 
