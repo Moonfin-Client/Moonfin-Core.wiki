@@ -2,6 +2,13 @@
 
 Moonfin picks the best playback engine for each platform on its own, so most people never need to change anything here. This page explains which engine each platform uses and what plays without transcoding.
 
+## In plain words
+
+- **Direct play** means the file goes to your device exactly as it is. Best quality, no work for the server.
+- **Transcoding** means the server converts the file on the fly because your device can't play some part of it. It needs a strong server, can look softer, and stutters when the server can't keep up.
+- Moonfin direct plays whenever it can. It tells the server everything your device can decode, so a transcode only happens when something really can't be played as is.
+- If playback looks worse than you expect, or the server gets loud when you press play, start with [Common Problems](Common-Problems#video-is-blurry-stutters-or-the-server-gets-loud). The rest of this page is the detail behind those fixes.
+
 ## Backend by platform
 
 | Platform | Backend | Notes |

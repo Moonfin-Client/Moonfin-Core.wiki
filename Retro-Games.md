@@ -4,6 +4,14 @@ Moonfin can browse and play retro game libraries from your server, right inside 
 
 This page covers the client side. The games themselves, their cores, box art, and BIOS files are hosted by the [Moonbase server plugin](https://github.com/Moonfin-Client/Plugin), so set that up first.
 
+## Words you'll see
+
+- **ROM**: the game file itself, one per game. You put these on the server.
+- **Core**: the emulator for one system, for example snes9x runs Super Nintendo games. You need one core per system you want to play.
+- **BIOS**: a firmware file some systems need on top of the core, PlayStation being the common one. It lives on the server next to the games.
+- **Save state**: a snapshot of a game at an exact moment that you can jump back to, separate from the game's own save.
+- **Native emulator and EmulatorJS**: the two engines Moonfin can play through. Native runs inside the app and is faster. EmulatorJS runs in a built-in web page and covers systems the native engine can't on your device.
+
 ## What you need
 
 1. **The Moonbase server plugin** installed on your Jellyfin or Emby server. Without it, no game libraries appear in Moonfin.
@@ -55,6 +63,32 @@ Moonfin has two emulator backends and picks the right one per system automatical
 - **macOS** ships every core in the app bundle, so there is nothing to download.
 - **iOS and Apple TV** ship with a fixed set of six bundled cores and can't download more, because the App Store forbids downloading executable code.
 - Each core has a **Reset** button next to it. If a setting change stops a core from starting, reset it to clear its saved emulator settings.
+
+### Which systems can I play?
+
+The cores below are the ones Moonfin knows about. Android, Windows and Linux list them under Settings > Playback & SyncPlay > **Emulator Cores** and download each on request. macOS ships all of them. iPhone and Apple TV ship the six marked with a tick and can't add more.
+
+| System | Core | iPhone and Apple TV |
+|---|---|---|
+| NES | fceumm | Yes |
+| Super Nintendo | snes9x | Yes |
+| Game Boy and Game Boy Color | gambatte | Yes |
+| Game Boy Advance | mgba | Yes |
+| Sega Genesis / Mega Drive, Master System, Game Gear | genesis_plus_gx | Yes |
+| PlayStation 1 | pcsx_rearmed | Yes |
+| Nintendo 64 | mupen64plus_next | No |
+| PSP | ppsspp | No |
+| Nintendo DS | melonds | No |
+| PC Engine / TurboGrafx-16 | mednafen_pce_fast | No |
+| Atari 2600 | stella | No |
+| Atari 7800 | prosystem | No |
+| Atari Lynx | handy | No |
+| WonderSwan | mednafen_wswan | No |
+| Neo Geo Pocket | mednafen_ngp | No |
+| Virtual Boy | mednafen_vb | No |
+| Arcade | FBNeo | No, see below |
+
+N64, PSP and Nintendo DS need just-in-time compilation, which only Android and desktop allow. The list inside the app is always the current one if this table falls behind.
 
 ## Controls
 

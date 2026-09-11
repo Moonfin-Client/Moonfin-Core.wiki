@@ -2,6 +2,22 @@
 
 Save movies, shows, music, and books onto your device and play them with no internet connection. You can keep the original file, or let the server shrink it first so it takes less space.
 
+## Starting a download
+
+1. Open a movie, episode, album, audiobook or book.
+2. Tap **Download**. A season, series or album has **Download All** instead.
+3. Pick a quality if asked (see the next section), or let the default apply.
+4. Progress shows on the item itself and under **Downloads** in the navigation. You can keep using the app, and downloads carry on in the background.
+
+The default quality and the folder are under Settings > Playback & SyncPlay > **Offline Downloads**.
+
+## Finding, playing and deleting downloads
+
+- Everything you saved is under **Downloads** in the navigation bar. On Android TV that entry appears once you turn on Personalization > Navigation > **Show Downloads Button**.
+- Downloaded items play from there without any connection, with the same controls as streaming. Episodes group under their series.
+- To remove one, open it and tap **Delete Downloaded**, or delete from the Downloads list. Downloaded games have their own list under Playback & SyncPlay > **Downloaded Games**.
+- Uninstalling the app deletes its downloads. On iPhone, offloading the app does too.
+
 ## Picking a quality
 
 **Original** downloads the exact file from your server. It gives the best quality and the biggest file.
