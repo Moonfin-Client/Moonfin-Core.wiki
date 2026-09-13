@@ -10,6 +10,7 @@ New here? Start with **Installation**, then **Getting Started**. The [README](ht
 - **[Getting Started](Getting-Started)** connecting to your server, signing in (including Quick Connect), the setup wizard, and the settings worth a look on day one.
 - **[User Guide](User-Guide)** the player on touch, remote and keyboard, casting, Seerr requests, downloads, themes, home rows, and parental controls.
 - **[Common Problems](Common-Problems)** plain fixes for connection, login, playback, sound, subtitle, download and casting trouble.
+- **[Where Your Data Is Stored](Where-Your-Data-Is-Stored)** what Moonfin keeps on your device, the exact path per platform, and what an uninstall does and doesn't remove.
 - **[Collecting Logs](Collecting-Logs)** capturing a diagnostic report and attaching it to a bug report.
 
 ## Going deeper

@@ -7,6 +7,7 @@
 - [Getting Started](Getting-Started)
 - [User Guide](User-Guide)
 - [Common Problems](Common-Problems)
+- [Where Your Data Is Stored](Where-Your-Data-Is-Stored)
 - [Collecting Logs](Collecting-Logs)
 
 **Going deeper**

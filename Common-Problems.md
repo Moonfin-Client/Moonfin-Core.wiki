@@ -101,6 +101,12 @@ To fix it, open Seerr's Radarr settings and confirm the entry you use for 4K is 
 - Sideloaded iPhone and Apple TV copies have to be signed again with the new file.
 - Your current version is shown under Settings > About.
 
+## Reinstalling still shows my old server and profiles
+
+That data wasn't left behind by accident, and on most platforms an uninstall does remove it. The usual culprits are an Android backup restoring your settings, a desktop uninstaller leaving your configuration folder in place, or on macOS the container under `~/Library/Containers` surviving a drag to the Trash.
+
+[Where Your Data Is Stored](Where-Your-Data-Is-Stored) lists the exact path for every platform and how to clear it properly.
+
 ## Still stuck
 
 1. Follow [Collecting Logs](Collecting-Logs). It takes two minutes and is usually the difference between a fix and a shrug.

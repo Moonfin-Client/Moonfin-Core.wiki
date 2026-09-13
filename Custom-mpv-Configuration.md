@@ -13,9 +13,11 @@ It applies only to the platforms that run libmpv: Windows, Linux, and Android wh
 
 Typical file locations:
 
-- **Linux**: `~/.config/Moonfin/mpv.conf` or `~/.local/share/Moonfin/mpv.conf`
-- **Windows**: `C:\Users\YourName\AppData\Local\Moonfin\mpv.conf`
+- **Linux**: `~/.local/share/org.moonfin.linux/mpv.conf`
+- **Windows**: `C:\Users\YourName\AppData\Roaming\org.moonfin\Moonfin\mpv.conf`
 - **Android**: a normal user folder, selected via **Custom mpv.conf Path**
+
+Those first two are Moonfin's application support folder, which is the directory it checks when no path is set. [Where Your Data Is Stored](Where-Your-Data-Is-Stored) lists it for every platform.
 
 Files over **256 KB** are rejected.
 
