@@ -42,7 +42,7 @@ This button uploads the report to **your own server**, the one you're signed in 
 
 It's worth using in one situation: you administer that server, and you'd rather attach a file than paste a wall of text. Send the report, then open **Administration > Logs**, find the file, and use **Save log file** to write it to disk so you can drag it onto the issue.
 
-The button is disabled when you're on Emby (report upload is a Jellyfin feature), when logging is off, or when no entries have been captured yet. The button's subtitle tells you which.
+The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Jellyfin servers accept one out of the box. Emby has no endpoint for this of its own, so an Emby server needs the Moonfin plugin installed, with **Enable client log upload** left on in its settings. The button's subtitle tells you which of these applies.
 
 </details>
 
