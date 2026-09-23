@@ -4,8 +4,8 @@ How to work on Moonfin and get changes merged. For setting up a build, see [Buil
 
 ## Developer notes
 
-- Use Flutter stable and keep dependencies up to date
-- Validate changes with `flutter analyze` before PRs
+- Use Flutter stable and keep dependencies up to date. Releases are built with the version pinned in `.github/workflows/build.yml`, see [Building from Source](Building-from-Source#toolchain-versions)
+- Validate changes with `flutter analyze` and `flutter test` before PRs
 - Test playback and navigation flows on at least one target platform
 - Prefer small, focused commits for easier review
 
@@ -24,8 +24,10 @@ We welcome contributions to Moonfin.
 1. Fork the repository.
 2. Create a branch (`git checkout -b feature/your-change`).
 3. Implement and test your changes.
-4. Run static checks (`flutter analyze`).
-5. Open a PR with context, screenshots/logs when useful, and test notes.
+4. Run static checks (`flutter analyze`) and the tests (`flutter test`).
+5. Open a PR against `main` with context, screenshots/logs when useful, and test notes.
+
+Every pull request to `main` builds all platforms and runs the analyzer and the test suites in CI. A bot comment on the PR shows how each part went and updates itself with every new commit, so check it before asking for a review.
 
 ## Translations
 

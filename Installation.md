@@ -21,6 +21,8 @@ Once installed, [Getting Started](Getting-Started) walks you through connecting 
 
 Minimum versions: Android 7.0, Fire OS 6, iOS 16.0, tvOS 17.0, macOS 14.0 (Sonoma), Windows 10.
 
+Samsung (Tizen) and LG (webOS) TVs aren't covered by this app. They have their own Moonfin client, from the [Smart-TV](https://github.com/Moonfin-Client/Smart-TV) project.
+
 Both Jellyfin (10.8 or newer) and Emby (4.8 or newer) servers work.
 
 ## Installing a release file yourself
@@ -128,7 +130,7 @@ Moonfin is built for Wayland desktops. If you use an X11 session and something l
 <summary><b>Advanced:</b> Linux notes</summary>
 
 - The AppImage bundles libmpv and updates itself in place through zsync, so an update only downloads what changed.
-- The Flatpak uses the Freedesktop 25.08 runtime (version 50 in Flatpak terms). Flatpak fetches it from Flathub on first install.
+- The Flatpak uses the GNOME 50 runtime (`org.gnome.Platform`), which carries the WebKitGTK the in-app web views need. Flatpak fetches it from Flathub on first install.
 - The generic build also runs on openSUSE.
 - The AUR package `moonfin-bin` repackages the release tarball and is updated automatically on every release.
 

@@ -33,7 +33,11 @@ Moonfin shows any library the plugin reports as a game library. If you have not 
 2. The detail screen shows box art, metadata, and pills for whether a **BIOS** and a **saved state** are present.
 3. Press **Play** to start fresh, **Continue** to resume from your last save state, or **Restart**.
 
-During play, hold **Start + Select** (or the equivalent on your input device) to open the in-game menu: Resume, Save state, Load state, Restart, Fast-forward, per-core Emulator settings, and Exit. Save states and core options are written back to the server when you change them and when you exit, so they follow you to your other devices.
+During play, hold **Start + Select** (or the equivalent on your input device) to open the in-game menu: Resume, Save state, Load state, Restart, Fast-forward, per-core Emulator settings, and Exit. Save states are written back to the server when you change them and when you exit, so they follow you to your other devices. Emulator settings you change from that menu are saved on the server too, but for that game on that device only, because a frame skip or color depth that suits a fast box can make a slower one worse.
+
+If a native core won't start, the error screen offers **Emulator settings** and **Try again** where the core's settings can be read, so a setting that broke it can be changed or reset without launching the game.
+
+On Android, the detail screen of a game that plays through a native core also has a **Hardware rendering** switch, marked experimental. It's on by default and lets cores that draw with the GPU, Nintendo 64 being the main one, render through it. That's what makes N64 playable on a strong box like an Nvidia Shield or a Fire TV Cube. Turning it off only helps if hardware rendering misbehaves on your device, and cores that can only render in hardware won't start without it. The switch applies to every game, not just the one you're looking at.
 
 ## Platform support
 
@@ -43,26 +47,28 @@ During play, hold **Start + Select** (or the equivalent on your input device) to
 | Windows, macOS, Linux | Yes | Yes |
 | iOS | Yes | Yes |
 | Apple TV (tvOS) | Yes | Yes |
-| Web | Yes | No |
+| Web | Yes | Yes, through EmulatorJS |
 
-On web you can browse a game library but not launch a game.
+PSP games in the web app need cross-origin isolation, which the page only gets when the whole web app is isolated. On a Jellyfin server, an admin turns on **Isolate the web app for PSP games** in the Moonbase plugin settings, on the Games tab, and then you reload Moonfin Web. Once it's on, anything cross-origin that was added to the web client has to allow isolation too. The Emby plugin doesn't have this option.
 
 <details>
 <summary><b>Advanced:</b> the two emulator backends</summary>
 
 Moonfin has two emulator backends and picks the right one per system automatically:
 
-- **Native libretro** (default) renders directly in the app for the best performance. Controlled by the **Use native emulator** toggle in Settings > Playback.
+- **Native libretro** (default) renders directly in the app for the best performance. Controlled by the **Native Emulation** toggle in Settings > Playback & SyncPlay, which only shows where both backends exist.
 - **EmulatorJS** runs the game in an embedded web player, served by the Moonbase plugin, for systems the native backend doesn't cover on your platform.
+
+Where a game has more than one way to run, the core button on its detail screen picks which one that game uses, a **Native core** or **EmulatorJS (WebView)**.
 
 </details>
 
 ## Cores
 
-- **Android, Windows, and Linux** download cores on demand. Open **Settings > Playback > Emulator Cores** and download the systems you want.
+- **Android, Windows, and Linux** download cores on demand. Open **Settings > Playback & SyncPlay > Emulator Cores** and download the systems you want.
 - **macOS** ships every core in the app bundle, so there is nothing to download.
 - **iOS and Apple TV** ship with a fixed set of six bundled cores and can't download more, because the App Store forbids downloading executable code.
-- Each core has a **Reset** button next to it. If a setting change stops a core from starting, reset it to clear its saved emulator settings.
+- Each downloaded core has a settings button next to it that opens that system's emulator settings without starting a game. They're what a game on that core starts with until it has settings of its own from the in-game menu. On Android you can change them there before you launch anything. Windows and Linux can't read them yet, but they still get **Reset to defaults**, which clears what was saved.
 
 ### Which systems can I play?
 
@@ -101,6 +107,8 @@ Input works across every play-capable platform:
 
 On Android and desktop you can remap a controller. The remapping screen reads the actual controller you press, so you bind each button by pressing the one you want. A remapped pad can never lock you out of the pause menu, because menus always fall back to the default layout.
 
+Remapped buttons are saved for that game and that controller, so your other games keep their layouts. The reset row on the mapping screen says whether the buttons in use were set up for this game only or for every game, and resetting puts only this game and this controller back on the default layout.
+
 <details>
 <summary><b>Advanced:</b> input details</summary>
 
@@ -121,7 +129,7 @@ On Android and desktop you can remap a controller. The remapping screen reads th
 
 ## Limitations
 
-- **Web** plays through EmulatorJS only, since a browser has no native core to load.
+- **Web** plays through EmulatorJS only, since a browser has no native core to load. PSP needs the isolation setting described under [Platform support](#platform-support).
 - **Linux** plays through the native backend only, because there's no embedded web view for EmulatorJS there.
 - **iOS and Apple TV** are limited to the six bundled cores.
 - **N64, PSP, and Nintendo DS** need just-in-time compilation, which is only available on Android and desktop.

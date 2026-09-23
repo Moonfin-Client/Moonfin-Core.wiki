@@ -29,7 +29,7 @@ Usual reasons and what to do:
 | A quality limit is set | Look for a quality or bitrate limit under Playback & SyncPlay > Video Playback Preferences and raise it |
 | The audio track is something the device can't play | Pick another audio track in the player, or set up passthrough if you have a receiver (next section) |
 | Image-based subtitles (PGS, VobSub) on some platforms | Choose a text subtitle track (SRT) instead, or download one from the item's page |
-| Dolby Vision Profile 7 files on Android TV | Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 direct play**. Auto is the right choice for most devices |
+| Dolby Vision Profile 7 files on Android TV | Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 Direct Play**. Auto is the right choice for most devices |
 | The file format is unusual (WMV, AVI) | The server remuxes these. Nothing to do on the client |
 
 To see what actually happened: on desktop press **I** during playback for the stream information. On any platform, turn on logging (Settings > About > Diagnostics & Logging), play the item again, and the report names who declined direct play and why.
@@ -38,6 +38,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 
 - **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Moonfin normally converts those to something the TV understands. If a film is silent, go to Playback & SyncPlay > Audio Preferences and set **Passthrough** to **Auto** or **Disabled**.
 - **A soundbar or AV receiver over HDMI (Android TV, Apple TV):** set Passthrough to **Auto**. If Auto guesses wrong for your receiver, choose **Manual** and tick only the formats the receiver supports.
+- **Passthrough is silent, crackles or drops out on Android TV:** in Audio Preferences, set **Passthrough output** to **App packer (AudioTrack IEC)**. Some devices pack the bitstream badly, and this has Moonfin do it instead. It shows when the Media3 engine is in use.
 - **Apple TV:** also check the Apple TV's own Settings > Video and Audio > Audio Format.
 - **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's processing, try the TV's game or PC picture mode.
 
@@ -45,14 +46,16 @@ To see what actually happened: on desktop press **I** during playback for the st
 
 - Pick the track in the player: the subtitles button, or **C** on a keyboard. Off means none is selected.
 - Language and when subtitles show by default live under Playback & SyncPlay > **Subtitle Preferences**.
-- Size, font, colour and background are under Subtitle Preferences > **Subtitle Customization**. HDR films can have their own style there.
+- Size, color and background are under Subtitle Preferences > **Subtitle Customization**. HDR films can have their own style there.
+- Subtitles early or late? The subtitle track picker in the player has a **Subtitle Delay** control. On Android it shifts them by up to 5 seconds either way.
 - No suitable track? Open the movie or episode page, find the **Subtitles** section, and tap the download icon. This needs the OpenSubtitles plugin on the server.
 - Subtitles from a file with the same name as the video appear only if the server picked them up. Rescan the library on the server.
 
 ## Dolby Vision or HDR looks green, purple, washed out or too dark
 
-- **Android TV:** set Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 direct play** to Auto. If the colours are still wrong on that one file, set it to Disabled and let the server handle it.
-- Check the TV's HDMI input is set to its enhanced or deep colour mode, and the HDMI cable is rated for 4K HDR.
+- **Android TV:** set Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 Direct Play** to Auto. If the colors are still wrong on that one file, set it to Disabled and let the server handle it.
+- **Windows:** HDR is converted to SDR unless **Native HDR output** is on in Video Playback Preferences, and even then Windows has to have the display in HDR mode. The playback information (**I**) has an **HDR output** line that says what happened. See [Playback and Codecs](Playback-and-Codecs#hdr-on-windows).
+- Check the TV's HDMI input is set to its enhanced or deep color mode, and the HDMI cable is rated for 4K HDR.
 - Some boxes only output HDR when the TV's picture mode allows it. Try another picture mode.
 
 ## Black screen or crash when the app starts
@@ -71,11 +74,13 @@ To see what actually happened: on desktop press **I** during playback for the st
 
 ## Downloads won't start, or disappeared
 
-- On Android TV the download buttons are off until you turn on Personalization > Navigation > **Show Downloads Button**.
-- Check free space, and the folder under Playback & SyncPlay > Offline Downloads > **Download Location**.
-- A download in a smaller quality waits for the server to convert the file first. The Downloads screen shows the server's progress before the first byte arrives.
-- On iPhone, downloads live inside the app. Offloading or deleting the app removes them.
-- Fire TV and Apple TV can't download at all. See [Downloads](Downloads).
+- On Android TV and Fire TV the download buttons are off until you turn on Playback & SyncPlay > Offline Downloads > **Enable offline downloads**.
+- No **Downloads** entry in the navigation? It only appears once something is saved. If it still doesn't show, check Personalization > Navigation > **Show Downloads Button**.
+- **Not enough storage** means the file won't fit in the device's free space, and **Storage limit reached** means it won't fit under your **Storage Limit**. Free up space or raise the limit, and check the folder under Playback & SyncPlay > Offline Downloads > **Download Location**.
+- A download in a smaller quality waits for the server to convert the file first. The **Active Downloads** tab shows the server's progress before the first byte arrives.
+- On iPhone, downloads live inside the app. Deleting the app removes them.
+- Auto-downloads of a smaller quality only run while Moonfin is open. See [Downloads](Downloads#auto-downloading-new-episodes).
+- Apple TV can't download at all. In the web app, a download goes to your browser's own downloads instead. See [Downloads](Downloads).
 
 ## My TV or speaker doesn't show up when casting
 
@@ -87,6 +92,13 @@ To see what actually happened: on desktop press **I** during playback for the st
 
 - Turn on Personalization > General Style > **Gamepad navigation** to move around the app with a controller.
 - For controllers inside games, see [Retro Games](Retro-Games#controls). The mapping screen has a test panel that shows what the app receives.
+
+## A retro game won't start
+
+- If the error screen offers **Emulator settings**, open it and reset or change the setting you changed last, then press **Try again**. The same settings are under Playback & SyncPlay > **Emulator Cores**, next to each core.
+- **Android:** the game's detail screen has an experimental **Hardware rendering** switch. If games stopped starting after it was turned off, turn it back on, because some cores, Nintendo 64 among them, can only render in hardware.
+- Where the detail screen has a core button, switching the game to **EmulatorJS (WebView)** often gets it running.
+- **PSP in the web app** on Jellyfin needs **Isolate the web app for PSP games** turned on in the Moonbase plugin. See [Retro Games](Retro-Games#platform-support).
 
 ## A title shows "4K - Deleted" but the 4K file plays fine
 

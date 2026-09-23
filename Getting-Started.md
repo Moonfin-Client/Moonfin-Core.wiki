@@ -41,15 +41,15 @@ Moonfin stays signed in afterwards. To change that, go to Settings > Account & S
 
 ## Step 3: Answer the setup wizard
 
-Right after the first sign-in Moonfin asks how you want it to look. Every choice shows a live preview built from your own library, so pick whatever looks nice. Nothing here is permanent, it all lives under Settings > Personalization later. Tap **Skip setup** to accept the defaults.
+Right after the first sign-in Moonfin asks how you want it to look. Every choice shows a live preview built from your own library, so pick whatever looks nice. Nothing here is permanent, it all lives under Settings > Personalization later, and Settings > About > **Run setup again** brings the wizard back. Tap **Skip setup** to accept the defaults.
 
 | Question | What it decides |
 |---|---|
 | Where should navigation go? | Left Sidebar, Top Bar or Bottom Bar |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
 | How should your rows look? | Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
-| How should a movie or show look when you open it? | Classic (everything centred) or Modern (cinematic, with tabs) |
-| Pick a look | A colour theme: Moonfin, Glass, Neon Pulse or 8-bit Hero |
+| How should a movie or show look when you open it? | The detail screen style: Classic (everything centered in one stack), Modern (cinematic, with tabs), Spotlight (hero first, with pop-up cards for cast and extras), Nouveau (full screen, with sections stacked instead of tabs) or Minimalist (artwork, one play button and the episodes) |
+| Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero |
 
 It ends with a short tour of what else is in the app.
 
@@ -69,12 +69,13 @@ You don't have to change any of these. They're the ones people most often want.
 | If you... | Look at |
 |---|---|
 | Have an OLED TV or phone | Personalization > General Style > **OLED Mode** |
+| Want bigger text and buttons | Personalization > General Style > **UI Scaling**. It goes from Small up to Extra Large, and **Grandparents** is bigger still |
 | Want different rows on the home screen, or a different order | Personalization > Home Screen > **Home Sections** |
 | Want the skip buttons to jump a different amount | Playback & SyncPlay > Video Playback Preferences > **Skip Forward Length** and **Skip Back Length** |
 | Have a soundbar or AV receiver (Android TV, Apple TV) | Playback & SyncPlay > Audio Preferences > **Passthrough**. Auto is right for most setups |
 | Want bigger or different-looking subtitles | Playback & SyncPlay > Subtitle Preferences > **Subtitle Customization** |
-| Plan to download for offline viewing | Playback & SyncPlay > **Offline Downloads** for quality and location. On Android TV also turn on Personalization > Navigation > **Show Downloads Button** |
-| Share the device with children | Account & Security > **PIN Code** and **Blocked Ratings** |
+| Plan to download for offline viewing | Playback & SyncPlay > **Offline Downloads** for quality and location. On Android TV also turn on **Enable offline downloads** at the top of that screen |
+| Share the device with children | Account & Security > **Kids Mode** and **Blocked Ratings**. See [Parental controls and Kids Mode](User-Guide#parental-controls-and-kids-mode) |
 | Have Seerr on your server | Integrations > **Seerr**, sign in with your Jellyfin account |
 | Use a game controller to move around the menus | Personalization > General Style > **Gamepad navigation** |
 
@@ -86,12 +87,13 @@ Tap your avatar, then **Add Server**, and repeat Steps 1 and 2. Moonfin merges t
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, and the web version of Moonfin.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, anime filler and recap markers, and the web version of Moonfin.
 - **Seerr** (for requesting new movies and shows) is connected in the Moonbase plugin. In Moonfin you then sign in under Integrations > Seerr and get Request buttons on titles you don't have yet.
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
+- **Achievement Badges** need the Achievement Badges plugin on a Jellyfin server. Once it's there, they show up under Settings > Integrations > **Achievement Badges**.
 
 ## What next
 
-- The [User Guide](User-Guide) covers the player controls, casting, requests, and making the app look the way you want.
+- The [User Guide](User-Guide) covers the player controls, Live TV, casting, requests, and making the app look the way you want.
 - [Downloads](Downloads) explains offline viewing.
 - If something doesn't work, [Common Problems](Common-Problems) has the usual fixes.

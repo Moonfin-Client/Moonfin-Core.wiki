@@ -21,12 +21,16 @@ On iOS and Apple TV, deleting the app does remove its data. If it comes back, it
 | Servers and profiles | App settings store | Yes, unless restored from a backup |
 | Settings and preferences | App settings store | Yes, unless restored from a backup |
 | Sign-in tokens | Platform secure storage (keychain or keystore) | Yes, except on macOS |
-| Offline database | `Moonfin/DB/offline.db` in the documents folder | Yes |
+| Kids Mode, blocked ratings and PIN codes | App settings store, kept per user. PINs are saved as a one-way hash, never the digits | Yes, unless restored from a backup |
+| Offline database: the list of downloads and the series you follow for auto-download | `Moonfin/DB/offline.db` in the documents folder | Yes |
 | Downloads | See [Downloads](Downloads) | Yes |
 | Saved store themes, cached images and messages | `themes/`, `images/` and `messages/` beside the downloads | Yes |
 | Logs | Nothing on disk, they're held in memory only | Nothing to remove |
+| Crash reports waiting to be sent | App settings store, three at most | Yes |
 
-Diagnostic logs are never written to a file. They live in a buffer that's thrown away when the app closes, which is why [Collecting Logs](Collecting-Logs) asks you to reproduce a problem before sending a report.
+Diagnostic logs are never written to a file. They live in a buffer that's thrown away when the app closes, which is why [Collecting Logs](Collecting-Logs) asks you to reproduce a problem before sending a report. The one exception is a crash report: it waits in the settings store until your own server takes it, and it's dropped after 14 days or as soon as you turn off **Send crash reports to server**.
+
+Kids Mode and blocked ratings don't sync through the Moonbase plugin, so they only apply on the device where you set them.
 
 ## Exact locations
 

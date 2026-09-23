@@ -4,22 +4,40 @@ The full feature list, section by section. Playback and downloads have their own
 
 ## Setup Wizard
 
-A first-run wizard after sign-in asks how the app should look: the navbar position, the media bar style, the home row style, and the detail screen style.
+A first-run wizard after sign-in asks how the app should look: the navbar position, the media bar style, the home row style, and which of the five detail screen styles to use. It ends with a theme pick and a short tour.
 
 - Every choice shows a live preview built from your own library artwork rather than a description
 - It only asks about things it can't work out on its own, and skips anything you have already chosen
 - The answers are saved as one batch at the end instead of one push per tap
+- Settings > About > Run setup again brings it back with every question
 
 ## Cross-Platform Experience
 
 One Flutter codebase spans phones, tablets, desktop, Android TV, Fire TV, Apple TV, and web.
 
 - Navigation tuned for touch on mobile, pointer and keyboard on desktop and web, and D-pad and remote on TV
-- Reworked Siri Remote glide navigation on Apple TV
+- Reworked Siri Remote glide navigation on Apple TV, with a Touchpad swipe sensitivity setting
+- UI Scaling from Small up to Grandparents, the largest size, for anyone who wants bigger text and buttons
+- A keyboard shortcut list on computers under Settings > About > Keyboard shortcuts. Pressing ? or F1 on any screen, including over a playing video, shows the keys that work there
 - An optional gamepad navigation mode, off by default, so a connected controller can move focus and select items outside of games
 - Play and Resume on the item long-press menu, so something can start without opening it first
 - Settings search that finds screens and individual settings, shows where each result lives, and jumps straight to it
 - Platform-specific build and release scripts for Android, Android TV, iOS, Apple TV, Linux, macOS, Windows (x64 and ARM64), and web
+
+## Detail Screen Styles
+
+Five layouts for the page a title or person opens on, picked in the setup wizard or under Personalization > Details Screen > Details Screen Style.
+
+- **Classic**: the original layout, with everything centered in one stack
+- **Modern**: a responsive cinematic layout with tabs, and the default
+- **Spotlight**: a hero over a full-bleed rotating backdrop, with Play and a few actions up front and the rest behind More Actions. Summary cards take the place of tabs and open pop-up grids. Person pages lead with a filmography still and keep library titles and Seerr titles on separate cards
+- **Nouveau**: full screen, with every section stacked down the page instead of behind tabs
+- **Minimalist**: artwork, one play button and the episodes. Anything it doesn't cover, such as a person or an album, opens in Spotlight
+
+Every style shares a few things:
+
+- A Metadata Row you can reorder and trim, synced through Moonbase, including upcoming episode air dates from Sonarr with TMDB as a fallback
+- Action Buttons on Screen sets how many buttons show before the rest fold into More Actions
 
 ## Ebook & Audiobook Support
 
@@ -37,12 +55,33 @@ Browse and play retro game libraries hosted by the Moonbase server plugin, right
 - Gamepad, keyboard, on-screen touch, and Siri remote input, plus save states that sync across devices
 - Controller remapping with a capture screen that reads your actual controller, on Android and desktop
 - Arcade support through FBNeo, with the server matching ROMs against pinned FBNeo and MAME data files
+- Hardware rendering for native cores on Android, so N64 plays on Shield and Fire TV Cube class devices
+- Emulator settings can be changed before a game launches
 
 ## Casting and Session Control
 
 - Native Google Cast, DLNA, and AirPlay integration
+- Remote Control for other Jellyfin apps on your server
+- Other Jellyfin apps can steer Moonfin in return: pause, seek, volume, mute, and audio and subtitle tracks, plus D-pad navigation on TV and fullscreen on desktop
 - Playback controls with track selection, delay adjustments, and picture-in-picture support
 - Queue and next-up behavior that works across local and remote playback
+
+## Achievement Badges
+
+A native view of the third-party Achievement Badges plugin for Jellyfin, under Settings > Integrations > Achievement Badges. The entry appears once the server answers, and Emby servers don't have it. Moonbase isn't involved.
+
+- Your rank, a badge showcase, and badge pages with progress and suggested titles to watch
+- Daily and weekly quests, each with one reroll
+- A score bank, power-ups (XP Boost, Double Credit, Streak Freeze), and a shop for avatars and rank titles
+- Stats, a leaderboard, a recap, library completion, and an activity feed
+
+## Anime Markers
+
+When your server admin turns them on in the Moonbase plugin, anime episodes and seasons carry small markers.
+
+- Filler, Recap, Mixed, Manga Canon and Anime Canon, so you can tell which episodes move the story along
+- Subbed, Dubbed or Subbed/Dubbed, going by the audio tracks in the file
+- They show on episode and season cards, on the detail screen, and on the Next Up card in the player
 
 ## Messages From Your Server Admin
 
@@ -107,6 +146,13 @@ Rotating featured content on the home screen with rich backdrop presentation.
 - An in-browser theme editor for building and previewing themes, with sync back to the server plugin
 - Navbar icon color cycling and a range of bundled themes, including Neon Pulse
 
+## Loading Animations and Screensaver
+
+- A custom loading animation under Personalization > Loading Animation: the Moonfin logo, a spinner, the runner, or moon phases, in one of nine spots or bouncing around the screen, with its own size, speed and optional text
+- Skeleton placeholders while content loads
+- Animation Speed settings under General Style for page transitions, navigation and Modern card transitions, on desktop and TV
+- A screensaver on TV with grouped settings and a live preview. It shows library art filtered by content type, library, collection, genre and age rating, or a black or gradient backdrop (Moonfin, Calm, Neon Pulse, Aurora), with an optional Moonfin logo, clock or runner that has its own speed, position and size. Its settings sync through Moonbase
+
 ## Cinema Mode and Segment Skipping
 
 - Cinema Mode pre-rolls and intros play before movies and TV episodes, and are excluded from progress reporting
@@ -123,6 +169,8 @@ Seerr lives inside the normal media details screen, so requesting something new 
 - Optional Seerr discovery rows on the home screen: Trending, Popular, Upcoming, Recently Added, and Requests
 - Browse by Genres, Studios, and Networks, with request status overlays and media type badges
 - HD and 4K requests can be made independently
+- Collection pages can list the titles you don't have yet, each with a badge that opens its request page, when Show Missing Collection Items is on
+- Season tiles show their Seerr availability, when Show Seerr Availability Badges is on
 - Your requests show as a poster grid on desktop and TV, with a progress bar for anything still downloading that reports real byte counts
 - Seerr navigation and settings hide automatically when a Seerr instance isn't configured
 
@@ -151,13 +199,18 @@ Trickplay previews show while scrubbing, as a single thumbnail, a filmstrip of t
 
 - Preview size, distance from the seekbar, and whether the preview slides along with your scrub are all configurable, with a live preview in settings you can drag
 - Frames are prefetched so scrubbing stops waiting on the network
+- Pause While Scrubbing decides whether seeking pauses playback or keeps it running
 - Works on Emby servers as well as Jellyfin, using the preview images the server already generates
 
 ## Live TV & DVR
 
 - Built-in Live TV browsing and playback
 - Embedded CEA-608/708 closed captions during Live TV on all platforms
-- An EPG-style program guide
+- An EPG-style program guide that fits more channels on screen, fades programs that have ended, marks programs that started before the visible window, and shows program artwork, episode titles and numbering
+- Category filters (Movies, Series, Sports, News, Kids, Premiere, Favorites) that cover the whole lineup
+- The guide opens on the channel you watched last, and Rewind and Fast forward page through it on a TV remote
+- A quick channel changer on TV: press Up during live playback, or pick Channels next to Guide, for a strip of channel cards in guide order that wraps around
+- An optional Live TV button in the navigation, off by default
 - DVR recordings and schedule management in-app
 
 ## In-App Trailer Previews
@@ -166,7 +219,7 @@ Play trailers right in the app from the detail screen, with resilient trailer so
 
 ## Player Time Labels
 
-Six configurable slots around the progress bar, above and below it on the left, center, and right. Each slot shows time elapsed, time remaining, the wall clock time the item ends at, or nothing. The video and music players have separate layouts.
+Six configurable slots around the progress bar, above and below it on the left, center, and right. Each slot shows time elapsed, total duration, time remaining, the wall clock time the item ends at, the current time, or nothing. The video and music players have separate layouts.
 
 ## Advanced Playback Controls
 
@@ -174,18 +227,49 @@ Six configurable slots around the progress bar, above and below it on the left, 
 - Pre-playback track selection and ongoing track control
 - Show, hide, and reorder player OSD buttons and details screen action buttons per device type, synced across devices
 - Still-watching flow and next-up handling
+- Crop black bars finds letterbox bars encoded into the picture, crops them and fills the screen, on Windows, Linux and Android
+- Native HDR output on Windows sends HDR video to the display untouched when the display is already in HDR mode and the title is HDR
+- A Passthrough output choice on Android TV between the system packer and the app's own, for receivers where passthrough is silent or glitchy
+- Fifteen subtitle colors for the text, its outline and the background, with a separate style for HDR
+- Chapter Marks, off by default, mark where each chapter starts on the seek bar
 
 ## Home Row Customization
 
 - Reorder and toggle home sections, for example Continue Watching, Next Up, and Latest
-- A Max Days in Next Up setting controls how far back Next Up reaches
+- A Max days in Next Up setting controls how far back Next Up reaches
 - Home row preferences sync through the plugin
 - A reset button restores the defaults
 
 ## Parental Controls & PIN
 
 - PIN code protection for sensitive settings and actions
-- Configurable content and rating restrictions
+- Blocked Ratings work as a ceiling: blocking a rating blocks everything stronger too, and ratings Moonfin can't rank sit in their own list and only block themselves
+- Blocked titles are hidden everywhere, including search, suggestions, favorites, libraries, folders, the media bar and multi-server rows, and they won't open or play. Episodes go by their series rating
+- Blocked ratings are stored per server and per user
+
+### Kids Mode
+
+Kids Mode strips the app back to what a child needs and locks the way out behind its own PIN, set fresh each time from Settings > Account & Security > Kids Mode.
+
+- Settings collapse to a single Exit Kids Mode entry, and admin, Seerr, Live TV, SyncPlay and the libraries menu leave the navigation
+- Home keeps library tiles, the latest additions, and a combined Continue Watching and Next Up row, and search drops the Seerr tab
+- Detail screens use Minimalist, without ratings, the description, technical details, or admin, download, delete and request buttons. Trailers stay in the app
+- Links into admin, Seerr or Live TV land back on Home
+- Wrong PINs cost a growing wait after five tries, up to 15 minutes
+- It's off by default and doesn't sync to other devices
+
+See [Parental controls and Kids Mode](User-Guide#parental-controls-and-kids-mode) for the how-to.
+
+## Offline Downloads
+
+The full details are on [Downloads](Downloads).
+
+- Auto-download for series you follow, keeping a set number of unwatched episodes and removing watched ones after a delay you choose. It checks when Moonfin connects or comes back to the front, when the server adds episodes, when you tap Check now, and in the background on iOS and Android
+- A Downloads home with an Active Downloads tab, a screen per show, a storage strip, search, and sorting by size, name or date added
+- Series, seasons and collections can download just what you haven't watched
+- Original quality downloads show their transfer rate and time left
+- A download that won't fit is refused before it starts
+- The Downloads button in the navigation only appears once something is saved
 
 ## Diagnostics
 

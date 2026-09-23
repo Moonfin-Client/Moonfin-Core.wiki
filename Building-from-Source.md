@@ -16,6 +16,8 @@ If you only want one platform, read **Step 1** and **Step 2**, then jump to that
 | Linux | Linux, x86_64 or aarch64 |
 | Web | Any of the above |
 
+Samsung (Tizen) and LG (webOS) TVs aren't built from this repo. Those TVs run the separate [Smart-TV](https://github.com/Moonfin-Client/Smart-TV) client.
+
 ## Toolchain versions
 
 These are the versions the official releases are built with. They come from `.github/workflows/build.yml`, `pubspec.yaml` and the Android Gradle files. Newer stable versions normally work, older ones often do not.
@@ -25,7 +27,7 @@ These are the versions the official releases are built with. They come from `.gi
 | Flutter | **3.47.2** stable (3.47.0 is the minimum in `pubspec.yaml`) | Everything |
 | Dart | 3.13 (ships inside Flutter, nothing to install) | Everything |
 | Xcode | **26.3** (Flutter itself accepts 15 and recommends 16 or newer) | iOS, macOS, tvOS |
-| CocoaPods | 1.16.2 or newer | iOS, macOS, tvOS |
+| CocoaPods | 1.16.2 or newer | iOS, macOS, tvOS. Swift packages resolve through Xcode, nothing extra to install |
 | flutter-tvos toolchain | tag **v3.47.2-tvos.1.10.0** | tvOS |
 | JDK | 17 (Temurin). Gradle 8.14 also accepts 18 to 24 | Android |
 | Android Studio | Current stable. Narwhal 3 Feature Drop (2025.1.3) or newer opens the project without an AGP warning | Android (easiest way to get the SDK) |
@@ -68,7 +70,7 @@ cd Moonfin-Core
 flutter pub get
 ```
 
-`flutter pub get` downloads every Dart package, including a few forks that live on GitHub (listed under `dependency_overrides` in `pubspec.yaml`). Nothing needs patching by hand. The `patches/` folder is only the record of what those forks change.
+`flutter pub get` downloads every Dart package, including a few forks that live on GitHub (listed under `dependency_overrides` in `pubspec.yaml`). Nothing needs patching by hand. The comment above each override in `pubspec.yaml` says what the fork changes.
 
 It needs internet, and so does the first build on most platforms, since several plugins download prebuilt pieces while they compile.
 
@@ -276,6 +278,7 @@ There is no Firebase on macOS, so there is no plist to add. The retro game cores
 | `NOTARYTOOL_PROFILE` | Keychain profile created with `xcrun notarytool store-credentials`. Set it to notarize the DMG |
 | `TEAM_ID` | Your team id, needed for the PKG |
 | `BUILD_APPSTORE_PKG` | `0` skips the PKG |
+| `EXPORT_DESTINATION` | `export` (the default) writes the PKG to disk, `upload` sends it straight to App Store Connect instead |
 | `BUILD_DMG_GITHUB` | `0` skips the DMG |
 | `FETCH_CORES` | `0` skips the core download |
 | `CLEAN_FLUTTER` | `1` runs `flutter clean` first |
@@ -292,7 +295,7 @@ Needs a Mac, Apple silicon recommended. Regular Flutter cannot build for Apple T
 #### What to install
 
 1. Xcode as described under iOS, plus the tvOS platform: Xcode > Settings > Components > tvOS, or `xcodebuild -downloadPlatform tvOS`. Add a tvOS simulator runtime while you are there.
-2. CocoaPods as described under iOS. It also brings the `xcodeproj` Ruby gem that the wiring scripts use. Python 3 comes with the Xcode command line tools, check with `python3 --version`.
+2. CocoaPods as described under iOS. Most tvOS plugins come in through Swift Package Manager, which is part of Xcode, but CocoaPods still installs the rest, and it brings the `xcodeproj` Ruby gem that the wiring scripts use. Python 3 comes with the Xcode command line tools, check with `python3 --version`.
 3. The toolchain, at the exact tag the releases use (`FLUTTER_TVOS_REF` at the top of `.github/workflows/build.yml`):
 
 ```bash
@@ -333,10 +336,17 @@ flutter-tvos run -d <apple tv> --release --dart-define=MOONFIN_TVOS=true
 
 #### Two rules that save hours
 
-- **Use `flutter-tvos`, not `flutter`, while working on tvOS.** Plain `flutter pub get`, `flutter analyze` or any `flutter build` rewrites `.flutter-plugins-dependencies` without the tvOS entries, and the next `pod install` then silently drops every tvOS plugin. A build made that way cannot even store a login. The `tvos/Podfile` runs `tvos/scripts/restore_tvos_plugins.py` to repair this, and you can run it by hand before `cd tvos && pod install`.
+- **Use `flutter-tvos`, not `flutter`, while working on tvOS.** Plain `flutter pub get`, `flutter analyze` or any `flutter build` rewrites `.flutter-plugins-dependencies` without the tvOS entries, and a build made from that loses its tvOS plugins. It cannot even store a login. The `tvos/Podfile` runs `tvos/scripts/restore_tvos_plugins.py` to put the entries back and stops with an error if it can't, and you can run it by hand before `cd tvos && pod install`.
 - **The engine framework is not in git.** `tvos/Flutter/Flutter.framework` is ignored, and `flutter-tvos precache` leaves the simulator slice there. Run `use_engine_slice.sh` every time you switch between simulator and device.
 
 The tvOS game cores are committed under `tvos/Frameworks/Cores/`, so unlike iOS there is nothing to fetch.
+
+<details>
+<summary><b>Advanced:</b> how the tvOS plugins are linked</summary>
+
+The tvOS project uses Swift Package Manager for every plugin that ships a `Package.swift`, which today is `flutter_tvos`, `path_provider_tvos`, `shared_preferences_tvos` and `flutter_secure_storage_tvos`. `flutter-tvos` generates them into `FlutterGeneratedPluginSwiftPackage` under `tvos/Flutter/ephemeral/Packages/`, and `tvos/Runner.xcodeproj` references that package. The Podfile skips any plugin with a `Package.swift` so nothing is linked twice, which leaves CocoaPods installing only the plugins without one, currently just `sqflite_tvos`. AetherEngine and libass come in as Swift packages as well.
+
+</details>
 
 <details>
 <summary><b>Advanced:</b> the unsigned tvOS IPA and the core scripts</summary>
@@ -509,7 +519,7 @@ Extra tools per format. A missing tool skips that format with a message instead 
 | AppImage | `appimagetool` on PATH, `zsync` for the embedded update info, `patchelf`, and `libfuse2` to run the result |
 | deb | `dpkg-deb` |
 | rpm | `rpm` / `rpmbuild` |
-| Flatpak | `flatpak` and `flatpak-builder`. The script installs the Freedesktop runtime from Flathub into your user installation |
+| Flatpak | `flatpak` and `flatpak-builder`. The script installs the GNOME 50 runtime and SDK from Flathub into your user installation |
 | Snap | `snapcraft`, Ubuntu only. The base is picked from your Ubuntu release |
 | tarball | Nothing extra |
 
@@ -546,6 +556,8 @@ flutter test
 - Translations: edit `lib/l10n/app_en.arb` only, then run `flutter gen-l10n`. Every other language comes from Weblate, see [Development](Development).
 - Try the change on at least one real platform.
 
+CI runs the same checks on every pull request, for the app and for several of the packages under `packages/`, such as `server_core`, `server_jellyfin` and `server_emby`. Only analyzer errors fail it, since the tree carries some long-standing infos and warnings. Every failing test does.
+
 ## Advanced reference
 
 ### Build flags
@@ -568,11 +580,11 @@ Everything below is passed as `--dart-define=NAME=value`. A local build can leav
 
 ### Vendored packages and patches
 
-`dependency_overrides` in `pubspec.yaml` swaps a few packages for forks: `media_kit_libs_windows_video` and `background_downloader` come from GitHub, `media_kit_libs_android_video`, `flutter_inappwebview_windows` and `gamepads_linux` live under `packages/`. The `patches/` folder holds the diff of each fork against its upstream version, so the change can be re-applied after an upgrade. `flutter pub get` handles all of it, there is nothing to run by hand.
+`dependency_overrides` in `pubspec.yaml` swaps a few packages for forks: `media_kit_video`, `media_kit_libs_windows_video` and `background_downloader` come from GitHub at pinned commits, while `media_kit_libs_android_video` (as `media_kit_libs_android_video_full`), `flutter_inappwebview_windows` and `gamepads_linux` live under `packages/`. The rest of that block pins versions. The comment above each fork says what it changes and when it can go, and the vendored packages carry their reasoning inline at the changed code, so on an upgrade you re-vendor the matching release and diff those files against it. `flutter pub get` handles all of it, there is nothing to run by hand.
 
 ### CI as the reference recipe
 
-`.github/workflows/build.yml` builds every platform on every tag and pull request. `FLUTTER_VERSION` and `FLUTTER_TVOS_REF` at the top are the versions to match. When a build works there and not on your machine, diff your setup against that job.
+`.github/workflows/build.yml` builds every platform on every release tag and on every pull request to `main`. `FLUTTER_VERSION` and `FLUTTER_TVOS_REF` at the top are the versions to match. When a build works there and not on your machine, diff your setup against that job.
 
 | Job | Runner |
 |---|---|
@@ -580,10 +592,13 @@ Everything below is passed as `--dart-define=NAME=value`. A local build can leav
 | ios, macos, tvos | macos-26 with Xcode 26.3 |
 | windows, windows-arm64 | windows-latest, windows-11-arm |
 | linux | ubuntu-24.04 (x64), ubuntu-22.04-arm (ARM64) |
+| tests | ubuntu-latest, runs the analyzer and every test suite |
+
+On a pull request, a bot comment lists how each platform build and the tests went, and it's rewritten in place on every new commit.
 
 ### Signing on CI
 
-Android uses the keystore files described above, fed from repository secrets. iOS, macOS and tvOS go through `.github/actions/apple-signing` with a distribution certificate and an App Store Connect API key. Windows installers are signed through SignPath after the build.
+Android uses the keystore files described above, fed from repository secrets. iOS, macOS and tvOS go through `.github/actions/apple-signing` with a distribution certificate and an App Store Connect API key. Windows installers are signed through SignPath after the build. A manual run of the workflow can send the Apple builds to TestFlight instead of keeping them as artifacts, and then skips every other platform.
 
 ## Troubleshooting
 

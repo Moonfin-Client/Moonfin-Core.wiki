@@ -42,14 +42,21 @@ This button uploads the report to **your own server**, the one you're signed in 
 
 It's worth using in one situation: you administer that server, and you'd rather attach a file than paste a wall of text. Send the report, then open **Administration > Logs**, find the file, and use **Save log file** to write it to disk so you can drag it onto the issue.
 
-The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Jellyfin servers accept one out of the box. Emby has no endpoint for this of its own, so an Emby server needs the Moonfin plugin installed, with **Enable client log upload** left on in its settings. The button's subtitle tells you which of these applies.
+The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Jellyfin servers accept one out of the box. Emby has no endpoint for this of its own, so an Emby server needs the Moonfin plugin installed, with **Enable client log upload** left on in its settings. The button's subtitle tells you which of these applies. On Emby the report lands in the server's log folder, the same as on Jellyfin.
+
+</details>
+
+<details>
+<summary><b>Advanced:</b> crash reports</summary>
+
+When the app hits an error it can't recover from, it saves a short report even with diagnostic logging off: the error itself, plus the last few hundred entries before it if logging was on. **Send crash reports to server**, on the same screen and on by default, sends it to **your own server** the next time the app connects, the same way as Send report to server, so it needs a Jellyfin server or an Emby server with the plugin. Nothing goes anywhere else. At most three reports wait at a time and they're dropped after 14 days. Turning the switch off discards any that haven't been sent.
 
 </details>
 
 <details>
 <summary><b>Advanced:</b> filtering and clearing</summary>
 
-- Under **Recent logs**, the **Filter** control limits the list to one category: General, Media, Seerr login, Network, Authentication, Playback, or Sync. The filter only changes what you see on screen. **Copy all logs** and **Send report to server** always send the complete report, which is what we want, so please don't trim it by hand.
+- Under **Recent logs**, the **Filter** control limits the list to one category: General, Media, Seerr login, Network, Authentication, Playback, Sync, or Artwork. The filter only changes what you see on screen. **Copy all logs** and **Send report to server** always send the complete report, which is what we want, so please don't trim it by hand.
 - **Clear captured logs** discards everything currently held. Useful for a clean report containing only one reproduction: clear, reproduce, send.
 - It's fine to leave logging on while chasing an intermittent problem, though the buffer still doesn't survive a restart.
 
@@ -59,7 +66,7 @@ The button is disabled when logging is off, when no entries have been captured y
 
 Every report starts with a short header (app version, device, platform, entry count), then one line per entry in the form `<timestamp> <level> [<category>] <message>`.
 
-Reports are written for humans, so have a look before you post one publicly. They can include **your server's address**, device name, library and media titles, and request URLs. They don't include your password. If something is sensitive, replace it with `REDACTED` rather than deleting the line, so the surrounding timing still makes sense.
+Reports are written for humans, so have a look before you post one publicly. Moonfin blanks out what it recognizes as private before an entry is stored: server addresses in URLs and error messages, IP addresses, and access tokens, API keys and authorization values in logged URLs all come out as `[REDACTED]`. The name of a credential stays, so the report still shows that one was sent. What's left can include your device name, library and media titles, and request paths. Reports never include your password. If you spot something sensitive that slipped through, replace it with `REDACTED` rather than deleting the line, so the surrounding timing still makes sense.
 
 <details>
 <summary><b>Advanced:</b> what the playback entries record</summary>
@@ -70,6 +77,7 @@ Playback entries carry a lot on their own, which is why a report is worth attach
 - The **audio path**: the decoder in use, and whether the track was bitstreamed to a receiver or decoded and sent as PCM
 - On Android TV, what the **Dolby Vision** chain did with a Profile 7 file: which route it settled on, where the metadata came from, and what the converter produced
 - **Playback errors** with the underlying cause rather than a bare message
+- The **network calls** to the server, on Jellyfin and Emby alike, and on Android the Media3 player's own HLS streaming requests
 
 </details>
 

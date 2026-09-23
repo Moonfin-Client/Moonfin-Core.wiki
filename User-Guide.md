@@ -1,6 +1,6 @@
 # User Guide
 
-How to use Moonfin day to day: the player on touch, remote and keyboard, casting, requests, downloads, and making the app look the way you want. For the first-time setup see [Getting Started](Getting-Started).
+How to use Moonfin day to day: the player on touch, remote and keyboard, Live TV, casting, requests, downloads, Kids Mode, and making the app look the way you want. For the first-time setup see [Getting Started](Getting-Started).
 
 Every setting mentioned here can also be found by typing its name into the search box at the top of Settings.
 
@@ -38,27 +38,29 @@ The skip amounts are under Playback & SyncPlay > Video Playback Preferences > **
 | Key | Action |
 |---|---|
 | Space or K | Play or pause |
-| Left Arrow or J | Skip back (default 10 seconds) |
-| Right Arrow or L | Skip forward (default 30 seconds) |
+| Left Arrow or J | Skip back (default 10 seconds). Hold for bigger jumps |
+| Right Arrow or L | Skip forward (default 30 seconds). Hold for bigger jumps |
 | Up / Down Arrow | Volume up or down |
 | M | Mute or unmute |
 | F | Toggle fullscreen |
 | C | Subtitles off, or put the last track back on. With nothing to put back, the subtitle picker opens |
 | I | Show the stream information overlay (codec, bitrate, resolution) |
-| Shift+I | mpv statistics, on Windows and Linux |
+| Shift+I | mpv statistics, on Windows |
 | , and . | Step the playback speed down or up |
 | H | Exit playback |
 | Escape | Exit fullscreen first, then exit playback |
-| Enter / Space | Show player controls if hidden, or play and pause if visible |
+| Enter | Show player controls if hidden, or play and pause if visible |
+| Media keys | Play and pause, stop, next or previous item, and rewind or fast forward by the skip length |
+| ? or F1 | Show the keyboard shortcuts without leaving the player |
 
-App-wide: **Escape** goes back (or home when there's nothing to go back to), **Enter** activates the focused item, **F11** toggles fullscreen, **Ctrl+Q** quits.
+App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to go back to), **Enter** activates the focused item, **F11** or **Alt+Enter** toggles fullscreen, **Ctrl+Q** quits, and **?** or **F1** lists the shortcuts that work on the screen you're on. On a computer the full list, including the book and comic reader keys, is also under Settings > About > **Keyboard shortcuts**.
 
 ### Changing the audio language or subtitles
 
 - In the player, use the **Audio Track** and **Subtitle Track** buttons.
 - Before pressing Play, the movie or episode page also lets you choose the tracks, handy on a TV.
 - If audio or subtitles are slightly out of step, the player has delay controls for each.
-- The default language and whether subtitles show at all are under Playback & SyncPlay > **Subtitle Preferences**. Size, font and colours are under **Subtitle Customization**, with a separate style for HDR films.
+- The default language and whether subtitles show at all are under Playback & SyncPlay > **Subtitle Preferences**. Size, position and colors are under **Subtitle Customization**. The text, its outline and the background each pick from fifteen colors, and **Separate HDR Style** gives HDR films a dimmer style of their own.
 
 ### Speed, skipping intros, and what plays next
 
@@ -69,7 +71,25 @@ App-wide: **Escape** goes back (or home when there's nothing to go back to), **E
 
 ### Rearranging the player
 
-Playback & SyncPlay > Video Playback Preferences > **Player Buttons** lets you show, hide and reorder every button in the player, separately per device type. **Progress Bar Time** sets what the six time slots around the progress bar show: elapsed, remaining, the clock time the film ends at, or nothing.
+Playback & SyncPlay > Video Playback Preferences > **Player Buttons** lets you show, hide and reorder every button in the player, separately per device type. **Progress Bar Time** sets what the six time slots around the progress bar show: time elapsed, total duration, time remaining, the clock time the film ends at, the current time, or nothing.
+
+## Watching Live TV
+
+Open Live TV from its library tile, or turn on Personalization > Navigation > **Show Live TV Button** to put it in the navigation bar. It has the **Guide**, **Recordings** and **Schedule**.
+
+- The guide opens on the channel you watched last. Pick a program to watch it or record it.
+- On a TV remote, Rewind and Fast forward page up and down the channel list a screenful at a time.
+- If you've wandered off through the guide, Back first jumps you to that channel and the current time. Press it again to leave.
+
+### Changing channels on a TV
+
+While a channel plays, press **Up**, or pick the **Channels** button next to **Guide** in the player controls. A strip of channel cards opens along the bottom, showing what's on each one now.
+
+- Left and right move through the channels in the same order as the guide, and wrap around from the last channel to the first.
+- OK tunes to the highlighted channel. Back closes the strip.
+- It closes by itself after two minutes without a press.
+
+The **Guide** button opens the full guide over the picture instead.
 
 ## Casting and playing on another device
 
@@ -94,6 +114,8 @@ You can also steer another Jellyfin app on your network without playing anything
 
 </details>
 
+It works the other way round too. Moonfin shows up in the remote control list of other Jellyfin apps, and from there they can pause it, seek, change or mute the volume, and switch audio and subtitle tracks. On a TV they can also move around the menus with the direction buttons, and on a computer they can toggle fullscreen.
+
 ## Requesting movies and shows you don't have (Seerr)
 
 This needs Seerr connected in the Moonbase server plugin by whoever runs your server. Then:
@@ -106,9 +128,18 @@ The same Seerr screen in Settings turns on discovery rows for the home screen (T
 
 ## Downloads for offline viewing
 
-Open a movie, episode, album or book and tap **Download**. Seasons and albums have **Download All**. Everything you saved is under the **Downloads** entry in the navigation, and plays with the same controls as streaming. Full details, including quality presets and where the files go, are on the [Downloads](Downloads) page.
+Open a movie, episode, album or book and tap **Download**. Seasons and albums have **Download All**. Once you've saved something, a **Downloads** entry shows up in the navigation. It lists everything you saved, has an **Active Downloads** tab for what's still coming in, and plays with the same controls as streaming. Full details, including quality presets and where the files go, are on the [Downloads](Downloads) page.
 
-On Android TV the download buttons are off until you turn on Personalization > Navigation > **Show Downloads Button**.
+On Android TV the download buttons are off until you turn on Playback & SyncPlay > Offline Downloads > **Enable offline downloads**.
+
+### New episodes on their own
+
+To keep a show topped up, open the series and choose **Auto-download new episodes** from its download menu. Moonfin then fetches new episodes as they arrive. The rules live in the **Automatic downloads** section of Playback & SyncPlay > Offline Downloads:
+
+- **Keep unwatched episodes** sets how many unwatched episodes of each show stay downloaded.
+- **Delete downloaded episodes** removes the ones you've watched, right away, a day later, a week later, or never.
+- **Check in the background** lets the system look for new episodes while Moonfin is closed. **Check now** looks straight away.
+- **Followed series** lists every show you follow, with **Stop following** on each.
 
 ## Downloading subtitles
 
@@ -131,28 +162,60 @@ Everything below is under Settings > **Personalization**.
 
 | You want to change | Go to |
 |---|---|
-| Colours and overall look | General Style > **App Theme**. The **Theme Store** has community themes, **Saved themes** keeps the ones you liked, and **OLED Mode** gives true blacks |
+| Colors and overall look | General Style > **App Theme**. The **Theme Store** has community themes, **Saved themes** keeps the ones you liked, and **OLED Mode** gives true blacks |
+| How big everything is | General Style > **UI Scaling**: Small, Medium, Large, Extra Large, or **Grandparents** for the biggest text and buttons |
 | Where the navigation bar sits and what's on it | **Navigation**: Left Sidebar, Top Bar or Bottom Bar, plus which buttons show, such as Downloads and admin messages |
 | The big banner at the top of Home | **Media Bar**: six styles or off, trailer autoplay, trailer sound |
-| Which rows are on Home and in what order | Home Screen > **Home Sections**. Per Row Image Type picks posters or thumbnails per row |
-| How a movie or show page is laid out | **Details Screen**, and **Action Buttons** for which buttons appear there |
+| Which rows are on Home and in what order | Home Screen > **Home Sections**. **Per Row Image Type Selection** picks posters or thumbnails per row |
+| How a movie or show page is laid out | **Details Screen** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there and **Metadata Row** what the line of details under the title shows |
 | Which libraries show up at all | Libraries > **Library Visibility** |
-| A screensaver, seasonal effects, theme music, the loading animation | Their own entries under Personalization |
+| A screensaver, seasonal effects, theme music, the loading animation | Their own entries under Personalization. The screensaver is on TVs only |
 
 Moonbase users get most of these synced between their devices.
 
-## Parental controls and a PIN
+### Detail screen styles
+
+| Style | What you get |
+|---|---|
+| Classic | Everything centered in one stack |
+| Modern | Cinematic, with tabs for cast and extras. This is the default |
+| Spotlight | A big hero image with Play and a few buttons up front, and the rest under **More Actions**. Cast, chapters, seasons and similar titles sit on summary cards that open a pop-up grid |
+| Nouveau | Full screen, with every section stacked down the page instead of behind tabs |
+| Minimalist | Artwork, one play button and the episodes. It covers movies, shows, seasons, episodes and videos, and anything else, such as a person or an album, opens in Spotlight |
+
+Spotlight and Minimalist show playlists in the Modern layout.
+
+## Parental controls and Kids Mode
 
 Under Settings > **Account & Security**:
 
 - **PIN Code**: Enable PIN Code, then choose whether a PIN is needed to open your account at all. Change or remove it here too.
-- **Blocked Ratings**: hide anything above a chosen age rating.
+- **Blocked Ratings**: tick a rating to block it and everything stronger. Blocking PG-13, for example, also blocks TV-14 at the same level and R, TV-MA and NC-17 above it. Ratings Moonfin can't place on that scale are listed under **Only blocks itself** and block just that one rating.
+- **Kids Mode**: see below.
 
-Combined with a separate server user for each child, this keeps grown-up libraries out of reach on a shared TV.
+A blocked title is hidden everywhere: home rows, the media bar, search, libraries, folders, favorites and suggestions. Episodes go by their show's rating. If you reach one anyway, say through a link, you get a padlock and "This isn't available" instead of the page, and it won't play. Titles with no rating at all are never hidden. Blocked ratings are kept per server and per user on this device, and they don't sync to your other devices.
+
+### Kids Mode
+
+Kids Mode strips Moonfin back to what a child needs and puts a PIN on the way out.
+
+1. Go to Settings > Account & Security > **Kids Mode**.
+2. Pick a PIN. It's separate from your sign-in PIN, and you choose a fresh one every time Kids Mode goes on.
+3. Settings shrinks to a single entry, **Exit Kids Mode**. Pick it and enter the PIN to get the full app back.
+
+While it's on:
+
+- The navigation drops Seerr, Live TV, SyncPlay and the libraries button, and nothing in Settings is reachable apart from the way out.
+- Home keeps your library tiles, the latest additions, and Continue Watching and Next Up merged into one row.
+- Search leaves out Seerr results.
+- Every movie or show opens in the Minimalist style, without ratings, the description, technical details, or buttons to download, delete or request. Trailers play inside the app instead of opening a browser or YouTube.
+- After five wrong PINs, each further guess has to wait, up to 15 minutes.
+
+Kids Mode is off by default, and it stays on the device you turned it on for rather than syncing. It doesn't hide anything by rating on its own, and Continue Watching still shows whatever anyone on the same account started. Set **Blocked Ratings** as well, or give each child their own server user, to keep grown-up titles out of reach on a shared TV.
 
 ## More than one server
 
-Tap your avatar > **Add Server**. Moonfin shows all libraries together, each labelled with its server, and Continue Watching and Next Up pull from every server. Server management, including removing one, is in the same avatar menu.
+Tap your avatar > **Add Server**. Moonfin shows all libraries together, each labeled with its server, and Continue Watching and Next Up pull from every server. Server management, including removing one, is in the same avatar menu.
 
 ## Typing on a TV
 
@@ -174,3 +237,4 @@ Or skip typing altogether: use **Quick Connect** to sign in (see [Getting Starte
 - **Custom mpv settings** for shaders and scaling on Windows, Linux and Android: [Custom mpv Configuration](Custom-mpv-Configuration).
 - **SyncPlay**, watching in sync with friends on the same server, lives in the navigation and under Playback & SyncPlay > SyncPlay.
 - **The admin panel** (Settings > Administration) manages users, libraries, devices and logs without leaving the app, if your account is a server admin.
+- **Achievement Badges**: if your Jellyfin server runs the Achievement Badges plugin, Settings > Integrations > **Achievement Badges** shows your badges, rank, quests, power-ups and the leaderboard.
