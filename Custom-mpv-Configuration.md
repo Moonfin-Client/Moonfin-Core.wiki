@@ -33,13 +33,38 @@ tone-mapping=bt.2390
 video-sync=display-resample
 interpolation=yes
 
-# Shaders
-# glsl-shader=/path/to/shader.glsl
+# Shaders (see the Shaders section below for the rules)
+# glsl-shaders=/home/you/mpv-shaders/first.glsl:/home/you/mpv-shaders/second.glsl
 
 # Color adjustments
 gamma=1.1
 saturation=1.05
 ```
+
+## How Moonfin reads your file
+
+Moonfin doesn't hand your file to mpv to load. It reads it line by line and sets each option on the player, so a few things work differently from standalone mpv:
+
+- **No quotes around values.** Write `scale=ewa_lanczossharp`, not `scale="ewa_lanczossharp"`. The quotes are passed through as part of the value, and mpv either rejects it or looks for a file with quotes in its name.
+- **Profiles are ignored.** A `[profile]` header is skipped, but the lines under it still apply, all the time. Move anything you want applied out of profile blocks, and delete what you don't.
+- **Later lines win.** If the same option shows up twice, the last one is the one you get.
+- **Changes apply the next time you start playing something**, not to a video that's already playing.
+
+## Shaders
+
+Shaders work, but only in one form. Put all of them on a single `glsl-shaders=` line:
+
+```ini
+glsl-shaders=/home/you/.config/mpv/shaders/FSRCNNX_x2_8-0-4-1.glsl:/home/you/.config/mpv/shaders/KrigBilateral.glsl
+```
+
+- **Use `glsl-shaders=` only.** `glsl-shaders-append=` and `glsl-shader=` are silently skipped, so a conf that adds shaders one per line loads none of them.
+- **Separate multiple shaders** with `:` on Linux and Android, and `;` on Windows.
+- **Use full paths.** `~~/` doesn't point at your mpv config folder in Moonfin, so `~~/shaders/...` won't be found. On Linux, `~/` for your home folder works.
+- **No quotes** around the paths.
+- `glsl-shader-opts=` works too, if a shader takes parameters.
+
+If you installed Moonfin as a **snap**, it can't read hidden folders like `~/.config`, and `~/` points inside the snap's own folder. Copy your shaders to a normal folder such as `~/Documents/mpv-shaders` and use the full `/home/you/...` path.
 
 ## Allowed and blocked options
 
@@ -51,7 +76,7 @@ saturation=1.05
 - HDR output: `target-trc`, `target-prim`, `target-peak`, `target-contrast`, `target-colorspace-hint`, `target-colorspace-hint-mode`, `hdr-compute-peak`, `target-inverse-tone-mapping`
 - Audio: `audio-spdif`, `audio-channels`, `audio-normalize-downmix`, `volume-gain`, `volume-max`, `replaygain`, `replaygain-preamp`, `replaygain-clip`, `replaygain-fallback`
 - Effects: `deinterlace`, `keep-open`
-- GLSL shaders: `glsl-shader*`
+- GLSL shaders: `glsl-shaders` and `glsl-shader-opts` (see [Shaders](#shaders))
 
 `dither` is worth knowing about on desktop: the player starts with dithering off, which can band dark gradients, and `dither=yes` in your file turns it back on.
 
