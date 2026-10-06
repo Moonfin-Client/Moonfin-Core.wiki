@@ -267,6 +267,8 @@ Xcode signs it with your local development identity, or ad hoc when there is non
 
 There is no Firebase on macOS, so there is no plist to add. The retro game cores are optional here as well and not in git. `./macos/game_host/fetch_cores.sh` downloads universal (arm64 and x86_64) cores into `macos/game_host/cores/`.
 
+Intel Macs draw with Skia. `macos/Runner/MainFlutterWindow.swift` turns Impeller off there, because the Impeller default in Flutter 3.47 garbles text and lags on Intel GPUs. Apple silicon stays on Impeller.
+
 <details>
 <summary><b>Advanced:</b> DMG, App Store PKG and notarization</summary>
 
@@ -415,7 +417,9 @@ flutter run -d windows
 flutter build windows --release
 ```
 
-The release build is the folder `build\windows\x64\runner\Release\` (`build\windows\arm64\runner\Release\` on ARM64). Run `moonfin.exe` from there. The whole folder is the app, move or zip it as one piece. libmpv and the rest of the video stack are downloaded by `flutter pub get`, nothing else to install.
+The release build is the folder `build\windows\x64\runner\Release\` (`build\windows\arm64\runner\Release\` on ARM64). Run `moonfin.exe` from there. The whole folder is the app, move or zip it as one piece. libmpv and the rest of the video stack are downloaded by `flutter pub get`. A plain `flutter build windows` folder does rely on the Visual C++ runtime being installed on the machine that runs it. `build-windows.ps1` copies the runtime DLLs from your Visual Studio install next to `moonfin.exe`, so its builds start without the redistributable.
+
+The runner turns Impeller off in `windows/runner/main.cpp`, so Windows draws with Skia. Impeller, the Flutter 3.47 desktop default, made library scrolling lag.
 
 Keep the checkout close to the drive root, for example `C:\src\Moonfin-Core`. Deep paths hit the Windows path length limit during the build.
 
@@ -435,7 +439,7 @@ The script finds or bootstraps vcpkg (into a `vcpkg` folder inside the repo when
 
 Release installers are signed through SignPath on CI. A local installer is unsigned and SmartScreen will warn about it.
 
-An MSIX package can be made with `dart run msix:create` after a release build. It uses the `msix_config` block in `pubspec.yaml` and is optional, the releases ship the Inno Setup installer.
+`.\build-windows.ps1 -Store` (add `-Architecture arm64` for ARM64) builds the Microsoft Store package instead of the installer: `MoonfinStore_Windows_v<version>.msix` or `MoonfinStore_WindowsARM64_v<version>.msix` in the repo root. It builds with `DISTRIBUTION_CHANNEL=msstore`, which turns the in-app updater off, and packs the Release folder with `dart run msix:create --store` using the `msix_config` block in `pubspec.yaml`. That way the vcpkg and Visual C++ runtime DLLs come along, which msix's own build would leave out. The package is unsigned, since the Store signs it, so it only installs through the Store. CI builds both on tags and manual runs and keeps them as workflow artifacts rather than release assets. In the packaged app `moonfin://` comes from `protocol_activation` in `msix_config`, because registry writes from a packaged app land in a private hive.
 
 </details>
 
@@ -496,6 +500,8 @@ flutter build linux --release
 ```
 
 The release build is the folder `build/linux/x64/release/bundle/` (`arm64` on aarch64). Run `bundle/moonfin`. The bundle folder is the app, move it as a whole. libmpv must be installed on any machine that runs it. The release packages bundle it, a plain `flutter build linux` does not.
+
+The runner turns Impeller off in `linux/runner/my_application.cc`, so Linux draws with Skia. Impeller, the Flutter 3.47 desktop default, kept the GPU busy while idle and made Home and library scrolling lag.
 
 Things that bite:
 
@@ -574,9 +580,8 @@ Everything below is passed as `--dart-define=NAME=value`. A local build can leav
 
 | Where | Feeds |
 |---|---|
-| `version: x.y.z+build` in `pubspec.yaml` | Every platform except Android TV |
+| `version: x.y.z+build` in `pubspec.yaml` | Every platform except Android TV, including the Store MSIX |
 | `moonfin.android_tv_version` and `moonfin.android_tv_build_number` in `pubspec.yaml` | The Android TV flavors |
-| `msix_config.msix_version` in `pubspec.yaml` | The optional MSIX only |
 
 ### Vendored packages and patches
 

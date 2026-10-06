@@ -98,7 +98,7 @@ To remove everything, delete the app, then delete `~/Library/Containers/org.moon
 | Offline database | `%USERPROFILE%\Documents\Moonfin\DB\offline.db` |
 | Downloads, themes, images | `%APPDATA%\org.moonfin\Moonfin\Downloads\` by default, or wherever you pointed it |
 
-`%APPDATA%` is `C:\Users\YourName\AppData\Roaming`. Uninstalling leaves this folder in place. Delete `%APPDATA%\org.moonfin` by hand for a clean start.
+`%APPDATA%` is `C:\Users\YourName\AppData\Roaming`. Uninstalling leaves this folder in place. Delete `%APPDATA%\org.moonfin` by hand for a clean start. The uninstaller does remove the `moonfin://` link handler Moonfin registers under `HKEY_CURRENT_USER\Software\Classes\moonfin`.
 
 </details>
 

@@ -23,6 +23,8 @@ Don't know the address? On the computer that runs the server, open the Jellyfin 
 
 If you get **Unable to connect to server**, open the same address in the browser on the same device. If the browser can't reach it either, the problem is the address or the network, not Moonfin. See [Common Problems](Common-Problems#cant-connect-to-the-server).
 
+If Moonfin says **the server's certificate isn't trusted**, the server uses a self-signed or home-made certificate. When it's a server you or someone you trust runs, press the button under the message to allow it and connect.
+
 The web version can't search your network, so there you always type the address.
 
 ## Step 2: Sign in
@@ -46,10 +48,11 @@ Right after the first sign-in Moonfin asks how you want it to look. Every choice
 | Question | What it decides |
 |---|---|
 | Where should navigation go? | Left Sidebar, Top Bar or Bottom Bar |
+| How should the bottom bar look? | Only asked on a phone or tablet after picking Bottom Bar. Dock is a floating pill with labels, Split gives Search its own button and shrinks while you scroll, Strip is a full-width bar along the bottom edge |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
 | How should your rows look? | Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
 | How should a movie or show look when you open it? | The detail screen style: Classic (everything centered in one stack), Modern (cinematic, with tabs), Spotlight (hero first, with pop-up cards for cast and extras), Nouveau (full screen, with sections stacked instead of tabs) or Minimalist (artwork, one play button and the episodes) |
-| Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero |
+| Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero. Under the themes, an optional **Playback languages** section sets your audio language, whether to prefer the default audio track, your subtitle language and when subtitles show |
 
 It ends with a short tour of what else is in the app.
 
@@ -69,7 +72,7 @@ You don't have to change any of these. They're the ones people most often want.
 | If you... | Look at |
 |---|---|
 | Have an OLED TV or phone | Personalization > General Style > **OLED Mode** |
-| Want bigger text and buttons | Personalization > General Style > **UI Scaling**. It goes from Small up to Extra Large, and **Grandparents** is bigger still |
+| Want bigger text and buttons | Personalization > General Style > **UI Scaling**. It goes from Small up to Extra Large, and **Grandparents** and **Great-Grandparents** are bigger still |
 | Want different rows on the home screen, or a different order | Personalization > Home Screen > **Home Sections** |
 | Want the skip buttons to jump a different amount | Playback & SyncPlay > Video Playback Preferences > **Skip Forward Length** and **Skip Back Length** |
 | Have a soundbar or AV receiver (Android TV, Apple TV) | Playback & SyncPlay > Audio Preferences > **Passthrough**. Auto is right for most setups |
@@ -87,10 +90,10 @@ Tap your avatar, then **Add Server**, and repeat Steps 1 and 2. Moonfin merges t
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, anime filler and recap markers, and the web version of Moonfin.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, and the web version of Moonfin.
 - **Seerr** (for requesting new movies and shows) is connected in the Moonbase plugin. In Moonfin you then sign in under Integrations > Seerr and get Request buttons on titles you don't have yet.
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
-- **Achievement Badges** need the Achievement Badges plugin on a Jellyfin server. Once it's there, they show up under Settings > Integrations > **Achievement Badges**.
+- **Achievement Badges** need the Achievement Badges plugin on a Jellyfin server. Once it's there, they show up under Settings > Integrations > **Achievement Badges**, and if the admin turns friends on in the plugin, so do **Friends** and chat.
 
 ## What next
 

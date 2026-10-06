@@ -99,6 +99,8 @@ On the TV backends (Android TV via Media3, Apple TV via AetherEngine), Moonfin c
 <summary><b>Advanced:</b> passthrough modes and transcoding behavior</summary>
 
 - Android TV has two modes. **Auto** follows what the hardware probe reports, which suits most setups. **Manual** exposes a toggle per codec, for devices that misreport what their receiver accepts.
+- With **DTS Core** passthrough on and **DTS-HD MA** off, a DTS-HD track goes to the receiver as its DTS core rather than being decoded on the device.
+- DTS, DTS-HD MA and DTS:X inside Blu-ray `.ts` and `.m2ts` files play on Android, which the stock Media3 reader skips.
 - Every audio codec Moonfin can decode is advertised to the server, so an audio track alone no longer forces a video transcode. When audio does need converting, the video stream is copied rather than re-encoded.
 
 </details>
@@ -116,7 +118,9 @@ The **Detected Audio Capabilities** section at the bottom of Audio Preferences s
 - Embedded ASS fonts reach the libass renderer on Apple platforms, so styled subtitles render with their intended fonts.
 - Bitmap subtitles like PGS are positioned on the video itself rather than the whole player view.
 - During Live TV, embedded CEA-608/708 closed captions display on all platforms.
-- The subtitle track picker has a **Subtitle Delay** control for subtitles that are early or late. With the Media3 engine on Android it shifts them by up to 5 seconds either way. When a transcoded stream arrives with its subtitles out of step, Media3 corrects it on its own and shows the correction as an **Auto** value under the delay, which Reset leaves alone.
+- The subtitle track picker has a **Subtitle Delay** control for subtitles that are early or late. With the Media3 engine on Android it shifts them by up to 5 seconds either way, takes effect straight away, and goes back to zero when you start a new title. It's kept through quality and track changes.
+- On Android with Media3, PGS subtitles in a separate `.sup` file are drawn on the device, so they don't make the server transcode. PGS tracks inside the video file are still burned into the picture when a transcode is needed.
+- A subtitle the server is still extracting from a large file no longer holds the video back. Playback starts and the subtitle appears once it's ready. With mpv, a subtitle that failed to load is retried every ten seconds, up to five times, instead of a different language being picked in its place.
 - The text, stroke and background color pickers offer up to fifteen presets, grays, blue, magenta, navy and semi-transparent white among them, for SDR and HDR alike.
 
 <details>

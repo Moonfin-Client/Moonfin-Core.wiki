@@ -8,7 +8,7 @@ Plain fixes for the things people ask about most. Try the steps in order. If non
 2. **Are you on the same Wi-Fi as the server?** Addresses like `192.168.x.x`, `10.x.x.x` or a plain name like `mynas` only work at home. Away from home you need an address the server owner set up for outside access, or a VPN into your home.
 3. **Check the port.** Moonfin tries 8096 and 8920 by itself. If the server uses another port, type it after the address, like `mynas:8000`.
 4. **Turn off VPN apps and private DNS on the phone** for a moment. They often block home network addresses.
-5. **https with a home-made certificate** is often refused. On your home network use the plain `http://` address, or ask the server owner for a proper certificate.
+5. **"This server's certificate isn't trusted"** means the server uses a self-signed or home-made certificate. If it's a server you or someone you trust runs, press the button under the message to allow it and retry, or turn on Settings > Account & Security > **Allow self-signed certificates** beforehand. Otherwise use the plain `http://` address on your home network, or ask the server owner for a proper certificate.
 6. **Is the server actually running?** Restart it, and check its firewall allows the port.
 
 ## Login failed
@@ -28,7 +28,7 @@ Usual reasons and what to do:
 | Slow Wi-Fi to the TV or phone | Use a network cable on the TV, or move the router. A 4K file needs a steady, fast connection |
 | A quality limit is set | Look for a quality or bitrate limit under Playback & SyncPlay > Video Playback Preferences and raise it |
 | The audio track is something the device can't play | Pick another audio track in the player, or set up passthrough if you have a receiver (next section) |
-| Image-based subtitles (PGS, VobSub) on some platforms | Choose a text subtitle track (SRT) instead, or download one from the item's page |
+| Image-based subtitles (PGS, VobSub) on some platforms | Choose a text subtitle track (SRT) instead, or download one from the item's page. On Android, a PGS subtitle in a separate `.sup` file plays without a transcode, only PGS inside the video file still needs one |
 | Dolby Vision Profile 7 files on Android TV | Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 Direct Play**. Auto is the right choice for most devices |
 | The file format is unusual (WMV, AVI) | The server remuxes these. Nothing to do on the client |
 
@@ -47,7 +47,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 - Pick the track in the player: the subtitles button, or **C** on a keyboard. Off means none is selected.
 - Language and when subtitles show by default live under Playback & SyncPlay > **Subtitle Preferences**.
 - Size, color and background are under Subtitle Preferences > **Subtitle Customization**. HDR films can have their own style there.
-- Subtitles early or late? The subtitle track picker in the player has a **Subtitle Delay** control. On Android it shifts them by up to 5 seconds either way.
+- Subtitles early or late? The subtitle track picker in the player has a **Subtitle Delay** control. On Android it shifts them by up to 5 seconds either way, and it goes back to zero when you start something new.
 - No suitable track? Open the movie or episode page, find the **Subtitles** section, and tap the download icon. This needs the OpenSubtitles plugin on the server.
 - Subtitles from a file with the same name as the video appear only if the server picked them up. Rescan the library on the server.
 

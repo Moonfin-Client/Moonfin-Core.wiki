@@ -11,7 +11,7 @@ How to work on Moonfin and get changes merged. For setting up a build, see [Buil
 
 ## Contributing guidelines
 
-We welcome contributions to Moonfin.
+We welcome contributions to Moonfin. The short version is below, and the full guide, including how the pull request template drives labels and why not to run a project-wide formatter, is [CONTRIBUTING.md](https://github.com/Moonfin-Client/Moonfin-Core/blob/main/CONTRIBUTING.md) in the repository.
 
 1. Check existing issues before opening new ones.
 2. Discuss major feature changes before implementation.

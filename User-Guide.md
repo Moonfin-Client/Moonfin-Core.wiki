@@ -91,6 +91,10 @@ While a channel plays, press **Up**, or pick the **Channels** button next to **G
 
 The **Guide** button opens the full guide over the picture instead.
 
+### When a channel stalls
+
+If the picture freezes for a few seconds, or a channel shows nothing for half a minute after you tune it, Moonfin tries to get it back on its own, up to three times, and shows **Reconnecting… (1 of 3)** while it works. If that doesn't bring it back, the tuner is freed and a **Failed to play** card with **Retry** stays up until you pick something, with the guide and channel list still working behind it. On Apple TV the reconnecting happens quietly, without the message.
+
 ## Casting and playing on another device
 
 1. Open a movie or episode and tap the **Cast** button, or tap it inside the player.
@@ -101,9 +105,11 @@ The **Guide** button opens the full guide over the picture instead.
 
 You can also steer another Jellyfin app on your network without playing anything from your device:
 
-1. Tap your **avatar** in the top toolbar and choose **Remote Control**.
+1. Tap your **avatar** in the top toolbar and choose **Remote Control**. With the bottom bar on a phone or tablet, it's a tile under **You**.
 2. Pick a device. Each shows its name, what it's playing, and a device type icon.
 3. Send it commands: play something on it, pause, stop, change volume, or seek.
+4. Move around its menus with the round pad, **OK**, **Back** and **Home**. They work even when nothing is playing, and each one only shows if the other device supports it.
+5. Tap **Search** to open Search on the other device and type with your phone's own keyboard. On another Moonfin app the search updates as you type, and **Done** closes the keyboard. Other apps get the whole text at once when you tap **Send**.
 
 <details>
 <summary><b>Advanced:</b> what has to be true for this to work</summary>
@@ -114,7 +120,7 @@ You can also steer another Jellyfin app on your network without playing anything
 
 </details>
 
-It works the other way round too. Moonfin shows up in the remote control list of other Jellyfin apps, and from there they can pause it, seek, change or mute the volume, and switch audio and subtitle tracks. On a TV they can also move around the menus with the direction buttons, and on a computer they can toggle fullscreen.
+It works the other way round too. Moonfin shows up in the remote control list of other Jellyfin apps, and from there they can pause it, seek, change or mute the volume, switch audio and subtitle tracks, move around the menus with the direction buttons, and type a search. That works on every device Moonfin runs on, not just TVs, and on a computer they can also toggle fullscreen.
 
 ## Requesting movies and shows you don't have (Seerr)
 
@@ -163,13 +169,15 @@ Everything below is under Settings > **Personalization**.
 | You want to change | Go to |
 |---|---|
 | Colors and overall look | General Style > **App Theme**. The **Theme Store** has community themes, **Saved themes** keeps the ones you liked, and **OLED Mode** gives true blacks |
-| How big everything is | General Style > **UI Scaling**: Small, Medium, Large, Extra Large, or **Grandparents** for the biggest text and buttons |
-| Where the navigation bar sits and what's on it | **Navigation**: Left Sidebar, Top Bar or Bottom Bar, plus which buttons show, such as Downloads and admin messages |
+| How big everything is | General Style > **UI Scaling**: Small, Medium, Large, Extra Large, **Grandparents**, or **Great-Grandparents** for the biggest text and buttons |
+| Where the navigation bar sits and what's on it | **Navigation**: Left Sidebar, Top Bar or Bottom Bar, plus which buttons show, such as Downloads and admin messages. On a phone or tablet the Bottom Bar comes as Dock, Split or Strip, and **Bottom Bar Tabs** pins up to three tabs between Home and You. Everything else is in the You menu |
 | The big banner at the top of Home | **Media Bar**: six styles or off, trailer autoplay, trailer sound |
 | Which rows are on Home and in what order | Home Screen > **Home Sections**. **Per Row Image Type Selection** picks posters or thumbnails per row |
-| How a movie or show page is laid out | **Details Screen** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there and **Metadata Row** what the line of details under the title shows |
+| What the Apple TV Top Shelf shows | Home Screen > **Top Shelf**: your latest media, or a Moonfin banner |
+| How a movie or show page is laid out | **Details Screen** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there, **Metadata Row** what the line of details under the title shows, and **Sections** hides whole parts of the page, such as chapters or extras |
 | Which libraries show up at all | Libraries > **Library Visibility** |
-| A screensaver, seasonal effects, theme music, the loading animation | Their own entries under Personalization. The screensaver is on TVs only |
+| The order of your libraries | Libraries > **Library Order**. It's saved to your server account, so other apps you sign in to follow it too |
+| A screensaver, seasonal effects, theme music, the loading animation | Their own entries under Personalization. The screensaver is on TVs only. Seasonal effects have a **Density** setting for how much falls at once |
 
 Moonbase users get most of these synced between their devices.
 
@@ -237,4 +245,6 @@ Or skip typing altogether: use **Quick Connect** to sign in (see [Getting Starte
 - **Custom mpv settings** for shaders and scaling on Windows, Linux and Android: [Custom mpv Configuration](Custom-mpv-Configuration).
 - **SyncPlay**, watching in sync with friends on the same server, lives in the navigation and under Playback & SyncPlay > SyncPlay.
 - **The admin panel** (Settings > Administration) manages users, libraries, devices and logs without leaving the app, if your account is a server admin.
-- **Achievement Badges**: if your Jellyfin server runs the Achievement Badges plugin, Settings > Integrations > **Achievement Badges** shows your badges, rank, quests, power-ups and the leaderboard.
+- **Achievement Badges**: if your Jellyfin server runs the Achievement Badges plugin, Settings > Integrations > **Achievement Badges** shows your badges, rank, quests, power-ups and the leaderboard. **Unlock notifications** above Badges shows a banner when you earn one.
+- **Friends and chat**: when the same plugin has friends turned on, Achievement Badges > **Friends** shows who's online and what they're watching, handles friend requests, and has one to one and group chats. **Show friends button** under Personalization > Navigation puts it in the navigation with a count of requests and unread messages.
+- **A seasonal row**: Settings > Integrations > External Lists > **Seasonal Row** adds a Home row of holiday movies around New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali, with Seerr suggestions when Seerr is set up. Each holiday can be unticked, and the country follows your device unless you pick one. It needs the Moonbase plugin.
