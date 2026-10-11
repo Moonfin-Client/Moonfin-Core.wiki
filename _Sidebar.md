@@ -16,7 +16,6 @@
 - [Downloads](Downloads)
 - [Retro Games](Retro-Games)
 - [Custom mpv Configuration](Custom-mpv-Configuration)
-- [Screenshots](Screenshots)
 
 **For developers**
 - [Building from Source](Building-from-Source)

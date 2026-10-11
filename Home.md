@@ -20,7 +20,6 @@ New here? Start with **Installation**, then **Getting Started**. The [README](ht
 - **[Downloads](Downloads)** original and transcoded downloads, quality presets, folder layout, and where files are stored.
 - **[Retro Games](Retro-Games)** browsing and playing game libraries in-app, cores, controllers, and save states.
 - **[Custom mpv Configuration](Custom-mpv-Configuration)** tuning playback with your own `mpv.conf`, the allow and block lists, unsafe advanced mode, and SVP on Windows.
-- **[Screenshots](Screenshots)** the full gallery.
 
 ## For developers
 
