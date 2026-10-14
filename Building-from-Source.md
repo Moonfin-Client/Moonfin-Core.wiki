@@ -148,7 +148,7 @@ If Gradle dies with **Java heap space** or the daemon disappears, lower `-Xmx8G`
 <details>
 <summary><b>Advanced:</b> release APKs, App Bundles and signing</summary>
 
-`./build-android.sh` (or `.\build-android.ps1` on Windows) is the release recipe. It runs `flutter clean`, builds both flavors as APK and as App Bundle, copies them to the repo root as `Moonfin_Android_v<version>.apk`, `.aab`, `Moonfin_AndroidTV_v<version>.apk` and `.aab`, and runs `scripts/check-android-16kb-pages.sh` over the result.
+`./build-android.sh` (or `.\build-android.ps1` on Windows) is the release recipe. It runs `flutter clean`, builds both flavors as APK and as App Bundle, copies them to the repo root as `Moonfin_Android_v<version>.apk`, `.aab`, `Moonfin_AndroidTV_v<version>.apk` and `.aab`, and runs `scripts/check-android-16kb-pages.sh` over the result. Pass `mobile` or `tv` to `./build-android.sh` to build just that flavor, which is how CI runs it.
 
 To sign with your own key, put the keystore at `android/app/release.keystore` and create `android/keystore.properties`:
 
