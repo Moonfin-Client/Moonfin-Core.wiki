@@ -19,7 +19,7 @@ Once installed, [Getting Started](Getting-Started) walks you through connecting 
 | **Other Linux** | [Releases page](https://github.com/Moonfin-Client/Moonfin-Core/releases/latest) | Pick a package format below |
 | **Web browser** | Nothing to install | Served by the [Moonbase server plugin](https://github.com/Moonfin-Client/Plugin), see [Web](#web) |
 
-Minimum versions: Android 7.0, Fire OS 6, iOS 16.0, tvOS 17.0, macOS 14.0 (Sonoma), Windows 10.
+Minimum versions: Android 7.0, Fire OS 6, iOS 18.0, tvOS 18.0, macOS 15.0 (Sequoia), Windows 10.
 
 Samsung (Tizen) and LG (webOS) TVs aren't covered by this app. They have their own Moonfin client, from the [Smart-TV](https://github.com/Moonfin-Client/Smart-TV) project.
 
