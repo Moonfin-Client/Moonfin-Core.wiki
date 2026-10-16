@@ -119,6 +119,17 @@ That data wasn't left behind by accident, and on most platforms an uninstall doe
 
 [Where Your Data Is Stored](Where-Your-Data-Is-Stored) lists the exact path for every platform and how to clear it properly.
 
+## The clock is hours off in the Linux Flatpak
+
+The clock and "Ends at" use your system's local time. On some distros, mostly NixOS, Flatpak can't pass the host timezone into the sandbox, so every Flatpak app falls back to UTC. The AppImage, .deb and other non-Flatpak installs aren't affected.
+
+To check, run `flatpak run --command=date org.moonfin.linux`. If it prints UTC, the sandbox is the cause. Then either:
+
+- **Fix only Moonfin:** `flatpak override --user --env=TZ=Europe/Berlin org.moonfin.linux`, using your own zone.
+- **Fix every Flatpak app on NixOS:** add `environment.etc."timezone".text = config.time.timeZone;` to `configuration.nix`, rebuild, then restart the apps.
+
+Tracked upstream in [nixpkgs#238386](https://github.com/NixOS/nixpkgs/issues/238386) and [flatpak#3338](https://github.com/flatpak/flatpak/issues/3338).
+
 ## Still stuck
 
 1. Follow [Collecting Logs](Collecting-Logs). It takes two minutes and is usually the difference between a fix and a shrug.
