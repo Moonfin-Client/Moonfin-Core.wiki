@@ -48,8 +48,10 @@ The skip amounts are under Playback & SyncPlay > Video Playback Preferences > **
 | Shift+I | mpv statistics, on Windows |
 | , and . | Step the playback speed down or up |
 | H | Exit playback |
+| Shift+N / Shift+P | Next or previous episode in the queue. A few seconds in, Shift+P restarts the episode instead |
+| S | Skip the intro or credits while the skip button is showing |
 | Escape | Exit fullscreen first, then exit playback |
-| Enter | Show player controls if hidden, or play and pause if visible |
+| Enter | Skip the intro or credits while the skip button is showing, otherwise show the controls if hidden, or play and pause if visible |
 | Media keys | Play and pause, stop, next or previous item, and rewind or fast forward by the skip length |
 | ? or F1 | Show the keyboard shortcuts without leaving the player |
 
