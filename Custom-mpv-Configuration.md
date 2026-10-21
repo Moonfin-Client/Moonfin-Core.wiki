@@ -66,6 +66,10 @@ glsl-shaders=/home/you/.config/mpv/shaders/FSRCNNX_x2_8-0-4-1.glsl:/home/you/.co
 
 If you installed Moonfin as a **snap**, it can't read hidden folders like `~/.config`, and `~/` points inside the snap's own folder. Copy your shaders to a normal folder such as `~/Documents/mpv-shaders` and use the full `/home/you/...` path.
 
+## Where scaling and shaders apply
+
+mpv only scales the picture to your screen when it draws into its own window, which happens on Windows (see [HDR on Windows](Playback-and-Codecs#hdr-on-windows)). On Linux, and on Windows when video plays inside the app's own video view, mpv draws at the video's own resolution and Moonfin stretches the result to fit. There, `scale`, `dscale`, `sigmoid-upscaling` and upscaling shaders such as FSRCNNX, Anime4K or NVScaler won't make the picture any sharper. Chroma scaling, `deband`, `dither`, tone mapping and the color adjustments still apply.
+
 ## Allowed and blocked options
 
 **Allowed options** (basic and advanced scaling, rendering):
@@ -78,7 +82,7 @@ If you installed Moonfin as a **snap**, it can't read hidden folders like `~/.co
 - Effects: `deinterlace`, `keep-open`
 - GLSL shaders: `glsl-shaders` and `glsl-shader-opts` (see [Shaders](#shaders))
 
-`dither` is worth knowing about on desktop: the player starts with dithering off, which can band dark gradients, and `dither=yes` in your file turns it back on.
+On Windows and Linux, Moonfin starts mpv with `dither=fruit`, `scale=spline36`, `dscale=mitchell`, `cscale=spline36`, `sigmoid-upscaling=yes`, `tone-mapping=bt.2390` and `hdr-compute-peak=yes`. Your file is applied after these, so anything you set wins.
 
 The HDR output keys matter most on Windows with **Native HDR output** turned on (see [Playback and Codecs](Playback-and-Codecs#hdr-on-windows)). `target-colorspace-hint` only does something where mpv owns its own window, so on the normal texture path it's harmless but has no effect.
 
@@ -118,6 +122,12 @@ Enable **Unsafe Advanced mpv Options** to unlock lower-level settings:
 ## Checking that your settings took effect
 
 On Windows, mpv's statistics overlay shows what mpv is actually doing: the decoder, the scaler, the output format and so on. Press **Shift+I** during playback, or open the playback information (**I**) and use the button there. It's the quickest way to confirm a line in your `mpv.conf` was applied.
+
+Linux has no statistics overlay. With unsafe advanced mode on, add `input-ipc-server=/run/user/1000/mpv.sock` to your file (use your own user id in place of 1000), start playing something, and ask mpv directly:
+
+```sh
+echo '{"command":["get_property","scale"]}' | socat - /run/user/1000/mpv.sock
+```
 
 ## SVP (Smooth Video Project) on Windows
 
