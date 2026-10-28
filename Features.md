@@ -111,6 +111,8 @@ Manage your server without leaving the client.
 - Quick Return jumps back to the top, through the back button on a controller or a floating button on desktop and mobile
 - Group By options for Movie and TV libraries, including Decade, Genre, and Parental Rating
 - Libraries can scroll horizontally instead of as a grid
+- Folder View, right under Show Alphabet in a library's Sort & Filter, lists the library one folder at a time. Home Videos and libraries with no type start in it, and each device remembers the choice per library
+- Titles Under Posters, under Settings > Personalization > Libraries, turns off the title and details under library cards and syncs through Moonbase
 - Library Order sets the order of your libraries for My Media, the recently added rows and the navigation, saved to your server account so other apps follow it too
 - Sort & Filter has a Clear for each category, and a search box on any list of ten or more values, so a TV remote can undo one filter without scrolling the whole panel
 

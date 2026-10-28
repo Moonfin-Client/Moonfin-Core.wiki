@@ -179,6 +179,7 @@ Everything below is under Settings > **Personalization**.
 | How a movie or show page is laid out | **Details Screen** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there, **Metadata Row** what the line of details under the title shows, and **Sections** hides whole parts of the page, such as chapters or extras |
 | Which libraries show up at all | Libraries > **Library Visibility** |
 | The order of your libraries | Libraries > **Library Order**. It's saved to your server account, so other apps you sign in to follow it too |
+| The names under library posters | Libraries > **Titles Under Posters**. Turn it off for just the artwork |
 | A screensaver, seasonal effects, theme music, the loading animation | Their own entries under Personalization. The screensaver is on TVs only. Seasonal effects have a **Density** setting for how much falls at once |
 
 Moonbase users get most of these synced between their devices.
