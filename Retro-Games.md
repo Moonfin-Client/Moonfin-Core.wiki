@@ -125,7 +125,7 @@ Remapped buttons are saved for that game and that controller, so your other game
 - **BIOS files** are served by the server per game where a system needs one.
 - ROMs can be downloaded for offline access from the same screens used for other media. Manage them under the downloaded games list in Settings.
 
-`.zip` and `.7z` ROM archives both work. The Moonbase server plugin unpacks them and sends the client the raw ROM, so no archive handling happens on your device.
+`.zip` and `.7z` ROM archives both work. The Moonbase server plugin unpacks them and sends the client the raw ROM, so no archive handling happens on your device. PlayStation games are the exception. A disc can be a `.cue` plus several `.bin` tracks, so the player gets the whole set as a `.zip` and unpacks it on your device.
 
 ## Limitations
 
