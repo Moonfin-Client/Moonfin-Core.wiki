@@ -187,6 +187,7 @@ Rotating featured content on the home screen with rich backdrop presentation.
 - An in-browser theme editor for building and previewing themes, with sync back to the server plugin
 - Navbar icon color cycling and a range of bundled themes, including Neon Pulse
 - Seasonal effects on Home: Snow, Christmas, Fireworks, Confetti, Spring Petals, Fireflies, Falling Leaves, Halloween, Valentine's Day, Easter, Pride, Lunar New Year and Diwali, with a Light, Normal or Heavy density. They pause behind the screensaver and respect the system's reduce motion setting
+- Focus Follower: with Halloween, Valentine's Day, Fireworks, Christmas, Easter, Pride, Lunar New Year or Diwali on, a holiday piece like Halloween's planchette follows the focused card on TV Home and takes the mouse pointer's place on desktop Home. It's on by default and can be turned off under Settings > Appearance > Seasonal Effects
 
 ## Loading Animations and Screensaver
 

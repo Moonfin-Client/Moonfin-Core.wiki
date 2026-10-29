@@ -204,7 +204,7 @@ Everything below is under Settings > **Appearance**.
 | Which libraries show up at all | Libraries > **Library Visibility** |
 | The order of your libraries | Libraries > **Library Order**. It's saved to your server account, so other apps you sign in to follow it too |
 | The names under library posters | Libraries > **Titles Under Posters**. Turn it off for just the artwork |
-| A screensaver, seasonal effects, the loading animation | Their own entries under Appearance. The screensaver is on TVs only. Seasonal effects have a **Density** setting for how much falls at once |
+| A screensaver, seasonal effects, the loading animation | Their own entries under Appearance. The screensaver is on TVs only. Seasonal effects have a **Density** setting for how much falls at once, and on TV and desktop a **Focus Follower** switch for the holiday piece that follows what you select on Home |
 | Theme music | Details Page > **Theme Music** |
 
 Moonbase users get most of these synced between their devices.

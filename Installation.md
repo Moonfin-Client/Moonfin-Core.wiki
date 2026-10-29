@@ -124,7 +124,7 @@ Pick one format. If you're unsure: **AppImage** works on any distribution, **deb
 
 On a Raspberry Pi 5 or another 64-bit ARM machine, use the `Moonfin_LinuxARM64_...` files.
 
-Moonfin is built for Wayland desktops. If you use an X11 session and something looks wrong, try signing in to a Wayland session.
+Moonfin runs on both Wayland and X11 sessions. Before 2.8.0, video on X11 played in software and could stutter, so update first if you see that.
 
 <details>
 <summary><b>Advanced:</b> Linux notes</summary>
