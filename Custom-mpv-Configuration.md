@@ -6,7 +6,7 @@ It applies only to the platforms that run libmpv: Windows, Linux, and Android ph
 
 ## Setup
 
-1. Go to **Settings > Playback & SyncPlay > Advanced Options**, find the **MPV configuration** section, and turn on **Enable Custom mpv.conf**.
+1. Go to **Settings > Playback > Advanced Playback**, find the **MPV configuration** section, and turn on **Enable Custom mpv.conf**.
 2. Click **Custom mpv.conf Path** and point it at your `mpv.conf` file.
    - On **Android**, the easiest flow is to keep `mpv.conf` in a normal user folder (for example `Downloads`) and select it with the picker.
    - If no path is set, Moonfin checks the application support directory and the current working directory automatically.
@@ -68,7 +68,7 @@ If you installed Moonfin as a **snap**, it can't read hidden folders like `~/.co
 
 ## Where scaling and shaders apply
 
-mpv only scales the picture to your screen when it draws into its own window, which happens on Windows (see [HDR on Windows](Playback-and-Codecs#hdr-on-windows)). On Linux, and on Windows when video plays inside the app's own video view, mpv draws at the video's own resolution and Moonfin stretches the result to fit. There, `scale`, `dscale`, `sigmoid-upscaling` and upscaling shaders such as FSRCNNX, Anime4K or NVScaler won't make the picture any sharper. Chroma scaling, `deband`, `dither`, tone mapping and the color adjustments still apply.
+mpv only scales the picture to your screen when it draws into its own window, which is the default on Windows (see [HDR on Windows](Playback-and-Codecs#hdr-on-windows)). On Linux, and on Windows when **Video Renderer** keeps the video inside the app's own video view, mpv draws at the video's own resolution and Moonfin stretches the result to fit. There, `scale`, `dscale`, `sigmoid-upscaling` and upscaling shaders such as FSRCNNX, Anime4K or NVScaler won't make the picture any sharper. Chroma scaling, `deband`, `dither`, tone mapping and the color adjustments still apply.
 
 ## Allowed and blocked options
 
@@ -84,7 +84,7 @@ mpv only scales the picture to your screen when it draws into its own window, wh
 
 On Windows and Linux, Moonfin starts mpv with `dither=fruit`, `scale=spline36`, `dscale=mitchell`, `cscale=spline36`, `sigmoid-upscaling=yes`, `tone-mapping=bt.2390` and `hdr-compute-peak=yes`. Your file is applied after these, so anything you set wins.
 
-The HDR output keys matter most on Windows with **Native HDR output** turned on (see [Playback and Codecs](Playback-and-Codecs#hdr-on-windows)). `target-colorspace-hint` only does something where mpv owns its own window, so on the normal texture path it's harmless but has no effect.
+The HDR output keys matter most on Windows when **Video Renderer** is on one of the Native window options, which is the default (see [Playback and Codecs](Playback-and-Codecs#hdr-on-windows)). `target-colorspace-hint` only does something where mpv owns its own window, so on the normal texture path it's harmless but has no effect.
 
 **Protected options** affect core playback and are ignored:
 

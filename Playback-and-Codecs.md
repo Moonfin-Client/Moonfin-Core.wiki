@@ -13,7 +13,7 @@ Moonfin picks the best playback engine for each platform on its own, so most peo
 
 | Platform | Backend | Notes |
 |---|---|---|
-| Android phones and tablets | Native Media3 / ExoPlayer (default), media_kit (libmpv) available | Change it under Settings > Playback & SyncPlay > Video Playback Preferences > **Playback Engine** |
+| Android phones and tablets | Native Media3 / ExoPlayer (default), media_kit (libmpv) available | Change it under Settings > Playback > Player > **Playback Engine** |
 | Android TV / Google TV / Fire TV | Native Media3 / ExoPlayer | Dolby Vision Profile 7 direct play, audio passthrough |
 | Windows, Linux, Web | media_kit (libmpv) | Broad codec coverage without platform-specific frameworks |
 | iOS, Apple TV (tvOS), macOS | AetherEngine (native Apple engine) | Dolby Vision Profile 7 conversion, TrueHD direct play on iOS |
@@ -24,6 +24,9 @@ Moonfin picks the best playback engine for each platform on its own, so most peo
 - The Android backend does hardware codec probing and HDR detection, so what direct plays follows what your device can actually decode. media_kit (libmpv) stays selectable there as the legacy option.
 - On macOS, media_kit remains only for trailers and theme music. Main playback is AetherEngine.
 - AetherEngine converts Dolby Vision Profile 7 dual layer to Profile 8.1 in real time via libdovi, so dual layer content keeps Dolby Vision. TrueHD direct plays on iOS, and HEVC transcodes work on Apple platforms.
+- Profile 7 FEL files, the dual layer kind with a full enhancement layer, have both layers decoded and combined at 12-bit when the file direct plays, instead of the enhancement layer being thrown away.
+- On iPhone, iPad and Apple TV, Settings > Playback > Player > **Video player** picks **Standard**, the player with Moonfin's own controls, or **Native Apple style**, the system player. Native is the default on Apple TV.
+- **Direct Play HEVC (Software Decode)** under Settings > Playback > Quality & Decoding lets the Apple TV HD play HEVC up to 1080p from the original file. It's off by default, since heavy files may stutter in software.
 
 </details>
 
@@ -39,7 +42,9 @@ What happens depends on your device:
 | Profile 8 decoder and a Dolby Vision display | Metadata converted to Profile 8.1, real Dolby Vision |
 | Anything else | Metadata stripped, the HDR10 picture underneath plays as plain HEVC |
 
-The **Dolby Vision Profile 7 Direct Play** setting controls this. Auto picks the route for your device. Enabled forces direct play. Disabled restores the old transcode.
+The **Dolby Vision Profile 7 Direct Play** setting under Settings > Playback > Quality & Decoding controls this. Auto picks the route for your device. Enabled forces direct play. Disabled restores the old transcode.
+
+Some devices, Fire TV 4K and 4K Max models among them, play Dolby Vision files that also carry HDR10+ with sound but a black screen. On those, the same screen has **Play Dolby Vision with HDR10+ as HDR10+**, which drops the Dolby Vision layer so the HDR10+ base plays. It's off by default.
 
 AV1 files that carry Dolby Vision (profile 10.1) play through their HDR10 base layer, on Android and on Apple devices alike, so you get the HDR10 picture underneath.
 
@@ -54,12 +59,18 @@ AV1 files that carry Dolby Vision (profile 10.1) play through their HDR10 base l
 
 ## HDR on Windows
 
-By default Windows playback converts HDR to SDR. Turn on **Native HDR output** under Settings > Playback & SyncPlay > Video Playback Preferences to send HDR video to the display untouched instead. It only kicks in when the title is HDR and Windows already has the display in HDR mode. **Auto HDR Switching**, in the same place, can turn HDR mode on for you when an HDR video starts and put it back afterwards.
+Windows plays every title in mpv's own window by default, which keeps motion smooth and sends HDR video to the display untouched when Windows has the display in HDR mode. **Video Renderer** under Settings > Playback > Quality & Decoding picks how that works:
 
-To check whether it's working, open the playback information during playback (**I** on a keyboard). The **HDR output** line says whether HDR is reaching the display, and if not, why.
+- **Native window**, the default, for every title.
+- **Native window for HDR only**, which keeps SDR titles inside the app.
+- **In-app**, which keeps every title inside the app and converts HDR to SDR.
+
+Try another option if video misbehaves. **Auto HDR Switching**, in the same place, can turn HDR mode on for you when an HDR video starts and put it back afterwards.
+
+To check whether it's working, open the playback information during playback (**I** on a keyboard). The **HDR** line under **Video** shows the title's range, and says *converted from* when HDR reached the display as SDR.
 
 <details>
-<summary><b>Advanced:</b> how native HDR output works</summary>
+<summary><b>Advanced:</b> how the native window works</summary>
 
 - mpv draws the video into its own window instead of the app's video texture, which is what lets the HDR signal through unchanged.
 - It's used by the full player only. Live TV and the mini player stay on the standard path.
@@ -93,7 +104,9 @@ To prevent that, the last known good answer is saved and reused on the next laun
 
 ## Audio passthrough
 
-On the TV backends (Android TV via Media3, Apple TV via AetherEngine), Moonfin can send AC3, EAC3, DTS, DTS-HD, TrueHD, and Atmos untouched to your AV receiver. Anything the receiver can't take is decoded in software and sent as PCM, so a track always plays.
+On the TV backends (Android TV via Media3, Apple TV via AetherEngine), Moonfin can send AC3, EAC3, DTS, DTS-HD, TrueHD, and Atmos untouched to your AV receiver. Anything the receiver can't take is decoded in software and sent as PCM, so a track always plays. On Apple TV, TrueHD and DTS go out as lossless multichannel PCM when the HDMI or eARC route takes more than two channels, instead of being turned into Dolby Digital Plus 5.1.
+
+If a TV or receiver struggles with one codec, **Transcode Audio Codecs** under Settings > Playback > Audio has the server convert just the codecs you pick, such as DTS or Opus, while the video plays untouched. Music still direct plays.
 
 <details>
 <summary><b>Advanced:</b> passthrough modes and transcoding behavior</summary>
@@ -105,9 +118,9 @@ On the TV backends (Android TV via Media3, Apple TV via AetherEngine), Moonfin c
 
 </details>
 
-On Android TV with the Media3 engine, **Passthrough output** under Settings > Playback & SyncPlay > Audio Preferences picks who packs the bitstream for the HDMI link. **Automatic, system packer (AudioTrack RAW)** is the default and leaves it to Android. **App packer (AudioTrack IEC)** has Moonfin pack it as IEC 61937 itself. Try the app packer if passthrough is silent or glitchy on your device, since the system packer is broken on some.
+On Android TV with the Media3 engine, **Passthrough Output** under Settings > Playback > Audio picks who packs the bitstream for the HDMI link. **Automatic, system packer (AudioTrack RAW)** is the default and leaves it to Android. **App packer (AudioTrack IEC)** has Moonfin pack it as IEC 61937 itself. Try the app packer if passthrough is silent or glitchy on your device, since the system packer is broken on some.
 
-The **Detected Audio Capabilities** section at the bottom of Audio Preferences shows what Moonfin found:
+The **Detected Audio Capabilities** section at the bottom of the Audio settings shows what Moonfin found:
 
 - **Locally Decoded Codecs** are the formats the player decodes on the device itself: AAC, AC3, EAC3, DTS, DTS-HD, TrueHD and FLAC. That list is the same on every engine.
 - **Transcode Target Codecs** are the formats the server is asked to convert audio into when a track really can't play. They follow your **Audio Fallback Codec** choice.
@@ -118,7 +131,9 @@ The **Detected Audio Capabilities** section at the bottom of Audio Preferences s
 - Embedded ASS fonts reach the libass renderer on Apple platforms, so styled subtitles render with their intended fonts.
 - Bitmap subtitles like PGS are positioned on the video itself rather than the whole player view.
 - During Live TV, embedded CEA-608/708 closed captions display on all platforms.
-- The subtitle track picker has a **Subtitle Delay** control for subtitles that are early or late. With the Media3 engine on Android it shifts them by up to 5 seconds either way, takes effect straight away, and goes back to zero when you start a new title. It's kept through quality and track changes.
+- The subtitle track picker ends with a **Subtitle Delay** row for subtitles that are early or late. It opens a slim bar at the bottom of the screen with minus, Reset and plus in 100 ms steps, so the picture stays in view. With the Media3 engine on Android it shifts them by up to 5 seconds either way, takes effect straight away, and goes back to zero when you start a new title. It's kept through quality and track changes.
+- **Secondary Subtitles** under Settings > Playback > Subtitles shows two subtitle tracks at once, on every player. Once it's on, the subtitle menu asks for the primary or secondary track. The secondary has to be an SRT or WebVTT track, external or embedded, and has its own delay, size, color and spacing. **Preferred Secondary Subtitle Language** puts a language at the top of its list. It's off by default.
+- **Prefer Text Subtitles** and **Prefer External Subtitles**, in the same place, rank text tracks above PGS and VobSub, or external files above embedded tracks, whenever Moonfin picks a track for you. Both are off by default.
 - On Android with Media3, PGS subtitles in a separate `.sup` file are drawn on the device, so they don't make the server transcode. PGS tracks inside the video file are still burned into the picture when a transcode is needed.
 - A subtitle the server is still extracting from a large file no longer holds the video back. Playback starts and the subtitle appears once it's ready. With mpv, a subtitle that failed to load is retried every ten seconds, up to five times, instead of a different language being picked in its place.
 - The text, stroke and background color pickers offer up to fifteen presets, grays, blue, magenta, navy and semi-transparent white among them, for SDR and HDR alike.
@@ -132,9 +147,10 @@ What reads well on an SDR picture often blows out on HDR. The text color, stroke
 
 ## Player options
 
-These live under Settings > Playback & SyncPlay > Video Playback Preferences.
+These live under Settings > Playback > Player.
 
-- **Crop black bars** finds letterbox bars that are encoded into the picture, crops them off, and then fills the screen. It works on Windows and Linux, and on Android with either engine. It's hidden on iPhone, iPad, Mac, Apple TV and web. It isn't the same as the **Auto Crop** zoom mode, which simply zooms the whole picture to fill the screen without looking for bars. Off by default.
+- **Crop Black Bars** finds letterbox bars that are encoded into the picture, crops them off, and then fills the screen. It works on Windows and Linux, and on Android with either engine. It's hidden on iPhone, iPad, Mac, Apple TV and web. It isn't the same as the **Zoom to Fill** zoom mode, which simply zooms the whole picture to fill the screen without looking for bars. Off by default.
+- **Recrop Interval** sets how often Crop Black Bars looks again: Once at start, the default, or every second, every 5 or every 10 seconds, so a film that changes aspect ratio stays cropped. While cropping is on, the zoom button in the player becomes a recrop button, and **B** recrops from a keyboard.
 - **Chapter Marks** marks where each chapter starts on the seek bar. Off by default, and it syncs through the Moonbase plugin.
 - **Pause While Scrubbing** sits under Trick Play and shows while preview thumbnails are on. Playback pauses while you seek and carries on when you press play. Turn it off to keep playing and jump straight to the new spot. On by default.
 

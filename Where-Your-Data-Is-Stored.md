@@ -21,14 +21,15 @@ On iOS and Apple TV, deleting the app does remove its data. If it comes back, it
 | Servers and profiles | App settings store | Yes, unless restored from a backup |
 | Settings and preferences | App settings store | Yes, unless restored from a backup |
 | Sign-in tokens | Platform secure storage (keychain or keystore) | Yes, except on macOS |
-| Kids Mode, blocked ratings and PIN codes | App settings store, kept per user. PINs are saved as a one-way hash, never the digits | Yes, unless restored from a backup |
+| Client certificates (mTLS) you added | Platform secure storage, next to the sign-in tokens. In the web app the browser keeps them | Yes, except on macOS |
+| Kids Mode, blocked ratings and PIN codes | App settings store, kept per user. PINs are saved as a one-way hash, never the digits. With the Moonbase plugin, the server also keeps a salted hash of your sign-in PIN so it works on your other devices | Yes, unless restored from a backup |
 | Offline database: the list of downloads and the series you follow for auto-download | `Moonfin/DB/offline.db` in the documents folder | Yes |
 | Downloads | See [Downloads](Downloads) | Yes |
 | Saved store themes, cached images and messages | `themes/`, `images/` and `messages/` beside the downloads | Yes |
 | Logs | Nothing on disk, they're held in memory only | Nothing to remove |
 | Crash reports waiting to be sent | App settings store, three at most | Yes |
 
-Diagnostic logs are never written to a file. They live in a buffer that's thrown away when the app closes, which is why [Collecting Logs](Collecting-Logs) asks you to reproduce a problem before sending a report. The one exception is a crash report: it waits in the settings store until your own server takes it, and it's dropped after 14 days or as soon as you turn off **Send crash reports to server**.
+Diagnostic logs are never written to a file. They live in a buffer that's thrown away when the app closes, which is why [Collecting Logs](Collecting-Logs) asks you to reproduce a problem before sending a report. The one exception is a crash report: it waits in the settings store until your own server takes it, and it's dropped after 14 days or as soon as you turn off **Send Crash Reports to Server**.
 
 Kids Mode and blocked ratings don't sync through the Moonbase plugin, so they only apply on the device where you set them.
 
@@ -111,6 +112,8 @@ To remove everything, delete the app, then delete `~/Library/Containers/org.moon
 | Sign-in tokens | your desktop keyring, through libsecret |
 | Offline database | `~/Documents/Moonfin/DB/offline.db` |
 | Downloads, themes, images | `~/.local/share/org.moonfin.linux/Downloads/` by default, or wherever you pointed it |
+
+The Flatpak runs without access to your home folder, so it keeps all of this, the offline database included, in its own data folder under `~/.var/app/org.moonfin.linux/`. A Flatpak that had a database under `~/Documents/Moonfin` copies it over once, so existing downloads survive.
 
 Older installs may use `~/.local/share/moonfin` instead, and Moonfin keeps using that folder if it already exists. Check both. Removing the package leaves either one in place, so delete it yourself if you want the app to forget everything.
 

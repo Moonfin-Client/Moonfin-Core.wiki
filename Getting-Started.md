@@ -4,7 +4,7 @@ You've installed Moonfin. This page gets you from the first screen to watching s
 
 ## Have these ready
 
-1. **A Jellyfin or Emby server** that is switched on. It can be your own PC or NAS, or one a friend or family member shares with you. Jellyfin 10.8 or newer and Emby 4.8 or newer both work.
+1. **A Jellyfin, Emby or Plex server** that is switched on. It can be your own PC or NAS, or one a friend or family member shares with you. Jellyfin 10.8 or newer and Emby 4.8 or newer both work. For Plex you sign in with your Plex account instead of typing an address, so you can skip the next item.
 2. **The server's address.** It's the same thing you would type in a web browser to reach it. Examples:
    - `http://192.168.1.20:8096` (a server on your home network)
    - `http://mynas:8096` (a home server by name)
@@ -16,14 +16,20 @@ Don't know the address? On the computer that runs the server, open the Jellyfin 
 ## Step 1: Add your server
 
 1. Open Moonfin. If a server is on the same Wi-Fi as you, it shows up under **Discovered Servers**. Tap it and skip to Step 2.
-2. Otherwise tap **Add Server** and type the address.
+2. Otherwise tap **Add Server**. It asks how you'd like to connect: **Server Address** for Jellyfin or Emby, **Sign in with Plex**, or **Emby Connect**.
+3. For an address, type it.
    - You can leave out `http://` and the port. Moonfin tries `https` and `http`, and the standard ports 8096 and 8920, on its own.
    - If your server uses a different port, include it, like `mynas:8000`.
-3. Tap **Connect**.
+   - A Plex server's address opens Plex sign-in instead.
+4. Tap **Connect**. Moonfin shows what it's checking, then **Server found** with the server's name, type and version. Tap **Continue**.
+
+**With Plex:** pick **Sign in with Plex**. Moonfin shows a short code. Go to plex.tv/link on any device and enter it, scan the QR code on a TV, or choose **Sign in with a password** to use your Plex email or username and password. Your Plex servers are then listed to pick from.
 
 If you get **Unable to connect to server**, open the same address in the browser on the same device. If the browser can't reach it either, the problem is the address or the network, not Moonfin. See [Common Problems](Common-Problems#cant-connect-to-the-server).
 
 If Moonfin says **the server's certificate isn't trusted**, the server uses a self-signed or home-made certificate. When it's a server you or someone you trust runs, press the button under the message to allow it and connect.
+
+If it says **this server needs a client certificate (mTLS)**, press **Add client certificate** and pick the `.p12` or `.pfx` file the server owner gave you. On a TV, **Send from phone** shows a QR code so you can pick the file on your phone instead. See [Common Problems](Common-Problems#cant-connect-to-the-server).
 
 The web version can't search your network, so there you always type the address.
 
@@ -33,17 +39,17 @@ The web version can't search your network, so there you always type the address.
 
 **With Quick Connect (Jellyfin only):** this saves typing a password with a TV remote.
 
-1. Tap **Quick Connect**. Moonfin shows a short code.
-2. On a phone or computer where you are already signed in to the same server, open the Jellyfin web page, click your user icon in the top right, choose **Quick Connect**, type the code and confirm.
+1. Tap **Quick Connect**. Moonfin shows a short code. On a TV, a computer or the web app it also shows a QR code.
+2. On a phone or computer where you are already signed in to the same server, open the Jellyfin web page, click your user icon in the top right, choose **Quick Connect**, type the code and confirm. Or scan the QR code with a signed-in phone, which opens the approval page with the code filled in. The QR code needs Jellyfin 10.9 or later.
 3. Moonfin signs in by itself within a few seconds.
 
 If it says Quick Connect is disabled, the server admin has to turn it on under Dashboard > General in Jellyfin.
 
-Moonfin stays signed in afterwards. To change that, go to Settings > Account & Security > Auto Login.
+Moonfin stays signed in afterwards. To change that, go to Settings > Account > Auto Login.
 
 ## Step 3: Answer the setup wizard
 
-Right after the first sign-in Moonfin asks how you want it to look. Every choice shows a live preview built from your own library, so pick whatever looks nice. Nothing here is permanent, it all lives under Settings > Personalization later, and Settings > About > **Run setup again** brings the wizard back. Tap **Skip setup** to accept the defaults.
+Right after the first sign-in Moonfin asks how you want it to look. Every choice shows a live preview built from your own library, so pick whatever looks nice. Nothing here is permanent, it all lives under Settings > Appearance later, and Settings > About > **Run setup again** brings the wizard back. Tap **Skip setup** to accept the defaults.
 
 | Question | What it decides |
 |---|---|
@@ -71,16 +77,18 @@ You don't have to change any of these. They're the ones people most often want.
 
 | If you... | Look at |
 |---|---|
-| Have an OLED TV or phone | Personalization > General Style > **OLED Mode** |
-| Want bigger text and buttons | Personalization > General Style > **UI Scaling**. It goes from Small up to Extra Large, and **Grandparents** and **Great-Grandparents** are bigger still |
-| Want different rows on the home screen, or a different order | Personalization > Home Screen > **Home Sections** |
-| Want the skip buttons to jump a different amount | Playback & SyncPlay > Video Playback Preferences > **Skip Forward Length** and **Skip Back Length** |
-| Have a soundbar or AV receiver (Android TV, Apple TV) | Playback & SyncPlay > Audio Preferences > **Passthrough**. Auto is right for most setups |
-| Want bigger or different-looking subtitles | Playback & SyncPlay > Subtitle Preferences > **Subtitle Customization** |
-| Plan to download for offline viewing | Playback & SyncPlay > **Offline Downloads** for quality and location. On Android TV also turn on **Enable offline downloads** at the top of that screen |
-| Share the device with children | Account & Security > **Kids Mode** and **Blocked Ratings**. See [Parental controls and Kids Mode](User-Guide#parental-controls-and-kids-mode) |
+| Have an OLED TV or phone | Appearance > **OLED Mode** |
+| Want bigger text and buttons | Appearance > **UI Scaling**. It goes from Small up to Extra Large, and **Grandparents** and **Great-Grandparents** are bigger still |
+| Want different rows on the home screen, or a different order | Appearance > Home Screen > **Rows** |
+| Want the skip buttons to jump a different amount | Playback > Player > **Skip Forward Length** and **Skip Back Length** |
+| Have a soundbar or AV receiver (Android TV, Apple TV) | Playback > Audio > **Passthrough**. Auto is right for most setups |
+| Want bigger or different-looking subtitles | Playback > Subtitles > **Subtitle Customization** |
+| Want two subtitles at once | Playback > Subtitles > **Secondary Subtitles** |
+| Plan to download for offline viewing | **Storage & Downloads** for quality and location. On Android TV also turn on **Enable Offline Downloads** at the top of that screen |
+| Share the device with children | Account > **Kids Mode** and **Parental Controls**. See [Parental controls and Kids Mode](User-Guide#parental-controls-and-kids-mode) |
 | Have Seerr on your server | Integrations > **Seerr**, sign in with your Jellyfin account |
-| Use a game controller to move around the menus | Personalization > General Style > **Gamepad navigation** |
+| Use a game controller to move around the menus | Appearance > **Gamepad Navigation** |
+| Type a lot with a TV remote | General > **Keyboard Style** |
 
 ## More than one server
 
@@ -93,6 +101,7 @@ Some features only appear once the server has the pieces they need. Ask whoever 
 - **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, and the web version of Moonfin.
 - **Seerr** (for requesting new movies and shows) is connected in the Moonbase plugin. In Moonfin you then sign in under Integrations > Seerr and get Request buttons on titles you don't have yet.
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
+- **On a Plex server**, anything that needs the Moonbase plugin, like Settings Sync, Seerr and custom rows, isn't available, and neither are the admin panel, SyncPlay or Quick Connect.
 - **Achievement Badges** need the Achievement Badges plugin on a Jellyfin server. Once it's there, they show up under Settings > Integrations > **Achievement Badges**, and if the admin turns friends on in the plugin, so do **Friends** and chat.
 
 ## What next

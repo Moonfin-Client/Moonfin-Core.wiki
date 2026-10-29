@@ -8,8 +8,9 @@ Plain fixes for the things people ask about most. Try the steps in order. If non
 2. **Are you on the same Wi-Fi as the server?** Addresses like `192.168.x.x`, `10.x.x.x` or a plain name like `mynas` only work at home. Away from home you need an address the server owner set up for outside access, or a VPN into your home.
 3. **Check the port.** Moonfin tries 8096 and 8920 by itself. If the server uses another port, type it after the address, like `mynas:8000`.
 4. **Turn off VPN apps and private DNS on the phone** for a moment. They often block home network addresses.
-5. **"This server's certificate isn't trusted"** means the server uses a self-signed or home-made certificate. If it's a server you or someone you trust runs, press the button under the message to allow it and retry, or turn on Settings > Account & Security > **Allow self-signed certificates** beforehand. Otherwise use the plain `http://` address on your home network, or ask the server owner for a proper certificate.
-6. **Is the server actually running?** Restart it, and check its firewall allows the port.
+5. **"This server's certificate isn't trusted"** means the server uses a self-signed or home-made certificate. If it's a server you or someone you trust runs, press the button under the message to allow it and retry, or turn on Settings > Account > **Allow Self-Signed Certificates** beforehand. Otherwise use the plain `http://` address on your home network, or ask the server owner for a proper certificate.
+6. **"This server needs a client certificate"** means the server, or a proxy in front of it, only lets in devices that present a certificate (mTLS). Press **Add client certificate** and pick the `.p12` or `.pfx` file the server owner gave you, or add it ahead of time under Settings > Account > **Client certificates**. On Android TV, Fire TV and Apple TV, **Send from phone** shows a QR code that opens a one time page on your local network where you pick the file. In the web app the browser handles certificates itself.
+7. **Is the server actually running?** Restart it, and check its firewall allows the port.
 
 ## Login failed
 
@@ -26,57 +27,61 @@ Usual reasons and what to do:
 | Reason | Fix |
 |---|---|
 | Slow Wi-Fi to the TV or phone | Use a network cable on the TV, or move the router. A 4K file needs a steady, fast connection |
-| A quality limit is set | Look for a quality or bitrate limit under Playback & SyncPlay > Video Playback Preferences and raise it |
+| A quality limit is set | Check **Max Streaming Bitrate** and **Max Resolution** under Playback > Quality & Decoding and raise them |
 | The audio track is something the device can't play | Pick another audio track in the player, or set up passthrough if you have a receiver (next section) |
 | Image-based subtitles (PGS, VobSub) on some platforms | Choose a text subtitle track (SRT) instead, or download one from the item's page. On Android, a PGS subtitle in a separate `.sup` file plays without a transcode, only PGS inside the video file still needs one |
-| Dolby Vision Profile 7 files on Android TV | Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 Direct Play**. Auto is the right choice for most devices |
+| Dolby Vision Profile 7 files on Android TV | Playback > Quality & Decoding > **Dolby Vision Profile 7 Direct Play**. Auto is the right choice for most devices |
 | The file format is unusual (WMV, AVI) | The server remuxes these. Nothing to do on the client |
 
 To see what actually happened: on desktop press **I** during playback for the stream information. On any platform, turn on logging (Settings > About > Diagnostics & Logging), play the item again, and the report names who declined direct play and why.
 
 ## No sound, or no sound on some movies
 
-- **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Moonfin normally converts those to something the TV understands. If a film is silent, go to Playback & SyncPlay > Audio Preferences and set **Passthrough** to **Auto** or **Disabled**.
+- **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Moonfin normally converts those to something the TV understands. If a film is silent, go to Playback > Audio and set **Passthrough** to **Auto** or **Disabled**.
 - **A soundbar or AV receiver over HDMI (Android TV, Apple TV):** set Passthrough to **Auto**. If Auto guesses wrong for your receiver, choose **Manual** and tick only the formats the receiver supports.
-- **Passthrough is silent, crackles or drops out on Android TV:** in Audio Preferences, set **Passthrough output** to **App packer (AudioTrack IEC)**. Some devices pack the bitstream badly, and this has Moonfin do it instead. It shows when the Media3 engine is in use.
+- **Passthrough is silent, crackles or drops out on Android TV:** in the same Audio settings, set **Passthrough Output** to **App packer (AudioTrack IEC)**. Some devices pack the bitstream badly, and this has Moonfin do it instead. It shows when the Media3 engine is in use.
+- **One codec gives the TV or receiver trouble**, such as DTS: tick it under Playback > Audio > **Transcode Audio Codecs**, and the server converts just that audio while the video plays untouched.
 - **Apple TV:** also check the Apple TV's own Settings > Video and Audio > Audio Format.
 - **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's processing, try the TV's game or PC picture mode.
 
 ## Subtitles missing, wrong, or ugly
 
 - Pick the track in the player: the subtitles button, or **C** on a keyboard. Off means none is selected.
-- Language and when subtitles show by default live under Playback & SyncPlay > **Subtitle Preferences**.
-- Size, color and background are under Subtitle Preferences > **Subtitle Customization**. HDR films can have their own style there.
-- Subtitles early or late? The subtitle track picker in the player has a **Subtitle Delay** control. On Android it shifts them by up to 5 seconds either way, and it goes back to zero when you start something new.
+- Language and when subtitles show by default live under Playback > **Subtitles**.
+- Size, color and background are under Subtitles > **Subtitle Customization**. HDR films can have their own style there. While a text subtitle plays, the player's subtitle menu also has **Subtitle Size** and **Vertical Offset** under the track list.
+- Subtitles early or late? The subtitle track picker in the player ends with a **Subtitle Delay** row that opens a bar with minus, Reset and plus in 100 ms steps. On Android it shifts them by up to 5 seconds either way, and it goes back to zero when you start something new.
+- The menu asks for a primary or secondary track? **Secondary Subtitles** is on under Playback > Subtitles. Turn it off for a single list again.
 - No suitable track? Open the movie or episode page, find the **Subtitles** section, and tap the download icon. This needs the OpenSubtitles plugin on the server.
 - Subtitles from a file with the same name as the video appear only if the server picked them up. Rescan the library on the server.
 
 ## Dolby Vision or HDR looks green, purple, washed out or too dark
 
-- **Android TV:** set Playback & SyncPlay > Video Playback Preferences > **Dolby Vision Profile 7 Direct Play** to Auto. If the colors are still wrong on that one file, set it to Disabled and let the server handle it.
-- **Windows:** HDR is converted to SDR unless **Native HDR output** is on in Video Playback Preferences, and even then Windows has to have the display in HDR mode. The playback information (**I**) has an **HDR output** line that says what happened. See [Playback and Codecs](Playback-and-Codecs#hdr-on-windows).
+- **Android TV:** set Playback > Quality & Decoding > **Dolby Vision Profile 7 Direct Play** to Auto. If the colors are still wrong on that one file, set it to Disabled and let the server handle it.
+- **Fire TV 4K or 4K Max, sound but a black screen** on Dolby Vision files that also carry HDR10+: turn on Playback > Quality & Decoding > **Play Dolby Vision with HDR10+ as HDR10+**. It only shows on the devices that need it.
+- **Windows:** HDR reaches the display untouched only when Windows has the display in HDR mode and **Video Renderer**, under Playback > Quality & Decoding, is on one of the Native window options. **In-app** converts HDR to SDR. The **HDR** line in the playback information (**I**) says *converted from* when HDR went out as SDR. See [Playback and Codecs](Playback-and-Codecs#hdr-on-windows).
 - Check the TV's HDMI input is set to its enhanced or deep color mode, and the HDMI cable is rated for 4K HDR.
 - Some boxes only output HDR when the TV's picture mode allows it. Try another picture mode.
 
 ## Black screen or crash when the app starts
 
 - **Android and Android TV:** clear the app's storage (Settings > Apps > Moonfin > Storage > Clear storage), open it, and sign in again.
-- **Linux:** install the `xdg-user-dirs` package, and if you used the tar.gz, install mpv (`libmpv`) too.
+- **Linux:** with the AppImage or the tar.gz, install the `xdg-user-dirs` package, and for the tar.gz install mpv (`libmpv`) too. The deb, rpm and AUR packages pull in `xdg-user-dirs` for you.
 - **Windows:** update the graphics driver from the GPU maker's website.
 - If it keeps happening, collect a log (see the end of this page) right after it fails.
 
 ## Home screen is empty or rows are missing
 
-- Rows can be switched off. Check Personalization > Home Screen > **Home Sections** and **Home Row Toggles**.
-- A library can be hidden under Personalization > Libraries > **Library Visibility**.
+- Rows can be switched off. Check Appearance > Home Screen > **Rows** and **Row Options**. The Rows editor lists disabled rows separately, grouped by kind, and hides rows that can't show, such as Live TV on a server without channels.
+- A library can be hidden under Appearance > Libraries > **Library Visibility**.
 - Pull down to refresh, or use **Retry Home Rows** when it appears.
 - If a whole server's rows are gone, tap your avatar and check the server is still connected.
 
 ## Downloads won't start, or disappeared
 
-- On Android TV and Fire TV the download buttons are off until you turn on Playback & SyncPlay > Offline Downloads > **Enable offline downloads**.
-- No **Downloads** entry in the navigation? It only appears once something is saved. If it still doesn't show, check Personalization > Navigation > **Show Downloads Button**.
-- **Not enough storage** means the file won't fit in the device's free space, and **Storage limit reached** means it won't fit under your **Storage Limit**. Free up space or raise the limit, and check the folder under Playback & SyncPlay > Offline Downloads > **Download Location**.
+- On Android TV and Fire TV the download buttons are off until you turn on Storage & Downloads > **Enable Offline Downloads**.
+- No **Downloads** entry in the navigation? It only appears once something is saved. If it still doesn't show, check Appearance > Navigation Bar > **Show Downloads Button**.
+- **Not enough storage** means the file won't fit in the device's free space, and **Storage limit reached** means it won't fit under your **Storage Limit**. Free up space or raise the limit, and check the folder under Storage & Downloads > **Download Location**.
+- Downloads vanishing after you watch them? **Remove Watched Downloads** under Storage & Downloads > Storage, or **Download Next Episodes** under Smart downloads, deletes watched ones. Set the first to Never, or turn on **Keep Downloaded** on the download sheet for that title.
 - A download in a smaller quality waits for the server to convert the file first. The **Active Downloads** tab shows the server's progress before the first byte arrives.
 - On iPhone, downloads live inside the app. Deleting the app removes them.
 - Auto-downloads of a smaller quality only run while Moonfin is open. See [Downloads](Downloads#auto-downloading-new-episodes).
@@ -90,15 +95,16 @@ To see what actually happened: on desktop press **I** during playback for the st
 
 ## A controller or remote does nothing in the menus
 
-- Turn on Personalization > General Style > **Gamepad navigation** to move around the app with a controller.
+- Turn on Appearance > **Gamepad Navigation** to move around the app with a controller.
 - For controllers inside games, see [Retro Games](Retro-Games#controls). The mapping screen has a test panel that shows what the app receives.
 
 ## A retro game won't start
 
-- If the error screen offers **Emulator settings**, open it and reset or change the setting you changed last, then press **Try again**. The same settings are under Playback & SyncPlay > **Emulator Cores**, next to each core.
+- If the error screen offers **Emulator settings**, open it and reset or change the setting you changed last, then press **Try again**. The same settings are under Playback > **Emulator Cores**, next to each core.
 - **Android:** the game's detail screen has an experimental **Hardware rendering** switch. If games stopped starting after it was turned off, turn it back on, because some cores, Nintendo 64 among them, can only render in hardware.
 - Where the detail screen has a core button, switching the game to **EmulatorJS (WebView)** often gets it running.
 - **PSP in the web app** on Jellyfin needs **Isolate the web app for PSP games** turned on in the Moonbase plugin. See [Retro Games](Retro-Games#platform-support).
+- **PlayStation games** in cue/bin, a big `.zip` or a `.7z` need plugin 2.5.0 on the server. `.7z` only works on Jellyfin, so on Emby use a `.zip` or the loose cue/bin. If the player says **This archive doesn't hold a PlayStation disc image**, the zip holds something no core reads, such as PSN `.pkg` files. Use a `.chd`, a `.pbp`, or a `.cue` with its `.bin` files instead.
 
 ## A title shows "4K - Deleted" but the 4K file plays fine
 

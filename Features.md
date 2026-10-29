@@ -25,11 +25,24 @@ One Flutter codebase spans phones, tablets, desktop, Android TV, Fire TV, Apple 
 - An optional gamepad navigation mode, off by default, so a connected controller can move focus and select items outside of games
 - Play and Resume on the item long-press menu, so something can start without opening it first
 - Settings search that finds screens and individual settings, shows where each result lives, and jumps straight to it
+- Settings grouped into Account, General, Appearance, Playback, Storage & Downloads, Integrations and About
+- Four keyboard styles on TV under Settings > General > Keyboard Style: Native, the TV's own keyboard, Classic, Glass, and Docked, the default, which fills the bottom of the screen. A key inside the keyboard switches style on the spot
 - Platform-specific build and release scripts for Android, Android TV, iOS, Apple TV, Linux, macOS, Windows (x64 and ARM64), and web
+
+## Plex
+
+Moonfin signs in to Plex Media Server as well as Jellyfin and Emby.
+
+- Add Server > **Sign in with Plex**, with a code to enter at plex.tv/link, a QR code on TV, or your Plex password. Typing a Plex server's address opens Plex sign-in too
+- Plex Home users each sign in with their own access to the server
+- Every address the server lists is tried each time Moonfin starts, local first and relays last, so the connection follows you between home and away
+- Home, libraries, search, collections and playlists, Live TV and DVR, and playback that direct plays or goes through Plex's transcoder
+- Downloads are always the original file
+- Anything that needs the Moonbase plugin, like Settings Sync, Seerr and custom rows, isn't available on Plex, and neither are the admin panel, SyncPlay or Quick Connect
 
 ## Detail Screen Styles
 
-Five layouts for the page a title or person opens on, picked in the setup wizard or under Personalization > Details Screen > Details Screen Style.
+Five layouts for the page a title or person opens on, picked in the setup wizard or under Appearance > Details Page > Details Screen Style.
 
 - **Classic**: the original layout, with everything centered in one stack
 - **Modern**: a responsive cinematic layout with tabs, and the default
@@ -42,10 +55,14 @@ Every style shares a few things:
 - A Metadata Row you can reorder and trim, synced through Moonbase, including upcoming episode air dates from Sonarr with TMDB as a fallback
 - Action Buttons on Screen sets how many buttons show before the rest fold into More Actions
 - Sections hides parts of the page, such as chapters, extras, More Like This or the Seerr sections. It only lists what the current style draws, one switch hides a section in every style, and the choice is kept per kind of device and synced through Moonbase
+- TMDB user reviews for movies and series after More Like This, when the Moonbase plugin has a TMDB key
+- A trailer picker with thumbnails when a title has more than one trailer
 
 ## Ebook & Audiobook Support
 
-**Ebooks:** read EPUB, MOBI, AZW/AZW3, and PDF in the app. Comic archives (CBZ, CBR, CB7, CBT) render with a two-page spread on desktop, zoom and pan, and page caching. Reader themes include Light, Dark, and Sepia.
+**Ebooks:** read EPUB, MOBI, AZW/AZW3, and PDF in the app. Comic archives (CBZ, CBR, CB7, CBT) render with a two-page spread on desktop, zoom and pan, and page caching. Reader themes include Light, Dark, and Sepia. The EPUB reader turns pages, with a Scroll switch for continuous scrolling, and keeps your position in sync with Jellyfin in the same format jellyfin-web uses. Comic and PDF progress syncs with your server too.
+
+Book libraries come in three styles under Settings > Appearance > Libraries > **Book Library Style**: Classic, Bookstore (the default) and Reading Room.
 
 **Audiobooks:** play M4B and multi-file audiobooks with chapter navigation, position bookmarks, and resume tracking. Download whole audiobooks for offline listening.
 
@@ -61,6 +78,10 @@ Browse and play retro game libraries hosted by the Moonbase server plugin, right
 - Arcade support through FBNeo, with the server matching ROMs against pinned FBNeo and MAME data files
 - Hardware rendering for native cores on Android, so N64 plays on Shield and Fire TV Cube class devices
 - Emulator settings can be changed before a game launches
+- Battery saves sync between devices along with save states, on the native player and EmulatorJS
+- Your own RomM account can be linked when a game library is backed by RomM, so saves for RomM games carry over to and from RomM's own player
+- PlayStation discs as a loose cue/bin, a `.zip` or a `.7z`, with plugin 2.5.0. `.7z` works on Jellyfin, not on Emby
+- Touch controls laid out per console on phones and tablets, with analog sticks for PS1, N64 and PSP and the DS lower screen, plus a Game orientation setting for playing in portrait
 
 ## Casting and Session Control
 
@@ -102,7 +123,9 @@ Messages your admin sends through Moonbase arrive in a messages window rather th
 
 Manage your server without leaving the client.
 
-- Views for settings, users, libraries, logs, devices, and analytics
+- Views for settings, users, libraries, logs, devices, and analytics, grouped into Overview, Library, Playback, People and System
+- A search across every admin setting, with a Save and Discard bar for unsaved edits
+- It's there for admins on phones, tablets, desktop and web, on Jellyfin and on Emby 4.9 and later
 - An Identify dialog for admins to match items to the correct metadata
 
 ## Browsing Libraries
@@ -112,7 +135,11 @@ Manage your server without leaving the client.
 - Group By options for Movie and TV libraries, including Decade, Genre, and Parental Rating
 - Libraries can scroll horizontally instead of as a grid
 - Folder View, right under Show Alphabet in a library's Sort & Filter, lists the library one folder at a time. Home Videos and libraries with no type start in it, and each device remembers the choice per library
-- Titles Under Posters, under Settings > Personalization > Libraries, turns off the title and details under library cards and syncs through Moonbase
+- Titles Under Posters, under Settings > Appearance > Libraries, turns off the title and details under library cards and syncs through Moonbase
+- Video Library Style, in the same place, picks the header of movie, show and playlist grids: Classic, the original, Modern, with search and labeled Sort, Group and Show pills in one bar, or Docked, with everything in a side panel on TV and desktop and a floating bottom bar on phones
+- Music Library Style picks Classic, Quick Access or Immersive, the default
+- An A to Z scrub rail on phones to jump to a letter
+- Show Libraries Individually, under Settings > Appearance > Navigation Bar, gives every library its own button instead of the Libraries menu
 - Library Order sets the order of your libraries for My Media, the recently added rows and the navigation, saved to your server account so other apps follow it too
 - Sort & Filter has a Clear for each category, and a search box on any list of ten or more values, so a TV remote can undo one filter without scrolling the whole panel
 
@@ -149,7 +176,9 @@ Rotating featured content on the home screen with rich backdrop presentation.
 - Six layouts to choose from: Moonfin, MakD, Bookshelf, Gallery, Banner, and Aya
 - Aya is a rounded hero with the title logo, an ambient background taken from the artwork, expanding focus, and slide transitions
 - Can feature your Collections or trending and library content, with optional in-bar trailer previews
-- Shows quick-glance metadata like ratings, genres, runtime, and overview
+- Shows quick-glance metadata like ratings, genres, runtime, and overview, with its own Ratings settings apart from Home rows and the details page
+- External Lists mixes titles from the IMDb and TMDB charts and your custom rows into the bar, or fills it with them
+- Peek Home Rows shows the top half of your first row along the bottom of the bar on TV and desktop
 
 ## Themes and Theme Store
 
@@ -157,18 +186,19 @@ Rotating featured content on the home screen with rich backdrop presentation.
 - A full theming system with a built-in Theme Store to browse and manage themes
 - An in-browser theme editor for building and previewing themes, with sync back to the server plugin
 - Navbar icon color cycling and a range of bundled themes, including Neon Pulse
-- Seasonal effects on Home: Snow, Christmas, Fireworks, Confetti, Spring Petals, Fireflies, Falling Leaves and Halloween, with a Light, Normal or Heavy density. They pause behind the screensaver and respect the system's reduce motion setting
+- Seasonal effects on Home: Snow, Christmas, Fireworks, Confetti, Spring Petals, Fireflies, Falling Leaves, Halloween, Valentine's Day, Easter, Pride, Lunar New Year and Diwali, with a Light, Normal or Heavy density. They pause behind the screensaver and respect the system's reduce motion setting
 
 ## Loading Animations and Screensaver
 
-- A custom loading animation under Personalization > Loading Animation: the Moonfin logo, a spinner, the runner, or moon phases, in one of nine spots or bouncing around the screen, with its own size, speed and optional text
+- A custom loading animation under Appearance > Loading Animation: the Moonfin logo, a spinner, the runner, or moon phases, in one of nine spots or bouncing around the screen, with its own size, speed and optional text
 - Skeleton placeholders while content loads
-- Animation Speed settings under General Style for page transitions, navigation and Modern card transitions, on desktop and TV
+- Page Transitions and Navigation Speed under Appearance, and Modern Cards Transition Speed under Appearance > Home Screen, on desktop and TV
 - A screensaver on TV with grouped settings and a live preview. It shows library art filtered by content type, library, collection, genre and age rating, or a black or gradient backdrop (Moonfin, Calm, Neon Pulse, Aurora), with an optional Moonfin logo, clock or runner that has its own speed, position and size. Its settings sync through Moonbase
 
 ## Cinema Mode and Segment Skipping
 
 - Cinema Mode pre-rolls and intros play before movies and TV episodes, and are excluded from progress reporting
+- Cinema Mode Skip Button, off by default, shows a Skip button for ten seconds on each pre-roll longer than that
 - Skip intro and skip credits controls, with a skip action settable per media segment type
 - Skip buttons can hide themselves automatically instead of sitting on screen for the whole segment
 - SponsorBlock integration to skip sponsor and promo segments during trailer playback
@@ -225,6 +255,10 @@ Trickplay previews show while scrubbing, as a single thumbnail, a filmstrip of t
 - A quick channel changer on TV: press Up during live playback, or pick Channels next to Guide, for a strip of channel cards in guide order that wraps around
 - An optional Live TV button in the navigation, off by default
 - A stalled channel recovers on its own with up to three paced attempts, showing Reconnecting while it works and a Retry card if it can't. On-demand transcodes that run dry get the same limited retries
+- Rewind and Jump to Live on channels whose stream keeps at least a minute of rewind window, with Media3 on Android and on iPhone, iPad, Mac and Apple TV
+- A record button in the Live TV player for the program or its whole series
+- Record Series asks for All Episodes, Episodes Not Already Recorded or New Episodes Only, and Series Settings changes it later
+- An optional On Now section of its own in the Home rows, off by default
 - DVR recordings and schedule management in-app
 
 ## In-App Trailer Previews
@@ -241,8 +275,12 @@ Six configurable slots around the progress bar, above and below it on the left, 
 - Pre-playback track selection and ongoing track control
 - Show, hide, and reorder player OSD buttons and details screen action buttons per device type, synced across devices
 - Still-watching flow and next-up handling
-- Crop black bars finds letterbox bars encoded into the picture, crops them and fills the screen, on Windows, Linux and Android
-- Native HDR output on Windows sends HDR video to the display untouched when the display is already in HDR mode and the title is HDR
+- Two subtitle tracks at once on every player, after turning on Settings > Playback > Subtitles > Secondary Subtitles
+- An Episodes button in the player with season tabs for every episode of the season you're watching
+- A mini player on macOS, Windows and Linux that keeps the video playing in a bar along the bottom while you browse
+- Crop black bars finds letterbox bars encoded into the picture, crops them and fills the screen, on Windows, Linux and Android. Recrop Interval can scan again every 1, 5 or 10 seconds for films that change aspect ratio
+- Windows plays every title in mpv's own window by default, which keeps motion smooth and sends HDR to the display untouched. Video Renderer can switch to the native window for HDR only, or to the in-app path
+- Transcode Audio Codecs has the server convert only the audio codecs you pick, such as DTS, while the video plays untouched
 - A Passthrough output choice on Android TV between the system packer and the app's own, for receivers where passthrough is silent or glitchy
 - Fifteen subtitle colors for the text, its outline and the background, with a separate style for HDR
 - Chapter Marks, off by default, mark where each chapter starts on the seek bar
@@ -252,19 +290,22 @@ Six configurable slots around the progress bar, above and below it on the left, 
 - Reorder and toggle home sections, for example Continue Watching, Next Up, and Latest
 - A Max days in Next Up setting controls how far back Next Up reaches
 - A seasonal row of holiday movies from your library, with Seerr suggestions when Seerr is set up, for New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali. Each holiday can be switched off, the country follows the device unless you pick one, and it needs the Moonbase plugin
+- Home rows and the media bar each have their own Ratings section, apart from the details page
+- A Default Action for Continue Watching and Next Up can make selecting a card start playing right away
+- Home Screen Backdrop picks Off, Full Screen, Corner or Top on TV and desktop
 - Home row preferences sync through the plugin
 - A reset button restores the defaults
 
 ## Parental Controls & PIN
 
-- PIN code protection for sensitive settings and actions
-- Blocked Ratings work as a ceiling: blocking a rating blocks everything stronger too, and ratings Moonfin can't rank sit in their own list and only block themselves
+- PIN code protection for sensitive settings and actions. With the Moonbase plugin, a sign-in PIN follows you to your other devices, and the device keeps a copy for when the server can't be reached
+- Blocked ratings, under Settings > Account > Parental Controls, work as a ceiling: blocking a rating blocks everything stronger too, and ratings Moonfin can't rank sit in their own list and only block themselves
 - Blocked titles are hidden everywhere, including search, suggestions, favorites, libraries, folders, the media bar and multi-server rows, and they won't open or play. Episodes go by their series rating
 - Blocked ratings are stored per server and per user
 
 ### Kids Mode
 
-Kids Mode strips the app back to what a child needs and locks the way out behind its own PIN, set fresh each time from Settings > Account & Security > Kids Mode.
+Kids Mode strips the app back to what a child needs and locks the way out behind its own PIN, set fresh each time from Settings > Account > Kids Mode.
 
 - Settings collapse to a single Exit Kids Mode entry, and admin, Seerr, Live TV, SyncPlay and the libraries menu leave the navigation
 - Home keeps library tiles, the latest additions, and a combined Continue Watching and Next Up row, and search drops the Seerr tab
@@ -281,6 +322,8 @@ The full details are on [Downloads](Downloads).
 
 - Auto-download for series you follow, keeping a set number of unwatched episodes and removing watched ones after a delay you choose. It checks when Moonfin connects or comes back to the front, when the server adds episodes, when you tap Check now, and in the background on iOS and Android
 - A Downloads home with an Active Downloads tab, a screen per show, a storage strip, search, and sorting by size, name or date added
+- Smart downloads on phones and tablets keep the next episodes of a show you're watching downloaded and delete each one once it's watched
+- Remove Watched Downloads deletes movies and episodes you downloaded yourself once you've watched them, with a Keep Downloaded switch to protect a title or series
 - Series, seasons and collections can download just what you haven't watched
 - Original quality downloads show their transfer rate and time left
 - A download that won't fit is refused before it starts

@@ -30,14 +30,18 @@ Moonfin shows any library the plugin reports as a game library. If you have not 
 ## Playing a game
 
 1. Open a game library, pick a system, then pick a game.
-2. The detail screen shows box art, metadata, and pills for whether a **BIOS** and a **saved state** are present.
-3. Press **Play** to start fresh, **Continue** to resume from your last save state, or **Restart**.
+2. The detail screen leads with an in-game snapshot, with the year, genre and players under the title, a line saying whether the server has a save for you, and a facts grid that includes whether the game needs a **BIOS**.
+3. Press **Play**, or **Continue** when a save was found. **Start fresh**, beside it, starts over instead.
 
-During play, hold **Start + Select** (or the equivalent on your input device) to open the in-game menu: Resume, Save state, Load state, Restart, Fast-forward, per-core Emulator settings, and Exit. Save states are written back to the server when you change them and when you exit, so they follow you to your other devices. Emulator settings you change from that menu are saved on the server too, but for that game on that device only, because a frame skip or color depth that suits a fast box can make a slower one worse.
+During play, hold **Start + Select** (or the equivalent on your input device) to open the in-game menu: Resume, Save state, Load state, Restart, Fast-forward, per-core Emulator settings, and Exit. On phones and tablets it also has a **Game orientation** item for switching between landscape and portrait while you play. Save states are written back to the server when you change them and when you exit, so they follow you to your other devices. Emulator settings you change from that menu are saved on the server too, but for that game on that device only, because a frame skip or color depth that suits a fast box can make a slower one worse.
 
 If a native core won't start, the error screen offers **Emulator settings** and **Try again** where the core's settings can be read, so a setting that broke it can be changed or reset without launching the game.
 
 On Android, the detail screen of a game that plays through a native core also has a **Hardware rendering** switch, marked experimental. It's on by default and lets cores that draw with the GPU, Nintendo 64 being the main one, render through it. That's what makes N64 playable on a strong box like an Nvidia Shield or a Fire TV Cube. Turning it off only helps if hardware rendering misbehaves on your device, and cores that can only render in hardware won't start without it. The switch applies to every game, not just the one you're looking at.
+
+## RomM accounts
+
+When a server admin backs a game library with RomM through the Moonbase plugin, the game library gets a **RomM account** button. It shows a code to approve in RomM, with an **Open RomM** button on phones and computers and a QR code on TV. Once it's linked you browse with your own RomM account, and saves for RomM games go to it, so progress carries over to and from RomM's own player. This needs plugin 2.5.0.
 
 ## Platform support
 
@@ -56,7 +60,7 @@ PSP games in the web app need cross-origin isolation, which the page only gets w
 
 Moonfin has two emulator backends and picks the right one per system automatically:
 
-- **Native libretro** (default) renders directly in the app for the best performance. Controlled by the **Native Emulation** toggle in Settings > Playback & SyncPlay, which only shows where both backends exist.
+- **Native libretro** (default) renders directly in the app for the best performance. Controlled by the **Native Emulation** toggle in Settings > Playback > Games, which only shows where both backends exist.
 - **EmulatorJS** runs the game in an embedded web player, served by the Moonbase plugin, for systems the native backend doesn't cover on your platform.
 
 Where a game has more than one way to run, the core button on its detail screen picks which one that game uses, a **Native core** or **EmulatorJS (WebView)**.
@@ -65,14 +69,14 @@ Where a game has more than one way to run, the core button on its detail screen 
 
 ## Cores
 
-- **Android, Windows, and Linux** download cores on demand. Open **Settings > Playback & SyncPlay > Emulator Cores** and download the systems you want.
+- **Android, Windows, and Linux** download cores on demand. Open **Settings > Playback > Emulator Cores** and download the systems you want.
 - **macOS** ships every core in the app bundle, so there is nothing to download.
 - **iOS and Apple TV** ship with a fixed set of six bundled cores and can't download more, because the App Store forbids downloading executable code.
 - Each downloaded core has a settings button next to it that opens that system's emulator settings without starting a game. They're what a game on that core starts with until it has settings of its own from the in-game menu. On Android you can change them there before you launch anything. Windows and Linux can't read them yet, but they still get **Reset to defaults**, which clears what was saved.
 
 ### Which systems can I play?
 
-The cores below are the ones Moonfin knows about. Android, Windows and Linux list them under Settings > Playback & SyncPlay > **Emulator Cores** and download each on request. macOS ships all of them. iPhone and Apple TV ship the six marked with a tick and can't add more.
+The cores below are the ones Moonfin knows about. Android, Windows and Linux list them under Settings > Playback > **Emulator Cores** and download each on request. macOS ships all of them. iPhone and Apple TV ship the six marked with a tick and can't add more.
 
 | System | Core | iPhone and Apple TV |
 |---|---|---|
@@ -102,8 +106,10 @@ Input works across every play-capable platform:
 
 - Hardware gamepads (Android, desktop, and browser Gamepad API)
 - Keyboard, mapped to a RetroPad layout
-- An on-screen touch pad on phones and tablets
+- On-screen touch controls on phones and tablets, laid out for each console, with analog sticks for PS1, N64 and PSP, the N64 C buttons and Z, L2 and R2, and the DS lower touchscreen
 - The Siri remote on Apple TV
+
+On phones and tablets, Settings > Playback > Games > **Game orientation** picks Landscape, Portrait or Auto.
 
 On Android and desktop you can remap a controller. The remapping screen reads the actual controller you press, so you bind each button by pressing the one you want. A remapped pad can never lock you out of the pause menu, because menus always fall back to the default layout.
 
@@ -122,10 +128,11 @@ Remapped buttons are saved for that game and that controller, so your other game
 ## Save states and downloads
 
 - **Save states** are stored on the server per user and sync between your devices.
+- **Battery saves**, the game's own save, sync the same way on both the native player and EmulatorJS. A save that never reached the server is uploaded the next time you play instead of being overwritten.
 - **BIOS files** are served by the server per game where a system needs one.
-- ROMs can be downloaded for offline access from the same screens used for other media. Manage them under the downloaded games list in Settings.
+- ROMs can be downloaded for offline access from the same screens used for other media. Manage them under Settings > Playback > **Downloaded Games**.
 
-`.zip` and `.7z` ROM archives both work. The Moonbase server plugin unpacks them and sends the client the raw ROM, so no archive handling happens on your device. PlayStation games are the exception. A disc can be a `.cue` plus several `.bin` tracks, so the player gets the whole set as a `.zip` and unpacks it on your device.
+`.zip` ROM archives work on both servers. `.7z` archives work on Jellyfin with plugin 2.5.0 or newer, and don't work on Emby yet. The Moonbase server plugin unpacks them and sends the client the raw ROM, so no archive handling happens on your device. PlayStation games are the exception. A disc can be a `.cue` plus several `.bin` tracks, so the player gets the whole set as a `.zip` and unpacks it on your device. With plugin 2.5.0, a loose `.cue` and its `.bin` tracks in a PlayStation folder show up as one game, and a zipped or `.7z` disc over 512 MB no longer fails with a 413 error. `.pbp` games open in EmulatorJS.
 
 ## Limitations
 

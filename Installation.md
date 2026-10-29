@@ -19,11 +19,11 @@ Once installed, [Getting Started](Getting-Started) walks you through connecting 
 | **Other Linux** | [Releases page](https://github.com/Moonfin-Client/Moonfin-Core/releases/latest) | Pick a package format below |
 | **Web browser** | Nothing to install | Served by the [Moonbase server plugin](https://github.com/Moonfin-Client/Plugin), see [Web](#web) |
 
-Minimum versions: Android 7.0, Fire OS 6, iOS 18.0, tvOS 18.0, macOS 15.0 (Sequoia), Windows 10.
+Minimum versions: Android 7.0, Fire OS 6, iOS 18.0, tvOS 18.0, macOS 15.0 (Sequoia), Windows 10. Apple devices on an older system can't install 2.8.0 and stay on 2.7.0.
 
 Samsung (Tizen) and LG (webOS) TVs aren't covered by this app. They have their own Moonfin client, from the [Smart-TV](https://github.com/Moonfin-Client/Smart-TV) project.
 
-Both Jellyfin (10.8 or newer) and Emby (4.8 or newer) servers work.
+Jellyfin (10.8 or newer), Emby (4.8 or newer) and Plex servers all work.
 
 ## Installing a release file yourself
 

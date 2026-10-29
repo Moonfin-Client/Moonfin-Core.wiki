@@ -9,7 +9,7 @@ Save movies, shows, music, and books onto your device and play them with no inte
 3. Pick a quality if asked (see the next section), or let the default apply.
 4. Progress shows on the item itself and on the **Active Downloads** tab of the Downloads screen. You can keep using the app, and downloads carry on in the background.
 
-The default quality and the folder are under Settings > Playback & SyncPlay > **Offline Downloads**.
+The default quality and the folder are under Settings > **Storage & Downloads**.
 
 Before a download starts, Moonfin checks that it fits, both in the free space on the device and under the **Storage Limit** if you set one. If it won't fit, the download is refused with a message saying so, **Not enough storage** with how much it needs and how much is free, or **Storage limit reached**, instead of failing halfway.
 
@@ -17,11 +17,12 @@ While a download runs, its notification names the show and episode, and on Andro
 
 ## Finding, playing and deleting downloads
 
-- Everything you saved is under **Downloads** in the navigation bar. The entry only shows once something is saved, and it goes away again when the last download is deleted. You can hide it for good under Personalization > Navigation > **Show Downloads Button**.
+- Everything you saved is under **Downloads** in the navigation bar. The entry only shows once something is saved, and it goes away again when the last download is deleted. You can hide it for good under Appearance > Navigation Bar > **Show Downloads Button**.
 - The Downloads screen has a tab per kind of media you've saved (Movies, TV Shows, Episodes, Music, Books) next to **All**, plus **Active Downloads** for what's still transferring or queued. The buttons at the top search your downloads, and the more menu sorts them by size, name or date added or lets you **Select items** to delete several at once. A bar shows how much space each kind takes, including images and the database.
 - Downloaded items play from there without any connection, with the same controls as streaming. Episodes group under their series, and a series opens its own screen with the episodes split by season.
 - Each item has a menu with **Play** (**Read** for a book), **Play from start** once you've started it, **Go to details** and **Delete download**. A series has **Open show**, **Play next unwatched**, **Go to details**, and a delete for all of its episodes.
-- To remove one, open it and tap **Delete Downloaded Files** (**Delete Downloaded** on an album), or delete it from the Downloads screen. Downloaded games have their own list under Playback & SyncPlay > **Downloaded Games**.
+- To remove one, open it and tap **Delete Downloaded Files** (**Delete Downloaded** on an album), or delete it from the Downloads screen. Downloaded games have their own list under Settings > Playback > **Downloaded Games**.
+- **Remove Watched Downloads**, under Settings > Storage & Downloads > Storage, deletes movies and episodes you downloaded yourself once you've watched them: right after watching, 1 day after or 1 week after. **Never** is the default, and only what you watch after turning it on is removed. The **Keep Downloaded** switch on the download sheet protects a title or a whole series from it.
 - Deleting the app deletes its downloads. On iPhone, offloading the app keeps them, just like the rest of its documents.
 
 ## Auto-downloading new episodes
@@ -33,15 +34,15 @@ On an iPhone, iPad or Android phone or tablet, Moonfin can keep a series topped 
 
 From then on, episodes that reach your server after you started following download by themselves, oldest first, up to the number of unwatched episodes you want to keep. The episodes that were already there are yours to download by hand, **All unwatched episodes** being the quick way. To stop, open the same menu and choose **Stop auto-download**.
 
-The rules live under Settings > Playback & SyncPlay > Offline Downloads > **Automatic downloads**:
+The rules live under Settings > Storage & Downloads > **Automatic downloads**:
 
 | Setting | What it does | Default |
 |---|---|---|
-| Enable automatic downloads | Pauses every followed series when off, without forgetting them | On |
-| Keep unwatched episodes | How many unwatched episodes of a series stay downloaded at once: 1, 2, 3, 5, 10 or All | 3 |
-| Delete downloaded episodes | Removes auto-downloaded episodes once you've watched them: Never, Right after watching, 1 day after watching or 1 week after watching | Never |
-| Check in the background | Lets the system check for new episodes while Moonfin is closed | On |
-| Check now | Checks every followed series right away and shows how the last check went | |
+| Enable Automatic Downloads | Pauses every followed series when off, without forgetting them | On |
+| Keep Unwatched Episodes | How many unwatched episodes of a series stay downloaded at once: 1, 2, 3, 5, 10 or All | 3 |
+| Delete Downloaded Episodes | Removes auto-downloaded episodes once you've watched them: Never, Right after watching, 1 day after watching or 1 week after watching | Never |
+| Check in the Background | Lets the system check for new episodes while Moonfin is closed | On |
+| Check Now | Checks every followed series right away and shows how the last check went | |
 
 Below those, **Followed series** lists each series with its quality and its last check, and the cross next to one stops following it.
 
@@ -57,6 +58,17 @@ Below those, **Followed series** lists each series with its quality and its last
 
 </details>
 
+## Smart downloads
+
+Smart downloads keep the next episodes of whatever you're watching ready, without following the series first. They're on iPhone, iPad and Android phones and tablets, under Settings > Storage & Downloads > **Smart downloads**:
+
+| Setting | What it does | Default |
+|---|---|---|
+| Download Next Episodes | When you finish an episode, on this device or another one, Moonfin downloads the next ones. Episodes it downloads this way are deleted once watched | Off |
+| Episodes to Keep Downloaded | How many of the next episodes stay downloaded, from 1 to 10 | 1 |
+
+Only episodes watched after you turn it on count, it only swaps out episodes it downloaded itself, and the episode that's playing is never deleted. It uses your default download quality and follows **WiFi-Only Downloads** and the **Storage Limit**. The setting is kept per account on each device.
+
 ## Picking a quality
 
 **Original** downloads the exact file from your server. It gives the best quality and the biggest file.
@@ -71,7 +83,9 @@ The other presets ask the server to convert the file to a smaller one before it 
 | Low | 480p | ~490 MB |
 | Mobile | 360p | ~250 MB |
 
-Books and audiobooks always download in their original format.
+Books and audiobooks always download in their original format, and so does everything from a Plex server, with its subtitles saved as separate files.
+
+On Jellyfin and Emby, a download follows the version you picked on the details page, with that version's size, codecs and subtitles.
 
 <details>
 <summary><b>Advanced:</b> what the presets encode</summary>
@@ -91,13 +105,15 @@ Transcoded downloads use HEVC (H.265) video and AAC audio in an MP4 container. C
 
 Downloads work on phones, tablets, desktop, and Android TV, which includes Google TV and Fire TV. Apple TV can't download.
 
-On Android TV, the download buttons are off by default. Turn them on under Settings > Playback & SyncPlay > Offline Downloads > **Enable offline downloads**. A TV that has removable storage can also save to it.
+On Android TV, the download buttons are off by default. Turn them on under Settings > Storage & Downloads > **Enable Offline Downloads**. A TV that has removable storage can also save to it.
 
 In the web app, **Download** hands the file straight to your browser, which saves it like any other file download. It doesn't show up in Moonfin's Downloads screen and doesn't play offline inside the app.
 
 ## Watching a download
 
-Downloaded items play with the same controls as streamed ones. Your resume position is tracked, and downloaded subtitles work offline. Saved episodes group under their series on the Downloads screen.
+Downloaded items play with the same controls as streamed ones. Your resume position is tracked, and downloaded subtitles work offline. Downloads also keep the server's intro and credits markers, so Skip Intro and Skip Credits work offline too. Saved episodes group under their series on the Downloads screen.
+
+A downloaded video also has **Play from Server** in its long-press menu and in Advanced Playback, for when you want the server's copy in better quality than the download.
 
 To download subtitles alongside your media, see the [User Guide](User-Guide).
 
@@ -124,7 +140,7 @@ Audiobooks/{Author}/{Collection}/
 Books/{BookName}/
 ```
 
-On desktop and Android you can pick a different folder under Offline Downloads > **Download Location**. Android can also use **Save to Downloads folder**, which puts the files in `Downloads/Moonfin` where other apps can see them.
+On desktop and Android you can pick a different folder under Storage & Downloads > **Download Location**. Android can also use **Save to Downloads Folder**, which puts the files in `Downloads/Moonfin` where other apps can see them.
 
 <details>
 <summary><b>Advanced:</b> exact storage paths</summary>
