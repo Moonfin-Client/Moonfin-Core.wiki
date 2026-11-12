@@ -6,7 +6,7 @@ Plain fixes for the things people ask about most. Try the steps in order. If non
 
 1. **Open the address in a web browser on the same device.** If the browser can't reach it either, the address or the network is the problem, not Moonfin.
 2. **Are you on the same Wi-Fi as the server?** Addresses like `192.168.x.x`, `10.x.x.x` or a plain name like `mynas` only work at home. Away from home you need an address the server owner set up for outside access, or a VPN into your home.
-3. **Check the port.** Moonfin tries 8096 and 8920 by itself. If the server uses another port, type it after the address, like `mynas:8000`.
+3. **Check the port.** Moonfin tries 8096 and 8920 by itself. If the server uses another port, type it after the address, like `mynas:8000`. Silo is on 8090 with its Docker Compose setup, or 8080 without Docker, so type that port for a Silo server.
 4. **Turn off VPN apps and private DNS on the phone** for a moment. They often block home network addresses.
 5. **"This server's certificate isn't trusted"** means the server uses a self-signed or home-made certificate. If it's a server you or someone you trust runs, press the button under the message to allow it and retry, or turn on Settings > Account > **Allow Self-Signed Certificates** beforehand. Otherwise use the plain `http://` address on your home network, or ask the server owner for a proper certificate.
 6. **"This server needs a client certificate"** means the server, or a proxy in front of it, only lets in devices that present a certificate (mTLS). Press **Add client certificate** and pick the `.p12` or `.pfx` file the server owner gave you, or add it ahead of time under Settings > Account > **Client certificates**. On Android TV, Fire TV and Apple TV, **Send from phone** shows a QR code that opens a one time page on your local network where you pick the file. In the web app the browser handles certificates itself.
@@ -49,7 +49,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 - Pick the track in the player: the subtitles button, or **C** on a keyboard. Off means none is selected.
 - Language and when subtitles show by default live under Playback > **Subtitles**.
 - Size, color and background are under Subtitles > **Subtitle Customization**. HDR films can have their own style there. While a text subtitle plays, the player's subtitle menu also has **Subtitle Size** and **Vertical Offset** under the track list.
-- Subtitles early or late? The subtitle track picker in the player ends with a **Subtitle Delay** row that opens a bar with minus, Reset and plus in 100 ms steps. On Android it shifts them by up to 5 seconds either way, and it goes back to zero when you start something new.
+- Subtitles early or late? The subtitle track picker in the player ends with a **Subtitle Delay** row that opens at the top of the player, with minus, Reset and plus in 100 ms steps and a timeline of the subtitle lines. On Android it shifts them by up to 5 seconds either way, and it goes back to zero when you start something new.
 - The menu asks for a primary or secondary track? **Secondary Subtitles** is on under Playback > Subtitles. Turn it off for a single list again.
 - No suitable track? Open the movie or episode page, find the **Subtitles** section, and tap the download icon. This needs the OpenSubtitles plugin on the server.
 - Subtitles from a file with the same name as the video appear only if the server picked them up. Rescan the library on the server.
@@ -75,17 +75,39 @@ To see what actually happened: on desktop press **I** during playback for the st
 - A library can be hidden under Appearance > Libraries > **Library Visibility**.
 - Pull down to refresh, or use **Retry Home Rows** when it appears.
 - If a whole server's rows are gone, tap your avatar and check the server is still connected.
+- Upcoming Movies or Upcoming Series gone since updating? See [Upcoming rows or the Calendar are missing](#upcoming-rows-or-the-calendar-are-missing).
+
+## Upcoming rows or the Calendar are missing
+
+- The Upcoming Movies and Upcoming Series rows, and the Calendar, need Moonbase 3.1.0 on Jellyfin and Emby, or Moonbase for Plex. On an older Moonbase, the Upcoming rows you had in 3.0.0 won't show until the server plugin is updated.
+- On Jellyfin and Emby, Moonbase reads the calendar through Seerr, so Seerr has to be linked to Sonarr or Radarr. On Plex, Sonarr or Radarr are set in Moonbase for Plex's own admin page. See [Calendar](https://github.com/Moonfin-Client/Plugin/wiki/Calendar) on the Moonbase wiki.
+- These rows no longer have their own switches. They're listed under Appearance > Home Screen > **Rows** once the server can fill them.
+- No Calendar button? Check **Show Calendar Button** under Appearance > Navigation Bar. On a phone the Calendar is in the **You** menu.
+
+## Smart Search shows no extra row
+
+- A server admin has to turn Smart Search on in the Smart Search tab of the Moonbase plugin first. It's off by default.
+- It only runs on searches of two or more words. A single word uses the normal search.
+- The second row, with titles you don't have yet, also needs a TMDB key and Seerr on the server.
+
+## Watch Parties are missing or say they need Moonbase
+
+- On Jellyfin and Emby, Watch Parties need Moonbase 3.1.0. On Plex they need Moonbase for Plex. Without it Jellyfin falls back to SyncPlay, and Emby and Plex show **Watch Parties need Moonbase on this server**.
+- Check that the **Watch Parties** switch is on under Settings > Playback > Watch Parties. For a button in the navigation, turn on **Watch Parties button** under Appearance > Navigation Bar.
+- **On Silo**, parties use Silo's own rooms and need no Moonbase. **This server doesn't offer Watch Party** means Silo has rooms turned off, or your account isn't allowed to use them, so ask whoever runs the server.
+- Silo parties have no chat, reactions, room list or Home row. Subtitles the host picks for everyone and members' avatars need Moonbase for Silo.
 
 ## Downloads won't start, or disappeared
 
-- On Android TV and Fire TV the download buttons are off until you turn on Storage & Downloads > **Enable Offline Downloads**.
+- On Android TV and Fire TV the download buttons are off until you turn on Settings > Storage > **Enable Offline Downloads**.
 - No **Downloads** entry in the navigation? It only appears once something is saved. If it still doesn't show, check Appearance > Navigation Bar > **Show Downloads Button**.
-- **Not enough storage** means the file won't fit in the device's free space, and **Storage limit reached** means it won't fit under your **Storage Limit**. Free up space or raise the limit, and check the folder under Storage & Downloads > **Download Location**.
-- Downloads vanishing after you watch them? **Remove Watched Downloads** under Storage & Downloads > Storage, or **Download Next Episodes** under Smart downloads, deletes watched ones. Set the first to Never, or turn on **Keep Downloaded** on the download sheet for that title.
+- **Not enough storage** means the file won't fit in the device's free space, and **Storage limit reached** means it won't fit under your **Storage Limit**. Free up space or raise the limit, and check the folder under Settings > Storage > **Download Location**.
+- Downloads vanishing after you watch them? **Remove Watched Downloads** under Settings > Storage, or **Download Next Episodes** under Smart downloads, deletes watched ones. Set the first to Never or **Ask me**, or turn on **Keep Downloaded** on the download sheet for that title.
 - A download in a smaller quality waits for the server to convert the file first. The **Active Downloads** tab shows the server's progress before the first byte arrives.
 - On iPhone, downloads live inside the app. Deleting the app removes them.
 - Auto-downloads of a smaller quality only run while Moonfin is open. See [Downloads](Downloads#auto-downloading-new-episodes).
 - Apple TV can't download at all. In the web app, a download goes to your browser's own downloads instead. See [Downloads](Downloads).
+- On a Silo server, the download buttons only show when Silo has downloads turned on and your account is allowed to download.
 
 ## My TV or speaker doesn't show up when casting
 

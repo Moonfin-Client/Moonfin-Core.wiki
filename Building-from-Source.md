@@ -26,7 +26,7 @@ These are the versions the official releases are built with. They come from `.gi
 |---|---|---|
 | Flutter | **3.47.2** stable (3.47.0 is the minimum in `pubspec.yaml`) | Everything |
 | Dart | 3.13 (ships inside Flutter, nothing to install) | Everything |
-| Xcode | **26.3** (Flutter itself accepts 15 and recommends 16 or newer) | iOS, macOS, tvOS |
+| Xcode | **27.2** for iOS and **26.3** for macOS and tvOS (Flutter itself accepts 15 and recommends 16 or newer) | iOS, macOS, tvOS |
 | CocoaPods | 1.16.2 or newer | iOS, macOS, tvOS. Swift packages resolve through Xcode, nothing extra to install |
 | flutter-tvos toolchain | tag **v3.47.2-tvos.1.10.0** | tvOS |
 | JDK | 17 (Temurin). Gradle 8.14 also accepts 18 to 24 | Android |
@@ -176,7 +176,7 @@ Needs a Mac.
 
 #### What to install
 
-1. Install Xcode from the Mac App Store. Releases use 26.3, anything from 16 up works. Open it once and accept the license, then in Terminal:
+1. Install Xcode from the Mac App Store. iOS releases use 27.2, for the iOS 27 SDK that gives the app an iPhone Duo's full screen, and macOS and tvOS releases use 26.3. Anything from 16 up builds. Open it once and accept the license, then in Terminal:
 
 ```bash
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
@@ -593,11 +593,12 @@ Everything below is passed as `--dart-define=NAME=value`. A local build can leav
 
 | Job | Runner |
 |---|---|
-| android | ubuntu-latest, Temurin JDK 17 |
-| ios, macos, tvos | macos-26 with Xcode 26.3 |
+| android | ubuntu-26.04, Temurin JDK 17 |
+| ios | xcode-27 with Xcode 27.2 |
+| macos, tvos | macos-26 with Xcode 26.3 |
 | windows, windows-arm64 | windows-latest, windows-11-arm |
 | linux | ubuntu-24.04 (x64), ubuntu-22.04-arm (ARM64) |
-| tests | ubuntu-latest, runs the analyzer and every test suite |
+| tests, in `checks.yml` | ubuntu-26.04, runs the analyzer and every test suite |
 
 On a pull request, a bot comment lists how each platform build and the tests went, and it's rewritten in place on every new commit.
 

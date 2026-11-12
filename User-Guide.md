@@ -2,7 +2,7 @@
 
 How to use Moonfin day to day: the player on touch, remote and keyboard, Live TV, casting, requests, downloads, Kids Mode, and making the app look the way you want. For the first-time setup see [Getting Started](Getting-Started).
 
-Every setting mentioned here can also be found by typing its name into the search box at the top of Settings.
+Every setting mentioned here can also be found by typing its name into the search box at the top of Settings. Many settings also show a live preview of the screen they change, beside the list on TV and desktop and above it on a phone, so you can see a choice before you save it.
 
 ## The player
 
@@ -66,10 +66,10 @@ App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to
 
 - In the player, use the **Audio Track** and **Subtitle Track** buttons.
 - Before pressing Play, the movie or episode page also lets you choose the tracks, handy on a TV.
-- If audio or subtitles are slightly out of step, the track pickers end with an **Audio Delay** or **Subtitle Delay** row. It opens a slim bar at the bottom of the screen with minus, Reset and plus in 100 ms steps, so you can line it up while watching.
+- If audio or subtitles are slightly out of step, the track pickers end with an **Audio Delay** or **Subtitle Delay** row, with minus, Reset and plus in 100 ms steps, so you can line it up while watching. Audio Delay opens a slim bar at the bottom of the screen. Subtitle Delay opens at the top, out of the way of the subtitles, with a timeline of the track's lines sliding past the playhead.
 - While a text subtitle plays, the subtitle menu also has **Subtitle Size** and **Vertical Offset** under the track list.
 - To show two subtitles at once, for example to learn a language, turn on Playback > Subtitles > **Secondary Subtitles**. The subtitle menu then asks for the primary or secondary track first. The secondary has to be an SRT or WebVTT track and has its own delay, size, color and spacing, and **Preferred Secondary Subtitle Language** puts a language at the top of its list.
-- The default language and whether subtitles show at all are under Playback > **Subtitles**. Size, position and colors are under **Subtitle Customization** there. The text, its outline and the background each pick from fifteen colors, and **Separate HDR Style** gives HDR films a dimmer style of their own.
+- The default language and whether subtitles show at all are under Playback > **Subtitles**. Size, position and colors are under **Subtitle Customization** there. The text, its outline and the background each pick from fifteen colors, and **Separate HDR Style** gives HDR films a dimmer style of their own. **Bold Text**, **Text Stroke Width**, **Text Shadow** and **Font**, a choice of 10 Google Fonts that downloads the first time you pick one, are there too.
 
 ### Speed, skipping intros, and what plays next
 
@@ -82,6 +82,8 @@ App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to
 ### Rearranging the player
 
 Playback > Player > **Player Buttons** lets you show, hide and reorder every button in the player, separately per device type. Its **Play buttons** option moves play, skip and seek into the bottom bar on phones, tablets and desktop. **Progress Bar Time** sets what the six time slots around the progress bar show: time elapsed, total duration, time remaining, the clock time the film ends at, the current time, or nothing.
+
+**Hide Controls After**, on the same screen, sets how long the controls stay up after your last press: 1, 3 or 5 seconds, with 5 the default. **Dim Controls in HDR** dims them by up to 70% while HDR plays, since white looks far brighter next to HDR video.
 
 On iPhone, iPad and Apple TV, Playback > Player > **Video player** picks **Standard**, the player with Moonfin's own controls, or **Native Apple style**, the system player.
 
@@ -98,7 +100,8 @@ Open Live TV from its library tile, or turn on Appearance > Navigation Bar > **S
 - While a channel plays, the record button in the player records the program that's airing or its whole series, and turns red while it records.
 - On channels whose stream keeps at least a minute of rewind window, the player gets **Seek back**, **Seek forward** and **Jump to Live**, with a timeline showing how far behind live you are. That works with Media3 on Android and on iPhone, iPad, Mac and Apple TV. A tuner's raw stream keeps no window, so those channels can't rewind.
 - On a TV remote, Rewind and Fast forward page up and down the channel list a screenful at a time.
-- If you've wandered off through the guide, Back first jumps you to that channel and the current time. Press it again to leave.
+- If you've wandered off through the guide, Back first jumps you to that channel and the current time, then moves to the filters, and then leaves.
+- On a TV remote with them, **Guide** opens the guide, **DVR** opens Recordings, and **Channel Up** and **Channel Down** follow the guide's order and filter. For remotes like the NVIDIA Shield's that keep those buttons for themselves, a remapper such as Button Mapper can open `moonfin://live-tv/guide` and `moonfin://live-tv/recordings`.
 
 ### Changing channels on a TV
 
@@ -143,11 +146,11 @@ It works the other way round too. Moonfin shows up in the remote control list of
 
 ## Watching together (Watch Parties)
 
-A watch party plays the same movie or episode for everyone in it, each on their own device, and keeps you all in step. Your server needs the Moonbase plugin, or Moonbase for Plex. Without it, Jellyfin servers use SyncPlay instead.
+A watch party plays the same movie or episode for everyone in it, each on their own device, and keeps you all in step. Jellyfin and Emby servers need Moonbase 3.1.0, and Plex servers need Moonbase for Plex. Without it, Jellyfin servers use SyncPlay instead. Silo has watch parties of its own, see [Watch parties on Silo](#watch-parties-on-silo).
 
-Everything is under Settings > Playback > **Watch Parties**. If the **Watch Parties** switch at the top is off, turn it on. **Open Watch Parties** there opens the Watch Parties screen, and **Watch Parties button** under Settings > Appearance > Navigation Bar puts it in the navigation.
+Everything is under Settings > Playback > **Watch Parties**. The **Watch Parties** switch at the top is on by default, unless you'd turned SyncPlay off before. **Open Watch Parties** there opens the Watch Parties screen, and **Watch Parties button** under Settings > Appearance > Navigation Bar puts it in the navigation.
 
-On iPhone, iPad and Apple TV, Watch Parties need Playback > Player > **Video player** set to **Standard**. Apple TV doesn't start on Standard, so change it there first.
+On iPhone, iPad and Apple TV, parties work in both video players, **Standard** and **Native Apple style**.
 
 ### Starting a party
 
@@ -194,7 +197,11 @@ Turn on **Party alerts** under Settings > Playback > Watch Parties to hear when 
 
 ### SyncPlay on Jellyfin
 
-On Jellyfin, **Start parties with** under Settings > Playback > Watch Parties picks whether **Start a watch party** makes a **Watch Party** or a **SyncPlay** group. SyncPlay is Jellyfin's own, so friends on other Jellyfin apps can join it, while a watch party brings chat, reactions and voting. You can join rooms of both kinds either way. The sync correction settings on the same screen tune how this device keeps up.
+On Jellyfin, **Start parties with** under Settings > Playback > Watch Parties picks whether **Start a watch party** makes a **Watch Party** or a **SyncPlay** group. SyncPlay is Jellyfin's own, so friends on other Jellyfin apps can join it, while a watch party brings chat, reactions and voting. You can join rooms of both kinds either way. The sync correction settings on the same screen tune how this device keeps up, and they only show on Jellyfin.
+
+### Watch parties on Silo
+
+On a Silo server the same Watch Parties button opens Silo's own rooms, with no Moonbase needed. Rooms have codes, a lobby, voting and host controls, and the host can resume from the earliest point anyone reached. With Moonbase for Silo installed, the host can also pick subtitles for everyone, and members show their avatars. Chat, reactions, the list of open rooms and the Watch Parties row on Home aren't available on Silo.
 
 ## Requesting movies and shows you don't have (Seerr)
 
@@ -204,28 +211,34 @@ This needs Seerr connected in the Moonbase server plugin by whoever runs your se
 2. Search for something that isn't in your library. It opens the same page as anything you already have, with a **Request** button (and **Request 4K** if your server offers it).
 3. Under **Requests** you can see the status of everything you asked for, with a progress bar while it downloads, and **Cancel Request** if you change your mind.
 
+On Plex, Moonbase for Plex signs each person in to Seerr with their own Plex account, as long as Seerr uses Plex sign-in. On Silo there's nothing to set up: requests, your watchlist and the admin request queue use Silo's own requests instead of Seerr.
+
 The same Seerr screen in Settings picks the rows on Seerr's Discover page and turns on notifications when a request is approved or arrives. Seerr rows for the home screen (Trending, Popular, Upcoming, Recently Added, and any sliders your admin added to Seerr's own Discover page) are under Settings > Appearance > Home Screen > **Seerr Rows**.
 
 ## The calendar
 
-This needs Sonarr and Radarr connected through the Moonbase server plugin by whoever runs your server. Then:
+This needs Moonbase 3.1.0 with Seerr linked to Sonarr or Radarr, or Moonbase for Plex with Sonarr or Radarr set in its admin page, set up by whoever runs your server. Then:
 
 1. Open **Calendar** from the navigation, or from **You** on a phone. It opens in the style picked under Settings > Integrations > **Calendar** > **Calendar style**.
 2. In **Agenda**, switch between **Upcoming** and **Recently aired**. On TV and desktop the right half of the screen previews whatever is selected, with **Play** when it's on the server, **Go to Series** or **Movie details**, and **Request** for titles you don't have. Selecting a row opens it, or plays it if **Selecting an item** is set to **Play when in library**.
 3. **Full calendar**, or the calendar icon at the top on a phone, shows the whole month. Move to a day to see what's on it, and press OK on a day with entries to move into them. Moving onto one of the greyed days from the month before or after switches to that month, and the arrows at the top do the same.
-4. On a phone, tap the bell on anything that isn't in your library yet, and you'll get a notification when it arrives. Tap it again to cancel.
+4. On a phone or tablet, tap the bell on anything that isn't in your library yet, and you'll get a notification when it arrives. Tap it again to cancel.
 
-Everything else, like which entries show, **Spoiler safe**, **My shows** and the first day of the week, is under Settings > Integrations > **Calendar**, and it syncs to your other devices of the same kind. **Show Calendar Button** is under Settings > Appearance > Navigation Bar. The **See All card** at the end of the Upcoming rows is under Settings > Appearance > Home Screen > Upcoming Calendars, and **Next air date at the end** is under Settings > Playback > Skipping & Autoplay.
+Everything else, like which entries show, **Spoiler safe**, **My shows** and the first day of the week, is under Settings > Integrations > **Calendar**, and it syncs to your other devices of the same kind. **Show Calendar Button** is under Settings > Appearance > Navigation Bar. The **See All card** at the end of the Upcoming rows is under Settings > Appearance > Home Screen > Upcoming Calendars, and **Next air date at the end** is under Settings > Playback > Skipping & Autoplay. **Date Format** under Settings > General > Clock switches calendar and release dates between Locale Default, Month / Day and Day / Month.
+
+## Searching in plain words (Smart Search)
+
+When your server admin has turned on Smart Search in the Moonbase plugin, you can search with a sentence instead of a title, like "90s movie about a kid pulled into a board game". A **Smart Search** row then leads the results. With a TMDB key and Seerr on the server, a second row adds matching titles you don't have yet, ready to request. It only kicks in for two or more words, so typing a title works the same as before.
 
 ## Downloads for offline viewing
 
 Open a movie, episode, album or book and tap **Download**. Seasons and albums have **Download All**. Once you've saved something, a **Downloads** entry shows up in the navigation. It lists everything you saved, has an **Active Downloads** tab for what's still coming in, and plays with the same controls as streaming. Full details, including quality presets and where the files go, are on the [Downloads](Downloads) page.
 
-On Android TV the download buttons are off until you turn on Storage & Downloads > **Enable Offline Downloads**.
+On Android TV the download buttons are off until you turn on Settings > Storage > **Enable Offline Downloads**.
 
 ### New episodes on their own
 
-To keep a show topped up, open the series and choose **Auto-download new episodes** from its download menu. Moonfin then fetches new episodes as they arrive. The rules live in the **Automatic downloads** section of Settings > Storage & Downloads:
+To keep a show topped up, open the series and choose **Auto-download new episodes** from its download menu. Moonfin then fetches new episodes as they arrive. The rules live in the **Automatic downloads** section of Settings > Storage:
 
 - **Keep Unwatched Episodes** sets how many unwatched episodes of each show stay downloaded.
 - **Delete Downloaded Episodes** removes the ones you've watched, right away, a day later, a week later, or never.
@@ -234,7 +247,7 @@ To keep a show topped up, open the series and choose **Auto-download new episode
 
 To have the next episodes of whatever you're watching ready without following anything, turn on **Download Next Episodes** in the **Smart downloads** section of the same screen, and pick how many with **Episodes to Keep Downloaded**. Each one is deleted once it's watched. Smart downloads and auto-downloads are on phones and tablets only.
 
-**Remove Watched Downloads**, under Storage, does the same clean-up for movies and episodes you downloaded yourself. It's set to Never until you change it.
+**Remove Watched Downloads**, under Storage, does the same clean-up for movies and episodes you downloaded yourself. It's set to Never until you change it. With **Ask me**, finishing a download asks whether to **Delete** it, **Keep** it for good, or ask again next time with **Not Now**.
 
 ## Downloading subtitles
 
@@ -270,7 +283,8 @@ Everything below is under Settings > **Appearance**.
 | Which libraries show up at all | Libraries > **Library Visibility** |
 | The order of your libraries | Libraries > **Library Order**. It's saved to your server account, so other apps you sign in to follow it too |
 | The names under library posters | Libraries > **Titles Under Posters**. Turn it off for just the artwork |
-| A screensaver, seasonal effects, the loading animation | Their own entries under Appearance. The screensaver is on TVs only. Seasonal effects have a **Density** setting for how much falls at once, and on TV and desktop a **Focus Follower** switch for the holiday piece that follows what you select on Home |
+| Labels like 4K or HDR on posters | **Poster Labels**, when your server admin has set labels up in the Moonbase plugin |
+| A screensaver, seasonal effects, the loading animation | Their own entries under Appearance. The screensaver is on TVs only, and its **Let TV Sleep After** hands the TV back to its own screensaver and sleep after 15 minutes to 2 hours of no use. Seasonal effects have a **Density** setting for how much falls at once, and on TV and desktop a **Focus Follower** switch for the holiday piece that follows what you select on Home |
 | Theme music | Details Page > **Theme Music** |
 
 Moonbase users get most of these synced between their devices.
@@ -280,12 +294,18 @@ Moonbase users get most of these synced between their devices.
 | Style | What you get |
 |---|---|
 | Classic | Everything centered in one stack |
-| Modern | Cinematic, with tabs for cast and extras. This is the default |
+| Modern | Cinematic, with tabs for cast and extras. This is the default on phones and tablets |
 | Spotlight | A big hero image with Play and a few buttons up front, and the rest under **More Actions**. Cast, chapters, seasons and similar titles sit on summary cards that open a pop-up grid |
 | Nouveau | Full screen, with every section stacked down the page instead of behind tabs |
 | Minimalist | Artwork, one play button and the episodes. It covers movies, shows, seasons, episodes and videos, and anything else, such as a person or an album, opens in Spotlight |
+| Stage | The poster up front, with Play under it and the details beside it |
+| Premiere | The title centered over a full-screen backdrop, with the buttons and ratings under it and every other section further down the page |
+| Quick Look | A drawer over the screen you were on, or a sheet on a phone, with Play and the basics. **Open full page** takes you to Modern |
+| Frost | The title in a glass window over its blurred art, with tabs under the buttons for Overview, Episodes, Cast & Crew, Extras, More Like This and Details. This is the default on TV and desktop |
 
-Spotlight and Minimalist show playlists in the Modern layout.
+Spotlight and Minimalist show playlists in the Modern layout. Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes and videos, and open people, albums, collections and books in Modern.
+
+The ratings on the page show as plain text unless you turn on Details Page > Ratings > **Rating Badges**.
 
 ## Parental controls and Kids Mode
 
@@ -319,6 +339,8 @@ Kids Mode is off by default, and it stays on the device you turned it on for rat
 
 Tap your avatar > **Add Server**. Moonfin shows all libraries together, each labeled with its server, and Continue Watching and Next Up pull from every server. Server management, including removing one, is in the same avatar menu.
 
+While you're signed in to Silo, **Approve a sign-in** in the avatar menu, or under **You** with the bottom bar on a phone, takes the code another device shows and signs that device in without a password.
+
 ## Typing on a TV
 
 Settings > General > **Keyboard Style** picks how it looks: **Native** is the TV's own keyboard, **Classic** is the original Moonfin keyboard, **Glass** is a frosted panel with bigger keys, and **Docked**, the default, fills the bottom of the screen and shows what you type above it. A key inside the keyboard switches style on the spot.
@@ -343,4 +365,5 @@ Or skip typing altogether: use **Quick Connect** to sign in (see [Getting Starte
 - **The admin panel** (Settings > Administration) manages users, libraries, devices and logs without leaving the app, if your account is a server admin. It's on phones, tablets, desktop and web, for Jellyfin and for Emby 4.9 and later.
 - **Achievement Badges**: if your Jellyfin server runs the Achievement Badges plugin, Settings > Integrations > **Achievement Badges** shows your badges, rank, quests, power-ups and the leaderboard. **Unlock notifications** above Badges shows a banner when you earn one.
 - **Friends and chat**: when the same plugin has friends turned on, Achievement Badges > **Friends** shows who's online and what they're watching, handles friend requests, and has one to one and group chats. **Show Friends Button** under Appearance > Navigation Bar puts it in the navigation with a count of requests and unread messages.
-- **A seasonal row**: Settings > Appearance > Home Screen > **Seasonal Row** adds a Home row of holiday movies around New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali, with Seerr suggestions when Seerr is set up. Each holiday can be unticked, and the country follows your device unless you pick one. **Show All Year** keeps a row up outside the holiday dates too, picking a different ticked holiday each day. It needs the Moonbase plugin.
+- **A seasonal row**: Settings > Appearance > Home Screen > **Seasonal Row** sets up a Home row of holiday movies around New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali, with Seerr suggestions when Seerr is set up. Each holiday can be unticked, and the country follows your device unless you pick one. **Show All Year** keeps a row up outside the holiday dates too, picking a different ticked holiday each day. It needs the Moonbase plugin, and the row itself is listed under Home Screen > **Rows** whenever your server can fill it.
+- **After Hours**: press **Version** under Settings > About seven times to open a hidden arcade of five small games made from Moonfin, playable with a remote, a keyboard or touch. Each game keeps a top 3, on your server with Moonbase 3.1.0 or on the device otherwise.

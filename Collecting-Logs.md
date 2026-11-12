@@ -42,14 +42,14 @@ This button uploads the report to **your own server**, the one you're signed in 
 
 It's worth using in one situation: you administer that server, and you'd rather attach a file than paste a wall of text. Send the report, then open **Administration > Logs**, find the file, and use **Save log file** to write it to disk so you can drag it onto the issue.
 
-The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Jellyfin servers accept one out of the box. Emby has no endpoint for this of its own, so an Emby server needs the Moonfin plugin installed, with **Enable client log upload** left on in its settings. The button's subtitle tells you which of these applies. On Emby the report lands in the server's log folder, the same as on Jellyfin.
+The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Jellyfin servers accept one out of the box. Emby has no endpoint for this of its own, so an Emby server needs the Moonfin plugin installed, with **Enable client log upload** left on in its settings. Plex has none either, so a Plex server needs Moonbase for Plex running next to it. The button's subtitle tells you which of these applies. On Emby the report lands in the server's log folder, the same as on Jellyfin.
 
 </details>
 
 <details>
 <summary><b>Advanced:</b> crash reports</summary>
 
-When the app hits an error it can't recover from, it saves a short report even with diagnostic logging off: the error itself, plus the last few hundred entries before it if logging was on. **Send Crash Reports to Server**, on the same screen and on by default, sends it to **your own server** the next time the app connects, the same way as Send report to server, so it needs a Jellyfin server or an Emby server with the plugin. Nothing goes anywhere else. At most three reports wait at a time and they're dropped after 14 days. Turning the switch off discards any that haven't been sent.
+When the app hits an error it can't recover from, it saves a short report even with diagnostic logging off: the error itself, plus the last few hundred entries before it if logging was on. **Send Crash Reports to Server**, on the same screen and on by default, sends it to **your own server** the next time the app connects, the same way as Send report to server, so it needs a Jellyfin server, an Emby server with the plugin, or a Plex server with Moonbase for Plex. Nothing goes anywhere else. At most three reports wait at a time and they're dropped after 14 days. Turning the switch off discards any that haven't been sent.
 
 On Android 11 and later, Moonfin also looks at how the previous run ended when it starts. A crash, a native crash, an ANR (the app frozen long enough for Android to step in), a failed start, or the system killing it for memory while it was on screen is written into the log and queued as a crash report in the same way. On Android 12 and later a native crash includes the crashing thread, its top frames and its last error logs.
 

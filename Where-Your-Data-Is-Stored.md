@@ -26,6 +26,7 @@ On iOS and Apple TV, deleting the app does remove its data. If it comes back, it
 | Offline database: the list of downloads and the series you follow for auto-download | `Moonfin/DB/offline.db` in the documents folder | Yes |
 | Downloads | See [Downloads](Downloads) | Yes |
 | Saved store themes, cached images and messages | `themes/`, `images/` and `messages/` beside the downloads | Yes |
+| Subtitle fonts you picked under Subtitle Customization | `subtitle-fonts/` in the app's own support folder. In the web app the browser keeps them | Yes |
 | Logs | Nothing on disk, they're held in memory only | Nothing to remove |
 | Crash reports waiting to be sent | App settings store, three at most | Yes |
 
@@ -132,8 +133,8 @@ Clearing site data for the page removes all of it. A private or incognito window
 
 From inside the app:
 
-- **Remove one server.** On the server select screen, press and hold a server and choose **Remove server**. This forgets the server and the profiles saved against it.
-- **Remove everything.** Open the user menu and choose **Sign out all users**. This signs out and removes every saved server and profile.
+- **Remove one server.** On the server select screen, press and hold a server and choose **Remove Server**. This forgets the server and the profiles saved against it.
+- **Remove everything.** Open the user menu and choose **Sign Out All Users**. This signs out and removes every saved server and profile.
 
 Neither of these deletes your downloads, and neither clears the stored sign-in tokens. The tokens are keyed per server and are harmless once the server is gone, but if you want them gone too, clear the app's data using the platform steps above.
 

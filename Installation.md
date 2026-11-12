@@ -23,7 +23,7 @@ Minimum versions: Android 7.0, Fire OS 6, iOS 18.0, tvOS 18.0, macOS 15.0 (Sequo
 
 Samsung (Tizen) and LG (webOS) TVs aren't covered by this app. They have their own Moonfin client, from the [Smart-TV](https://github.com/Moonfin-Client/Smart-TV) project.
 
-Jellyfin (10.8 or newer), Emby (4.8 or newer) and Plex servers all work.
+Jellyfin (10.8 or newer), Emby (4.8 or newer), Plex and Silo servers all work. Silo is added by its own address, on port 8090 with Silo's Docker Compose setup or 8080 without Docker, see [Getting Started](Getting-Started#step-1-add-your-server).
 
 ## Installing a release file yourself
 

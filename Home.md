@@ -1,6 +1,6 @@
 # Moonfin Wiki
 
-Moonfin is a premium Jellyfin, Emby and Plex client for mobile, tablet, desktop, TV, and web, built with Flutter. A single shared codebase powers phones and tablets, Windows, macOS, and Linux, Android TV, Fire TV, and Apple TV, and the browser.
+Moonfin is a premium Jellyfin, Emby, Plex and Silo client for mobile, tablet, desktop, TV, and web, built with Flutter. A single shared codebase powers phones and tablets, Windows, macOS, and Linux, Android TV, Fire TV, and Apple TV, and the browser.
 
 New here? Start with **Installation**, then **Getting Started**. The [README](https://github.com/Moonfin-Client/Moonfin-Core#readme) has the download links and a quick overview.
 
@@ -8,7 +8,7 @@ New here? Start with **Installation**, then **Getting Started**. The [README](ht
 
 - **[Installation](Installation)** app store links for every device first, then how to install a release file by hand and how updates work.
 - **[Getting Started](Getting-Started)** connecting to your server, signing in (including Quick Connect), the setup wizard, and the settings worth a look on day one.
-- **[User Guide](User-Guide)** the player on touch, remote and keyboard, Live TV, casting and remote control, Seerr requests, downloads, themes, home rows, parental controls, and Kids Mode.
+- **[User Guide](User-Guide)** the player on touch, remote and keyboard, Live TV, casting and remote control, watch parties, Seerr requests, the Calendar, downloads, themes, home rows, parental controls, and Kids Mode.
 - **[Common Problems](Common-Problems)** plain fixes for connection, login, playback, sound, subtitle, download and casting trouble.
 - **[Where Your Data Is Stored](Where-Your-Data-Is-Stored)** what Moonfin keeps on your device, the exact path per platform, and what an uninstall does and doesn't remove.
 - **[Collecting Logs](Collecting-Logs)** capturing a diagnostic report and attaching it to a bug report.

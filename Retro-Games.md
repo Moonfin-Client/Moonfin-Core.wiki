@@ -14,7 +14,7 @@ This page covers the client side. The games themselves, their cores, box art, an
 
 ## What you need
 
-1. **The Moonbase server plugin** installed on your Jellyfin or Emby server, or Moonbase for Plex running next to your Plex server. Without it, no game libraries appear in Moonfin. On Plex a game library is a Plex library your admin sets up for games, see the [server guide](https://github.com/Moonfin-Client/Plugin/wiki/Retro-Games#on-plex).
+1. **The Moonbase server plugin** installed on your Jellyfin or Emby server, or Moonbase for Plex running next to your Plex server. Without it, no game libraries appear in Moonfin. On Plex a game library is a Plex library your admin sets up for games, see the [server guide](https://github.com/Moonfin-Client/Plugin/wiki/Retro-Games#on-plex). Silo servers don't have retro games, even with Moonbase for Silo.
 2. **A game library on the server.** Put your ROMs there, organized by system, one folder per system.
 3. **A core for each system you want to play** (see [Cores](#cores) below).
 

@@ -26,8 +26,19 @@ Moonfin picks the best playback engine for each platform on its own, so most peo
 - AetherEngine converts Dolby Vision Profile 7 dual layer to Profile 8.1 in real time via libdovi, so dual layer content keeps Dolby Vision. FEL files keep most of their enhancement layer, which is folded into the Dolby Vision curve. TrueHD direct plays on iOS, and HEVC transcodes work on Apple platforms.
 - On iPhone, iPad and Apple TV, Settings > Playback > Player > **Video player** picks **Standard**, the player with Moonfin's own controls, or **Native Apple style**, the system player. Native is the default on Apple TV.
 - **Direct Play HEVC (Software Decode)** under Settings > Playback > Quality & Decoding lets the Apple TV HD play HEVC up to 1080p from the original file. It's off by default, since heavy files may stutter in software.
+- **Direct Play 4K AV1 (Software Decode)**, in the same place, lets the 2nd and 3rd generation Apple TV 4K play AV1 above 1080p from the original file. It's off by default. Apple TVs that decode AV1 in hardware play it up to 4K on their own.
+- **Smooth 24 fps on a 60 Hz TV**, also there on Apple TV, plays 24 fps video 0.1% slower so it fits a 60 Hz TV without dropped frames, when Match Frame Rate is off and the audio isn't passed through to a receiver. When a video can't play evenly at the TV's refresh rate, Apple TV also shows a one-time tip to turn on Match Frame Rate in the Apple TV's own settings.
 
 </details>
+
+## Refresh rate switching on Android TV
+
+**Refresh Rate Switching** under Settings > Playback > Quality & Decoding switches the display mode to match the frame rate of what you're watching. Pick **Scale on TV** or **Scale on Device** to turn it on. It's **Disabled** by default.
+
+- The frame rate comes from the stream itself before the audio starts, rather than server info that's often out of date for Live TV
+- Modes are picked in the right family, so 29.97 fps goes to 59.94 Hz and 25 fps to 50 Hz
+- The audio waits until the HDMI switch settles, and each item in a playlist gets its own pick. A live channel that changes frame rate between programs is corrected while it plays
+- The loading screen says "Matching display to 23.976 fps" while it switches, and the playback information shows the server's frame rate next to the measured one, the scan type, the HDMI output and any rate corrections
 
 ## Dolby Vision Profile 7 on Android TV
 
@@ -130,12 +141,14 @@ The **Detected Audio Capabilities** section at the bottom of the Audio settings 
 - Embedded ASS fonts reach the libass renderer on Apple platforms, so styled subtitles render with their intended fonts.
 - Bitmap subtitles like PGS are positioned on the video itself rather than the whole player view.
 - During Live TV, embedded CEA-608/708 closed captions display on all platforms.
-- The subtitle track picker ends with a **Subtitle Delay** row for subtitles that are early or late. It opens a slim bar at the bottom of the screen with minus, Reset and plus in 100 ms steps, so the picture stays in view. With the Media3 engine on Android it shifts them by up to 5 seconds either way, takes effect straight away, and goes back to zero when you start a new title. It's kept through quality and track changes.
+- The subtitle track picker ends with a **Subtitle Delay** row for subtitles that are early or late. It opens at the top of the player with minus, Reset and plus in 100 ms steps, and a timeline of the track's lines sliding past the playhead, while the controls step aside so the subtitles stay in view. The native Apple player has it too. With the Media3 engine on Android it shifts them by up to 5 seconds either way, takes effect straight away, and goes back to zero when you start a new title. It's kept through quality and track changes.
 - **Secondary Subtitles** under Settings > Playback > Subtitles shows two subtitle tracks at once, on every player. Once it's on, the subtitle menu asks for the primary or secondary track. The secondary has to be an SRT or WebVTT track, external or embedded, and has its own delay, size, color and spacing. **Preferred Secondary Subtitle Language** puts a language at the top of its list. It's off by default.
 - **Prefer Text Subtitles** and **Prefer External Subtitles**, in the same place, rank text tracks above PGS and VobSub, or external files above embedded tracks, whenever Moonfin picks a track for you. Both are off by default.
 - On Android with Media3, PGS subtitles in a separate `.sup` file are drawn on the device, so they don't make the server transcode. PGS tracks inside the video file are still burned into the picture when a transcode is needed.
 - A subtitle the server is still extracting from a large file no longer holds the video back. Playback starts and the subtitle appears once it's ready. With mpv, a subtitle that failed to load is retried every ten seconds, up to five times, instead of a different language being picked in its place.
 - The text, stroke and background color pickers offer up to fifteen presets, grays, blue, magenta, navy and semi-transparent white among them, for SDR and HDR alike.
+- **Subtitle Customization** also has **Bold Text**, **Text Stroke Width**, a **Text Shadow** with its own intensity, offset and blur, and a **Font** choice of 10 Google Fonts like Inter, Lato and Atkinson Hyperlegible, downloaded the first time you pick one.
+- **Subtitle Size** resizes ASS subtitles during direct play too, keeping their styling, with Media3 and mpv.
 
 <details>
 <summary><b>Advanced:</b> a separate subtitle style for HDR</summary>
@@ -152,6 +165,8 @@ These live under Settings > Playback > Player.
 - **Recrop Interval** sets how often Crop Black Bars looks again: Once at start, the default, or every second, every 5 or every 10 seconds, so a film that changes aspect ratio stays cropped. While cropping is on, the zoom button in the player becomes a recrop button, and **B** recrops from a keyboard.
 - **Chapter Marks** marks where each chapter starts on the seek bar. Off by default, and it syncs through the Moonbase plugin.
 - **Pause While Scrubbing** sits under Trick Play and shows while preview thumbnails are on. Playback pauses while you seek and carries on when you press play. Turn it off to keep playing and jump straight to the new spot. On by default.
+- **Hide Controls After** sets how long the controls stay up after your last press: 1, 3 or 5 seconds. 5 seconds is the default everywhere.
+- **Dim Controls in HDR** dims the controls by up to 70% while HDR video plays, since white looks far brighter next to it. Off by default.
 
 ## Tuning playback
 
