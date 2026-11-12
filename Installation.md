@@ -14,7 +14,7 @@ Once installed, [Getting Started](Getting-Started) walks you through connecting 
 | **iPhone, iPad** | [App Store](https://apps.apple.com/app/moonfin/id6761283970) | Open the link on the device |
 | **Apple TV** | [App Store](https://apps.apple.com/app/moonfin/id6761283970) | Open the App Store on the Apple TV and search for Moonfin |
 | **Mac** | [App Store](https://apps.apple.com/app/moonfin/id6761283970) or [Homebrew](https://formulae.brew.sh/cask/moonfin) | App Store link, or `brew install --cask moonfin` in Terminal |
-| **Windows** | winget or the [installer](https://github.com/Moonfin-Client/Moonfin-Core/releases/latest) | `winget install Moonfin.Moonfin` in a terminal, or download and run the installer (see below) |
+| **Windows** | [Microsoft Store](https://apps.microsoft.com/detail/9plb327dd51d), winget or the [installer](https://github.com/Moonfin-Client/Moonfin-Core/releases/latest) | Open the Store link, run `winget install Moonfin.Moonfin` in a terminal, or download and run the installer (see below) |
 | **Arch Linux and derivatives** (Manjaro, EndeavourOS, CachyOS) | AUR | `yay -S moonfin-bin` (or `paru -S moonfin-bin`, `pamac build moonfin-bin`) |
 | **Other Linux** | [Releases page](https://github.com/Moonfin-Client/Moonfin-Core/releases/latest) | Pick a package format below |
 | **Web browser** | Nothing to install | Served by the [Moonbase server plugin](https://github.com/Moonfin-Client/Plugin), see [Web](#web) |

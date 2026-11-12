@@ -23,7 +23,7 @@ Moonfin picks the best playback engine for each platform on its own, so most peo
 
 - The Android backend does hardware codec probing and HDR detection, so what direct plays follows what your device can actually decode. media_kit (libmpv) stays selectable there as the legacy option.
 - On macOS, media_kit remains only for trailers and theme music. Main playback is AetherEngine.
-- AetherEngine converts Dolby Vision Profile 7 dual layer to Profile 8.1 in real time via libdovi, so dual layer content keeps Dolby Vision. TrueHD direct plays on iOS, and HEVC transcodes work on Apple platforms.
+- AetherEngine converts Dolby Vision Profile 7 dual layer to Profile 8.1 in real time via libdovi, so dual layer content keeps Dolby Vision. FEL files keep most of their enhancement layer, which is folded into the Dolby Vision curve. TrueHD direct plays on iOS, and HEVC transcodes work on Apple platforms.
 - On iPhone, iPad and Apple TV, Settings > Playback > Player > **Video player** picks **Standard**, the player with Moonfin's own controls, or **Native Apple style**, the system player. Native is the default on Apple TV.
 - **Direct Play HEVC (Software Decode)** under Settings > Playback > Quality & Decoding lets the Apple TV HD play HEVC up to 1080p from the original file. It's off by default, since heavy files may stutter in software.
 

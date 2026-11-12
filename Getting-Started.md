@@ -98,10 +98,10 @@ Tap your avatar, then **Add Server**, and repeat Steps 1 and 2. Moonfin merges t
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, and the web version of Moonfin.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, Watch Parties, and the web version of Moonfin.
 - **Seerr** (for requesting new movies and shows) is connected in the Moonbase plugin. In Moonfin you then sign in under Integrations > Seerr and get Request buttons on titles you don't have yet.
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
-- **On a Plex server**, anything that needs the Moonbase plugin, like Settings Sync, Seerr and custom rows, isn't available, and neither are the admin panel, SyncPlay or Quick Connect.
+- **On a Plex server**, Moonbase for Plex, a companion service that runs next to Plex Media Server, brings Settings Sync, MDBList and TMDB ratings, themes, messages from your admin, Seerr, Smart Search, the Calendar with reminders, Watch Parties, similar titles, IMDb, TMDB and custom list rows, anime markers and retro games. Audiobook bookmarks and notes and personal ratings need Jellyfin or Emby, and the admin panel, SyncPlay and Quick Connect aren't available on Plex.
 - **Achievement Badges** need the Achievement Badges plugin on a Jellyfin server. Once it's there, they show up under Settings > Integrations > **Achievement Badges**, and if the admin turns friends on in the plugin, so do **Friends** and chat.
 
 ## What next

@@ -15,7 +15,7 @@ Every setting mentioned here can also be found by typing its name into the searc
 | Double tap the **left** half | Skip back (10 seconds by default) |
 | Slide up or down on the **left** half | Screen brightness |
 | Slide up or down on the **right** half | Volume |
-| Press and hold the picture while the controls are hidden | Play at 2x speed while held, back to normal when you let go. Not during Live TV or SyncPlay |
+| Press and hold the picture while the controls are hidden | Play at 2x speed while held, back to normal when you let go. Not during Live TV, SyncPlay or a watch party |
 | Tap the lock icon | Lock the controls so a stray touch does nothing. Long press the lock to unlock |
 
 The skip amounts are under Playback > Player > **Skip Forward Length** and **Skip Back Length**. The swipes can be turned off there too (**Volume and Brightness Swipes**), and **Invert Gesture Indicators** draws the brightness and volume indicators on the other side from your swipe, so your thumb doesn't cover them.
@@ -141,6 +141,61 @@ You can also steer another Jellyfin app on your network without playing anything
 
 It works the other way round too. Moonfin shows up in the remote control list of other Jellyfin apps, and from there they can pause it, seek, change or mute the volume, switch audio and subtitle tracks, move around the menus with the direction buttons, and type a search. That works on every device Moonfin runs on, not just TVs, and on a computer they can also toggle fullscreen.
 
+## Watching together (Watch Parties)
+
+A watch party plays the same movie or episode for everyone in it, each on their own device, and keeps you all in step. Your server needs the Moonbase plugin, or Moonbase for Plex. Without it, Jellyfin servers use SyncPlay instead.
+
+Everything is under Settings > Playback > **Watch Parties**. If the **Watch Parties** switch at the top is off, turn it on. **Open Watch Parties** there opens the Watch Parties screen, and **Watch Parties button** under Settings > Appearance > Navigation Bar puts it in the navigation.
+
+On iPhone, iPad and Apple TV, Watch Parties need Playback > Player > **Video player** set to **Standard**. Apple TV doesn't start on Standard, so change it there first.
+
+### Starting a party
+
+1. Open the Watch Parties screen and pick **Start a watch party**. Or open a movie or show and pick **Watch with group**, which starts a party with it. A show or season stands for its next episode.
+2. To pick or change what everyone watches, open a title and pick **Watch with group**.
+3. Send the invite. On a phone or computer, **Copy invite link** copies a link to paste in any chat. A TV shows a QR code under **Send the invite**: scan it with your phone to get the link, and send it from there. Or just share the room code, which looks like `K7Q 29M`.
+4. When everyone shows **Ready**, pick **Start for everyone**. If you watched part of it before, **Resume at** starts everyone from where you left off, and **Start from the beginning** doesn't.
+
+Playback waits for everyone's player, 10 seconds at most, then counts down 3, 2, 1.
+
+To let the room choose, turn on **Let everyone vote on movies** under **Room settings** in the lobby. Add movies with **Search movies**, or with **Watch with group** on a movie's page. Everyone votes, and you play the one you want. Episodes are always the host's pick.
+
+### Joining a party
+
+- **From the list.** The Watch Parties screen lists the parties on your server that you can watch. Pick one to join. If it has a PIN, you're asked for it. On Jellyfin, SyncPlay groups show in the same list, each labeled **Watch Party** or **SyncPlay**.
+- **From Home.** While parties are running, a **Watch Parties** row leads the Home screen, ending with a **Start a watch party** card.
+- **With a code.** Type it into **Room code or invite link** and pick **Join**. On a TV it's under **Join with a code**. Pasting the whole invite link works too.
+- **With an invite link.** The link opens a page with **Open in Moonfin**. On a phone or computer with Moonfin, that opens Moonfin straight into the party. If the party is on another server you've added, Moonfin switches to it first, and if you haven't added that server yet, it offers to.
+- **From a party alert.** See [Party alerts](#party-alerts).
+
+You only see, and can only join, parties for something you're allowed to play.
+
+### During the party
+
+- A note at the top names whoever paused, resumed, skipped, joined or left.
+- The **Watch Party** button in the player controls opens the party. On a computer it's a side panel with **Chat** and **People** tabs, and on a phone the same tabs come up in a sheet. On a TV the sheet has the reactions, the quick replies **Haha**, **No way**, **Pause please**, **Brb** and **Again!**, **Type** for your own message, and then the people.
+- Reactions (Love, Haha, Wow, Sad, Fire and Popcorn) float up over the video for everyone.
+- New messages show over the video for a few seconds. Turn that off with **Show chat over the video** under Settings > Playback > Watch Parties.
+- Hold a phone upright and the chat sits under the video, with the reactions and a box to type in.
+- **People** shows how each person is doing: **In sync**, **Catching up**, **Buffering** or **Not watching**.
+- Only the host can play, pause and skip, unless the host lets everyone. A guest who tries sees "Only the host can control playback."
+
+### Host controls
+
+- Next to each person in the people list are **Make host** and **Remove**.
+- **Room settings** has **Everyone can control playback**, so anyone can play, pause and skip, and **Room PIN**, 4 to 8 digits asked of anyone who joins.
+- **Leave** hands the room to the person who joined earliest, and it names them. **End for everyone** closes the room.
+
+Guests have **Leave**, and can come back from the list while the party is still on.
+
+### Party alerts
+
+Turn on **Party alerts** under Settings > Playback > Watch Parties to hear when someone on your server starts a party you can watch. While Moonfin is on Home, a phone shows a banner you can tap to join, a computer shows one with **Join** and **Not Now**, and a TV shows one for 8 seconds without taking focus and puts the party first in the Watch Parties row. On Jellyfin and Emby, phones also get a push notification while Moonfin isn't open, and tapping it opens the party.
+
+### SyncPlay on Jellyfin
+
+On Jellyfin, **Start parties with** under Settings > Playback > Watch Parties picks whether **Start a watch party** makes a **Watch Party** or a **SyncPlay** group. SyncPlay is Jellyfin's own, so friends on other Jellyfin apps can join it, while a watch party brings chat, reactions and voting. You can join rooms of both kinds either way. The sync correction settings on the same screen tune how this device keeps up.
+
 ## Requesting movies and shows you don't have (Seerr)
 
 This needs Seerr connected in the Moonbase server plugin by whoever runs your server. Then:
@@ -150,6 +205,17 @@ This needs Seerr connected in the Moonbase server plugin by whoever runs your se
 3. Under **Requests** you can see the status of everything you asked for, with a progress bar while it downloads, and **Cancel Request** if you change your mind.
 
 The same Seerr screen in Settings picks the rows on Seerr's Discover page and turns on notifications when a request is approved or arrives. Seerr rows for the home screen (Trending, Popular, Upcoming, Recently Added, and any sliders your admin added to Seerr's own Discover page) are under Settings > Appearance > Home Screen > **Seerr Rows**.
+
+## The calendar
+
+This needs Sonarr and Radarr connected through the Moonbase server plugin by whoever runs your server. Then:
+
+1. Open **Calendar** from the navigation, or from **You** on a phone. It opens in the style picked under Settings > Integrations > **Calendar** > **Calendar style**.
+2. In **Agenda**, switch between **Upcoming** and **Recently aired**. On TV and desktop the right half of the screen previews whatever is selected, with **Play** when it's on the server, **Go to Series** or **Movie details**, and **Request** for titles you don't have. Selecting a row opens it, or plays it if **Selecting an item** is set to **Play when in library**.
+3. **Full calendar**, or the calendar icon at the top on a phone, shows the whole month. Move to a day to see what's on it, and press OK on a day with entries to move into them. Moving onto one of the greyed days from the month before or after switches to that month, and the arrows at the top do the same.
+4. On a phone, tap the bell on anything that isn't in your library yet, and you'll get a notification when it arrives. Tap it again to cancel.
+
+Everything else, like which entries show, **Spoiler safe**, **My shows** and the first day of the week, is under Settings > Integrations > **Calendar**, and it syncs to your other devices of the same kind. **Show Calendar Button** is under Settings > Appearance > Navigation Bar. The **See All card** at the end of the Upcoming rows is under Settings > Appearance > Home Screen > Upcoming Calendars, and **Next air date at the end** is under Settings > Playback > Skipping & Autoplay.
 
 ## Downloads for offline viewing
 
@@ -241,7 +307,7 @@ Kids Mode strips Moonfin back to what a child needs and puts a PIN on the way ou
 
 While it's on:
 
-- The navigation drops Seerr, Live TV, SyncPlay and the libraries button, and nothing in Settings is reachable apart from the way out.
+- The navigation drops Seerr, Live TV, Watch Parties and the libraries button, and nothing in Settings is reachable apart from the way out.
 - Home keeps your library tiles, the latest additions, and Continue Watching and Next Up merged into one row.
 - Search leaves out Seerr results.
 - Every movie or show opens in the Minimalist style, without ratings, the description, technical details, or buttons to download, delete or request. Trailers play inside the app instead of opening a browser or YouTube.
@@ -273,8 +339,8 @@ Or skip typing altogether: use **Quick Connect** to sign in (see [Getting Starte
 ## Power user corner
 
 - **Custom mpv settings** for shaders and scaling on Windows, Linux and Android: [Custom mpv Configuration](Custom-mpv-Configuration).
-- **SyncPlay**, watching in sync with friends on the same server, lives in the navigation and under Playback > SyncPlay.
+- **SyncPlay**, Jellyfin's own way of watching together, now lives with Watch Parties under Playback > Watch Parties. See [Watching together](#watching-together-watch-parties).
 - **The admin panel** (Settings > Administration) manages users, libraries, devices and logs without leaving the app, if your account is a server admin. It's on phones, tablets, desktop and web, for Jellyfin and for Emby 4.9 and later.
 - **Achievement Badges**: if your Jellyfin server runs the Achievement Badges plugin, Settings > Integrations > **Achievement Badges** shows your badges, rank, quests, power-ups and the leaderboard. **Unlock notifications** above Badges shows a banner when you earn one.
 - **Friends and chat**: when the same plugin has friends turned on, Achievement Badges > **Friends** shows who's online and what they're watching, handles friend requests, and has one to one and group chats. **Show Friends Button** under Appearance > Navigation Bar puts it in the navigation with a count of requests and unread messages.
-- **A seasonal row**: Settings > Appearance > Home Screen > **Seasonal Row** adds a Home row of holiday movies around New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali, with Seerr suggestions when Seerr is set up. Each holiday can be unticked, and the country follows your device unless you pick one. It needs the Moonbase plugin.
+- **A seasonal row**: Settings > Appearance > Home Screen > **Seasonal Row** adds a Home row of holiday movies around New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali, with Seerr suggestions when Seerr is set up. Each holiday can be unticked, and the country follows your device unless you pick one. **Show All Year** keeps a row up outside the holiday dates too, picking a different ticked holiday each day. It needs the Moonbase plugin.

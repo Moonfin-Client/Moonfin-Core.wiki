@@ -38,7 +38,7 @@ Moonfin signs in to Plex Media Server as well as Jellyfin and Emby.
 - Every address the server lists is tried each time Moonfin starts, local first and relays last, so the connection follows you between home and away
 - Home, libraries, search, collections and playlists, Live TV and DVR, and playback that direct plays or goes through Plex's transcoder
 - Downloads are always the original file
-- Anything that needs the Moonbase plugin, like Settings Sync, Seerr and custom rows, isn't available on Plex, and neither are the admin panel, SyncPlay or Quick Connect
+- With Moonbase for Plex, the companion service that runs next to Plex Media Server, Settings Sync, MDBList and TMDB ratings, themes, server messages, Seerr, Smart Search, the Calendar with reminders, Watch Parties, similar titles, IMDb, TMDB and custom list rows, anime markers and retro games work too. Audiobook bookmarks and notes and personal ratings need Jellyfin or Emby, and the admin panel, SyncPlay and Quick Connect aren't available on Plex
 
 ## Detail Screen Styles
 
@@ -218,9 +218,37 @@ Seerr lives inside the normal media details screen, so requesting something new 
 - Your requests show as a poster grid on desktop and TV, with a progress bar for anything still downloading that reports real byte counts
 - Seerr navigation and settings hide automatically when a Seerr instance isn't configured
 
-## SyncPlay
+## Calendar
 
-Watch together in sync with other people on your server, with entry points in the app navigation and settings.
+A calendar of what's coming up in Sonarr and Radarr and what aired recently, with what's already in your library marked. Your server admin connects Sonarr and Radarr through the Moonbase plugin first, see [Calendar](https://github.com/Moonfin-Client/Plugin/wiki/Calendar) on the Moonbase wiki.
+
+- A **Calendar** button sits next to Seerr in the navigation. On a phone it's in the **You** menu, and it can be added as a bottom bar tab
+- Two styles. **Agenda** lists each day, and on TV and desktop the screen is split in half with a preview of the selected entry. **Countdown** leads with a timer to the next thing to air, over rows of what's coming up this week and what's ready to watch
+- **Full calendar** opens a month grid with the picked day's entries beside it, or below it on a phone
+- Tags for series premieres, new seasons and finales, plus **In library**, and **Missing** for anything that aired but isn't on the server
+- Play what's on the server, open the series or movie, or open the Seerr page of anything you don't have, with an optional **Request** button
+- **Remind me** on phones sends a notification when an episode or movie lands in your library (Jellyfin, Emby and Plex)
+- Filters for episodes, movies, specials, cinema, digital and physical releases, libraries and unmonitored titles, and **My shows** for the series you favorited or started
+- **Spoiler safe** hides episode titles and stills for shows you're behind on
+- The Upcoming rows on the home screen can end with a **See all** card that opens the month, and the end of an episode can say when the next one airs
+
+## Watch Parties
+
+Watch a movie or episode with other people on your server, each on your own device, with everyone kept in step. The rooms are hosted by the Moonbase plugin on Jellyfin and Emby, and by Moonbase for Plex. Your server admin's side is on [Watch Parties](https://github.com/Moonfin-Client/Plugin/wiki/Watch-Parties) on the Moonbase wiki.
+
+- Start a party from the Watch Parties screen, or with **Watch with group** on a movie or episode page
+- Join from the list of open rooms, the **Watch Parties** row that leads Home while parties are running, a room code, an invite link, or a party alert
+- Invite people with a short code or a link. Phones and computers copy the link, and TVs show a QR code to scan with a phone. The link opens a page with **Open in Moonfin**, which takes Moonfin straight into the party
+- A lobby that can vote on what to watch, with everyone shown as Ready or Joining
+- The start waits for everyone's player, 10 seconds at most, then counts down 3, 2, 1
+- Toasts that name whoever paused, resumed or skipped, a status for everyone (In sync, Catching up, Buffering or Not watching), chat and six reactions. TVs add quick replies, and a phone held upright shows the chat under the video
+- The host can hand over the room, remove people, let everyone control playback and put a PIN on the room
+- **Party alerts**, off by default, tell you when someone on your server starts a party you can watch, with a push notification on phones
+- You only see, and can only join, parties for something you're allowed to play
+- On Jellyfin, SyncPlay is still there. Its groups are listed next to watch parties, each labeled, and **Start parties with** picks which kind you start. Without the Moonbase plugin, Jellyfin uses SyncPlay alone, and Emby and Plex have no watch parties
+- On iPhone, iPad and Apple TV, Watch Parties need the **Standard** video player
+
+How to use it is under [Watching together](User-Guide#watching-together-watch-parties) in the User Guide.
 
 ## Personal Ratings
 
@@ -290,7 +318,7 @@ Six configurable slots around the progress bar, above and below it on the left, 
 
 - Reorder and toggle home sections, for example Continue Watching, Next Up, and Latest
 - A Max days in Next Up setting controls how far back Next Up reaches
-- A seasonal row of holiday movies from your library, with Seerr suggestions when Seerr is set up, for New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali. Each holiday can be switched off, the country follows the device unless you pick one, and it needs the Moonbase plugin
+- A seasonal row of holiday movies from your library, with Seerr suggestions when Seerr is set up, for New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali. Each holiday can be switched off, the country follows the device unless you pick one, Show All Year keeps a row up outside the holiday dates with a different holiday each day, and it needs the Moonbase plugin
 - Home rows and the media bar each have their own Ratings section, apart from the details page
 - A Default Action for Continue Watching and Next Up can make selecting a card start playing right away
 - Home Screen Backdrop picks Off, Full Screen, Corner or Top on TV and desktop
@@ -308,7 +336,7 @@ Six configurable slots around the progress bar, above and below it on the left, 
 
 Kids Mode strips the app back to what a child needs and locks the way out behind its own PIN, set fresh each time from Settings > Account > Kids Mode.
 
-- Settings collapse to a single Exit Kids Mode entry, and admin, Seerr, Live TV, SyncPlay and the libraries menu leave the navigation
+- Settings collapse to a single Exit Kids Mode entry, and admin, Seerr, Live TV, Watch Parties and the libraries menu leave the navigation
 - Home keeps library tiles, the latest additions, and a combined Continue Watching and Next Up row, and search drops the Seerr tab
 - Detail screens use Minimalist, without ratings, the description, technical details, or admin, download, delete and request buttons. Trailers stay in the app
 - Links into admin, Seerr or Live TV land back on Home
