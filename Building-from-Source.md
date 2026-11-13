@@ -107,25 +107,20 @@ The Android project defines product flavors, so **every** Android build and run 
 
 | Flavor | What it is | Application id |
 |---|---|---|
-| `mobile` | Phones and tablets | `org.moonfin.androidtv` |
-| `androidTv` | Android TV, Google TV, Fire TV | `org.moonfin.androidtv` |
-| `mobile-beta`, `androidTv-beta` | Same apps, installable next to the release app | `org.moonfin.androidtv.beta` |
+| `mobile` | Phones, tablets, Android TV, Google TV and Fire TV | `org.moonfin.androidtv` |
+| `mobile-beta` | The same app, installable next to the release app | `org.moonfin.androidtv.beta` |
 
-The TV flavors also need `--dart-define=MOONFIN_FORCE_TV=true`, which turns on the TV interface at compile time.
+One APK covers phones and TVs. The app checks at startup whether it's on a TV and picks the TV interface by itself. To try the TV interface on a phone or emulator, add `--dart-define=MOONFIN_FORCE_TV=true`.
 
 #### Build
 
 ```bash
-# Phones and tablets
 flutter build apk --release --flavor mobile --dart-define=DISTRIBUTION_CHANNEL=apk
-
-# Android TV, Google TV, Fire TV
-flutter build apk --release --flavor androidTv --dart-define=MOONFIN_FORCE_TV=true --dart-define=DISTRIBUTION_CHANNEL=android_tv_apk
 ```
 
-The APKs land in `build/app/outputs/flutter-apk/` as `app-mobile-release.apk` and `app-androidtv-release.apk`. All Gradle output goes to the repo's `build/` folder, not `android/app/build`.
+The APK lands in `build/app/outputs/flutter-apk/` as `app-mobile-release.apk`. All Gradle output goes to the repo's `build/` folder, not `android/app/build`.
 
-Each APK contains arm64-v8a, armeabi-v7a and x86_64. Add `--split-per-abi` to get one smaller APK per architecture.
+It contains arm64-v8a, armeabi-v7a and x86_64. Add `--split-per-abi` to get one smaller APK per architecture.
 
 Without a release keystore the APK is signed with the debug key. It installs and works, but Android refuses to install it over a Play Store build or any build signed with another key. Uninstall the old one first.
 
@@ -138,8 +133,9 @@ Without a release keystore the APK is signed with the debug key. It installs and
 ```bash
 flutter devices
 flutter run --flavor mobile
-flutter run --flavor androidTv --dart-define=MOONFIN_FORCE_TV=true
 ```
+
+The same command works on a phone and on a TV box.
 
 Hot reload works as usual. `flutter run` builds in debug mode, so it is slower than a release APK. Add `--release` for a fair speed test.
 
@@ -148,7 +144,7 @@ If Gradle dies with **Java heap space** or the daemon disappears, lower `-Xmx8G`
 <details>
 <summary><b>Advanced:</b> release APKs, App Bundles and signing</summary>
 
-`./build-android.sh` (or `.\build-android.ps1` on Windows) is the release recipe. It runs `flutter clean`, builds both flavors as APK and as App Bundle, copies them to the repo root as `Moonfin_Android_v<version>.apk`, `.aab`, `Moonfin_AndroidTV_v<version>.apk` and `.aab`, and runs `scripts/check-android-16kb-pages.sh` over the result. Pass `mobile` or `tv` to `./build-android.sh` to build just that flavor, which is how CI runs it.
+`./build-android.sh` (or `.\build-android.ps1` on Windows) is the release recipe. It runs `flutter clean`, builds the APK and the App Bundle, copies them to the repo root as `Moonfin_Android_v<version>.apk` and `.aab`, and runs `scripts/check-android-16kb-pages.sh` over the result. CI runs it the same way. The one App Bundle goes to Google Play for phones and TVs alike.
 
 To sign with your own key, put the keystore at `android/app/release.keystore` and create `android/keystore.properties`:
 
@@ -162,11 +158,11 @@ storeType=
 
 Both files are ignored by git. When they are missing the release build falls back to the debug key.
 
-Version numbers: `version: x.y.z+build` in `pubspec.yaml` feeds the mobile flavors. The TV flavors read `android_tv_version` and `android_tv_build_number` from the `moonfin:` block in the same file.
+Version numbers: `version: x.y.z+build` in `pubspec.yaml` sets the version for every Android build, phone and TV.
 
-Android-side unit tests run from the `android/` folder with `./gradlew testAndroidTvDebugUnitTest`. Results land under the repo's `build/` folder.
+Android-side unit tests run from the `android/` folder with `./gradlew testMobileDebugUnitTest`. Results land under the repo's `build/` folder.
 
-Impeller is switched off for the TV flavors through a manifest placeholder, because the GLES fallback stutters on TV box GPUs.
+Impeller is off in the manifest, because its GLES fallback stutters on TV box GPUs. `MoonfinApplication` turns it on at startup for phones and tablets, and for TV boxes whose GPU stays on Vulkan.
 
 </details>
 
@@ -568,20 +564,19 @@ CI runs the same checks on every pull request, for the app and for several of th
 
 ### Build flags
 
-Everything below is passed as `--dart-define=NAME=value`. A local build can leave all of them out except `MOONFIN_TVOS` on Apple TV and `MOONFIN_FORCE_TV` for the TV flavors on Android.
+Everything below is passed as `--dart-define=NAME=value`. A local build can leave all of them out except `MOONFIN_TVOS` on Apple TV.
 
 | Flag | Values | Effect |
 |---|---|---|
-| `DISTRIBUTION_CHANNEL` | `apk`, `aab`, `android_tv_apk`, `android_tv_aab`, `ios_signed`, `ios_unsigned`, `macos_dmg`, `macos_pkg`, `windows`, `linux`, `linux_aur` | Tells the app how it was distributed, which drives the in-app update check. Unset means unknown |
-| `MOONFIN_FORCE_TV` | `true` | Compiles the TV interface in. Used by the `androidTv` flavors |
+| `DISTRIBUTION_CHANNEL` | `apk`, `aab`, `ios_signed`, `ios_unsigned`, `macos_dmg`, `macos_pkg`, `windows`, `linux`, `linux_aur` | Tells the app how it was distributed, which drives the in-app update check. Unset means unknown |
+| `MOONFIN_FORCE_TV` | `true` | Forces the TV interface on Android, for trying it on a phone or emulator. Release builds don't set it |
 | `MOONFIN_TVOS` | `true` | Marks an Apple TV build. Required on every tvOS build |
 
 ### Version numbers
 
 | Where | Feeds |
 |---|---|
-| `version: x.y.z+build` in `pubspec.yaml` | Every platform except Android TV, including the Store MSIX |
-| `moonfin.android_tv_version` and `moonfin.android_tv_build_number` in `pubspec.yaml` | The Android TV flavors |
+| `version: x.y.z+build` in `pubspec.yaml` | Every platform, including Android TV and the Store MSIX |
 
 ### Vendored packages and patches
 
@@ -610,7 +605,7 @@ Android uses the keystore files described above, fed from repository secrets. iO
 
 | Symptom | Fix |
 |---|---|
-| Android: `You must specify a --flavor option` or the build lists product flavors | Add `--flavor mobile` or `--flavor androidTv` |
+| Android: `You must specify a --flavor option` or the build lists product flavors | Add `--flavor mobile` |
 | Android: `Java heap space`, Gradle daemon disappears | Lower `-Xmx8G` in `android/gradle.properties` |
 | Android: `sdkmanager not found`, licenses not accepted | Install Android SDK Command-line Tools in the SDK Manager, then `flutter doctor --android-licenses` |
 | Android: `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed app has a different signing key. Uninstall it first |

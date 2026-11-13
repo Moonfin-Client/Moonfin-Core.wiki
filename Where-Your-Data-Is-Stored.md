@@ -39,7 +39,7 @@ Kids Mode and blocked ratings don't sync through the Moonbase plugin, so they on
 <details>
 <summary><b>Android</b></summary>
 
-The app id is `org.moonfin.androidtv` on both phone and TV builds. Beta builds use `org.moonfin.androidtv.beta` and keep entirely separate data.
+The app id is `org.moonfin.androidtv` on phones and TVs, which run the same build. Beta builds use `org.moonfin.androidtv.beta` and keep entirely separate data.
 
 | What | Path |
 |---|---|

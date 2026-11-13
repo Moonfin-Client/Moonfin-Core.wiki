@@ -31,8 +31,7 @@ Go to the [Releases page](https://github.com/Moonfin-Client/Moonfin-Core/release
 
 | Platform | File |
 |---|---|
-| Android phones and tablets | `Moonfin_Android_v<version>.apk` |
-| Android TV, Google TV, Fire TV | `Moonfin_AndroidTV_v<version>.apk` |
+| Android phones, tablets, Android TV, Google TV and Fire TV | `Moonfin_Android_v<version>.apk` |
 | iPhone and iPad | `Moonfin_iOS_v<version>_unsigned.ipa` |
 | Apple TV | `Moonfin_tvOS_v<version>_unsigned.ipa` |
 | Windows, normal PCs | `Moonfin_Windows_v<version>.exe` |
@@ -57,7 +56,7 @@ If Android says **App not installed** and you already have the Play Store versio
 The Play Store on the TV is the easy route. To install the file instead:
 
 1. On the TV, install the **Downloader** app from the Play Store (by AFTVnews, orange icon).
-2. Open Downloader and type `github.com/Moonfin-Client/Moonfin-Core/releases/latest` in the address box. Scroll down to Assets and click `Moonfin_AndroidTV_v<version>.apk`.
+2. Open Downloader and type `github.com/Moonfin-Client/Moonfin-Core/releases/latest` in the address box. Scroll down to Assets and click `Moonfin_Android_v<version>.apk`. It's the same file phones use, and the app switches to the TV interface on its own.
 3. When the download finishes, Downloader offers to install. If the TV blocks it, it opens the settings page for you. Turn on **Unknown sources** or **Install unknown apps** for Downloader, go back, and install again.
 4. Moonfin appears in the apps row. If it doesn't, look under Settings > Apps > See all apps.
 
@@ -69,7 +68,7 @@ The Amazon Appstore listing is the easy route and updates itself. To install the
 
 1. Turn on unknown apps: Settings > My Fire TV > Developer Options > **Install unknown apps**. If there is no Developer Options entry, go to Settings > My Fire TV > About, select the device name seven times, then go back one screen.
 2. Install the **Downloader** app from the Amazon Appstore and allow it in the Install unknown apps list.
-3. Open Downloader, type `github.com/Moonfin-Client/Moonfin-Core/releases/latest`, scroll down to Assets and click `Moonfin_AndroidTV_v<version>.apk`.
+3. Open Downloader, type `github.com/Moonfin-Client/Moonfin-Core/releases/latest`, scroll down to Assets and click `Moonfin_Android_v<version>.apk`, the same file phones use.
 4. Install when asked. Moonfin shows up under Your Apps & Channels.
 
 ### iPhone and iPad
