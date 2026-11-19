@@ -18,7 +18,7 @@ This page covers the client side. The games themselves, their cores, box art, an
 2. **A game library on the server.** Put your ROMs there, organized by system, one folder per system.
 3. **A core for each system you want to play** (see [Cores](#cores) below).
 
-Once the plugin and a library are in place, game libraries show up automatically on the Home screen and in navigation, marked with a gamepad icon.
+Once the plugin and a library are in place, game libraries show up automatically on the Home screen and in navigation, marked with a gamepad icon. With Moonbase 3.1.1, their Home rows show each game's box art in its real shape, with a clean name, a description and an in-game backdrop.
 
 <details>
 <summary><b>Advanced:</b> how libraries are detected</summary>
@@ -132,7 +132,7 @@ Remapped buttons are saved for that game and that controller, so your other game
 - **BIOS files** are served by the server per game where a system needs one.
 - ROMs can be downloaded for offline access from the same screens used for other media. Manage them under Settings > Playback > **Downloaded Games**.
 
-`.zip` ROM archives work on every server. `.7z` archives work on Jellyfin with plugin 2.5.0 or newer and on Plex, and don't work on Emby yet. Moonbase unpacks them and sends the client the raw ROM, so no archive handling happens on your device. PlayStation games are the exception. A disc can be a `.cue` plus several `.bin` tracks, so the player gets the whole set as a `.zip` and unpacks it on your device. With plugin 2.5.0, a loose `.cue` and its `.bin` tracks in a PlayStation folder show up as one game, and a zipped or `.7z` disc over 512 MB no longer fails with a 413 error. `.pbp` games open in EmulatorJS.
+`.zip` ROM archives work on every server. `.7z` archives work on Jellyfin with plugin 2.5.0 or newer, on Emby with Moonbase 3.1.0 or newer, and on Plex. Moonbase unpacks them and sends the client the raw ROM, so no archive handling happens on your device. PlayStation games are the exception. A disc can be a `.cue` plus several `.bin` tracks, so the player gets the whole set as a `.zip` and unpacks it on your device. With plugin 2.5.0, a loose `.cue` and its `.bin` tracks in a PlayStation folder show up as one game, and a zipped or `.7z` disc over 512 MB no longer fails with a 413 error. `.pbp` games open in EmulatorJS.
 
 ## Limitations
 

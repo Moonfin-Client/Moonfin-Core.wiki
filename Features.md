@@ -19,7 +19,8 @@ One Flutter codebase spans phones, tablets, desktop, Android TV, Fire TV, Apple 
 
 - Navigation tuned for touch on mobile, pointer and keyboard on desktop and web, and D-pad and remote on TV
 - Reworked Siri Remote glide navigation on Apple TV, with a Touchpad swipe sensitivity setting
-- A bottom bar on phones and tablets in three styles. Dock is a floating pill with labels, Split gives Search its own button and shrinks to the active tab while you scroll, and Strip is an edge to edge bar the content fades into. Up to three tabs can be pinned between Home and You, and the You tab opens a hub with everything else
+- On Apple TV, **Allow Clickpad Seeking** under Playback > Player picks when Left, Right and swipes on the clickpad seek: Always, When controls are showing, or Only while paused. Otherwise the first one brings up the controls
+- A bottom bar on phones and tablets in three styles. Dock is a floating pill with labels, Split gives Search its own button and shrinks to the active tab while you scroll, and Strip is an edge to edge bar the content fades into. Up to three tabs can be pinned between Home and You, and the You tab opens a hub with everything else. It's the default navigation on phones and tablets, except in the web app
 - UI Scaling from Small up to Great-Grandparents, the largest size, for anyone who wants bigger text and buttons
 - An Apple TV Top Shelf that shows your latest media or a Moonfin banner, and clears when you sign out
 - A keyboard shortcut list on computers under Settings > About > Keyboard shortcuts. Pressing ? or F1 on any screen, including over a playing video, shows the keys that work there
@@ -56,6 +57,7 @@ Moonfin signs in to Silo through Silo's own API, with its household profiles, it
 - Ratings, personal collections and their order, and Hide from Continue Watching and Next Up are saved on Silo itself, so every device follows them
 - Requests, your watchlist and the admin request queue use Silo's own requests, with no Seerr needed
 - Moonbase for Silo is optional. With it, settings sync, admin defaults, server messages, themes, and MDBList and TMDB ratings and reviews work like they do on Jellyfin. Install it from Plugins > Catalog in Silo's admin pages
+- When a Silo admin ends your playback from the server, the player closes and says why instead of playing on from its buffer
 - Live TV, music, playlists, SyncPlay, remote control, the admin panel, retro games, books, audiobooks, 4K requests, anime markers and custom rows aren't available on Silo
 
 ## Detail Screen Styles
@@ -66,13 +68,13 @@ Nine layouts for the page a title or person opens on, picked in the setup wizard
 - **Modern**: a responsive cinematic layout with tabs
 - **Spotlight**: a hero over a full-bleed rotating backdrop, with Play and a few actions up front and the rest behind More Actions. Summary cards take the place of tabs and open pop-up grids. Person pages lead with a filmography still and keep library titles and Seerr titles on separate cards
 - **Nouveau**: full screen, with every section stacked down the page instead of behind tabs
-- **Minimalist**: artwork, one play button and the episodes. Anything it doesn't cover, such as a person or an album, opens in Spotlight
+- **Minimalist**: artwork, one play button and the episodes. Collections open in it too. Anything it doesn't cover, such as a person or an album, opens in Spotlight
 - **Stage**: the poster up front, with Play under it and the details beside it
 - **Premiere**: the title centered over a full-screen backdrop, with the buttons and ratings under it and every other section further down the page
 - **Quick Look**: a drawer over the screen you were on, or a sheet on phones, with Play and the basics. **Open full page** takes you to Modern
 - **Frost**: the title in a glass window over its blurred art, with tabs under the buttons for Overview, Episodes, Cast & Crew, Extras, More Like This and Details. The Details tab includes the file name
 
-Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes and videos, and open people, albums, collections and books in Modern. If you never picked a style, TV and desktop moved from Modern to Frost in 3.1.0.
+Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes, videos and collections, and open people, albums and books in Modern. A collection shows its cast and crew and a Remove from Collection menu, and a big one loads 50 titles at a time. If you never picked a style, TV and desktop moved from Modern to Frost in 3.1.0.
 
 Every style shares a few things:
 
@@ -101,10 +103,11 @@ Browse and play retro game libraries hosted by the Moonbase server plugin, right
 - Controller remapping with a capture screen that reads your actual controller, on Android and desktop
 - Arcade support through FBNeo, with the server matching ROMs against pinned FBNeo and MAME data files
 - Hardware rendering for native cores on Android, so N64 plays on Shield and Fire TV Cube class devices
+- Game library rows on Home show each game's box art in its real shape, with a clean name, a description and an in-game backdrop, and open the game. They need Moonbase 3.1.1
 - Emulator settings can be changed before a game launches
 - Battery saves sync between devices along with save states, on the native player and EmulatorJS
 - Your own RomM account can be linked when a game library is backed by RomM, so saves for RomM games carry over to and from RomM's own player
-- PlayStation discs as a loose cue/bin, a `.zip` or a `.7z`, with plugin 2.5.0. `.7z` works on Jellyfin, not on Emby
+- PlayStation discs as a loose cue/bin, a `.zip` or a `.7z`, with plugin 2.5.0. `.7z` works on Emby too with Moonbase 3.1.0
 - Touch controls laid out per console on phones and tablets, with analog sticks for PS1, N64 and PSP and the DS lower screen, plus a Game orientation setting for playing in portrait
 
 ## Casting and Session Control
@@ -112,6 +115,7 @@ Browse and play retro game libraries hosted by the Moonbase server plugin, right
 - Native Google Cast, DLNA, and AirPlay integration
 - Remote Control for other Jellyfin apps on your server, with a D-pad, OK, Back and Home for moving around their menus, and a Search button that types into the other device from your phone's keyboard
 - Other Jellyfin apps can steer Moonfin in return: pause, seek, volume, mute, audio and subtitle tracks, D-pad navigation and search on every platform, and fullscreen on desktop
+- On Android phones, **Remote playback notification** under Settings > General, off by default, shows media controls in the notification shade while another device on your account plays. Tapping it opens Remote Control on that device
 - Playback controls with track selection, delay adjustments, and picture-in-picture support
 - Queue and next-up behavior that works across local and remote playback
 
@@ -160,6 +164,7 @@ Manage your server without leaving the client.
 - Libraries can scroll horizontally instead of as a grid
 - Folder View, right under Show Alphabet in a library's Sort & Filter, lists the library one folder at a time. Home Videos and libraries with no type start in it, and each device remembers the choice per library
 - Titles Under Posters, under Settings > Appearance > Libraries, turns off the title and details under library cards and syncs through Moonbase
+- **Hide Watch Progress** and **Hide Unwatched Count**, in the same place, take the progress bar and the unwatched episode badge off library posters
 - Video Library Style, in the same place, picks the header of movie, show and playlist grids: Classic, the original, Modern, with search and labeled Sort, Group and Show pills in one bar, or Docked, with everything in a side panel on TV and desktop and a floating bottom bar on phones
 - Music Library Style picks Classic, Quick Access or Immersive, the default
 - An A to Z scrub rail on phones to jump to a letter
@@ -184,6 +189,7 @@ Connect to multiple Jellyfin and Emby servers at the same time, under one UI.
 - Continue Watching, Next Up, and Latest rows pull from every connected server
 - Search covers every signed-in server, with each result labeled by its server
 - Unified mode can be toggled on or off, independently per server type
+- **Merge Movie and TV Show Libraries**, under Appearance > Libraries with Multi-Server Libraries on, shows one Movies and one TV Shows library for all your servers, Plex and Silo included. A title several servers hold is listed once with a badge, and marking it watched or a favorite changes it on each server
 
 ## Playlists
 
@@ -199,7 +205,9 @@ Rotating featured content on the home screen with rich backdrop presentation.
 
 - Six layouts to choose from: Moonfin, MakD, Bookshelf, Gallery, Banner, and Aya
 - Aya is a rounded hero with the title logo, an ambient background taken from the artwork, expanding focus, and slide transitions
-- Can feature your Collections or trending and library content, with optional in-bar trailer previews
+- **Source** picks Random, Recently Added, Recently Released or New Releases, drawn from the libraries and collections you pick. New Releases covers new series, seasons, episodes and movies
+- Labels flag New Series, New Season, New Episodes or New Movie. **New Episode Window** and **New Movie Window** set how long each counts as new, and **Show Tagline** adds the movie's tagline under New Movie
+- In-bar trailer previews under **Trailer Preview**, off by default
 - Shows quick-glance metadata like ratings, genres, runtime, and overview, with its own Ratings settings apart from Home rows and the details page
 - External Lists mixes titles from the IMDb and TMDB charts and your custom rows into the bar, or fills it with them
 - Peek Home Rows shows the top half of your first row along the bottom of the bar on TV and desktop
@@ -242,6 +250,8 @@ Seerr lives inside the normal media details screen, so requesting something new 
 - Collection pages can list the titles you don't have yet, each with a badge that opens its request page, when Show Missing Collection Items is on
 - Season tiles show their Seerr availability, when Show Seerr Availability Badges is on
 - Your requests show as a poster grid on desktop and TV, with a progress bar for anything still downloading that reports real byte counts
+- A download that's stuck says why, from Radarr or Sonarr itself, and admins can **Get a different release**. Before anything downloads, a request says what the arr is waiting on: **Searching indexers**, **Not found yet** with when it last searched, **Not available yet**, or the date it comes out. The full set needs Moonbase 3.1.1
+- Seerr settings show whether your server can send push notifications and whether this phone or tablet is registered for them, and **Send Test Notification** sends one to check. The test needs Moonbase 3.1.1
 - Seerr navigation and settings hide automatically when a Seerr instance isn't configured
 
 ## Calendar
@@ -352,7 +362,7 @@ Six configurable slots around the progress bar, above and below it on the left, 
 - Two subtitle tracks at once on every player, after turning on Settings > Playback > Subtitles > Secondary Subtitles
 - An Episodes button in the player with season tabs for every episode of the season you're watching
 - A mini player on macOS, Windows and Linux that keeps the video playing in a bar along the bottom while you browse
-- Crop black bars finds letterbox bars encoded into the picture, crops them and fills the screen, on Windows, Linux and Android. Recrop Interval can scan again every 1, 5 or 10 seconds for films that change aspect ratio
+- Crop black bars finds letterbox bars encoded into the picture, crops them and fills the screen, on Windows, Linux and Android. Recrop Interval can scan again every 1, 5 or 10 seconds for films that change aspect ratio, and a manual recrop says whether it found black bars
 - Windows plays every title in mpv's own window by default, which keeps motion smooth and sends HDR to the display untouched. Video Renderer can switch to the native window for HDR only, or to the in-app path
 - Transcode Audio Codecs has the server convert only the audio codecs you pick, such as DTS, while the video plays untouched
 - A Passthrough output choice on Android TV between the system packer and the app's own, for receivers where passthrough is silent or glitchy
@@ -366,10 +376,15 @@ Six configurable slots around the progress bar, above and below it on the left, 
 - Volume up to 150% on Windows and Linux
 - A movie or episode that loses its connection retries for about two minutes and picks up where it was, with Reconnecting on screen
 - The remote's subtitle and audio buttons open those menus in the video player, and a second press closes them
+- Holding Left or Right on a TV remote seeks in steps that grow from the skip length to 30, 60 and 180 seconds, and stops when you let go or after 10 seconds
+- Holding Space on a keyboard plays at 2x until you let go, like a press and hold on touch
+- **Show Description on Pause**, under Playback > Player, shows the title's description as soon as you pause, up to 8 lines, the same on every platform
+- A **Picture-in-picture** button in the web player pops the video out into the browser's floating window
 
 ## Home Row Customization
 
 - Reorder and toggle home sections, for example Continue Watching, Next Up, and Latest
+- **Row Type**, under Appearance > Home Screen, picks Classic, Modern or Carousel, which puts a large details panel under each row's posters. Carousel is the default on TV
 - A Max days in Next Up setting controls how far back Next Up reaches
 - A seasonal row of holiday movies from your library, with Seerr suggestions when Seerr is set up, for New Year's, Valentine's Day, Easter, Pride, Halloween, Thanksgiving, Christmas, Lunar New Year and Diwali. Each holiday can be switched off, the country follows the device unless you pick one, Show All Year keeps a row up outside the holiday dates with a different holiday each day, and it needs the Moonbase plugin
 - Home rows and the media bar each have their own Ratings section, apart from the details page
@@ -378,6 +393,7 @@ Six configurable slots around the progress bar, above and below it on the left, 
 - **Hide Watch Progress** and **Hide Unwatched Count**, under Appearance > Home Screen, take the progress bar and the unwatched episode badge off Home row posters
 - **Hide Watched**, under Home Screen > Row Options > Recently Added and Released, takes watched titles out of Recently Added and Recently Released. It starts from your server's own "Hide played in latest" setting and keeps it in step
 - IMDb, TMDB, Watching on MDBList, seasonal and Upcoming rows have no on and off switches of their own. They're listed under Rows whenever your server can fill them. The Upcoming Movies and Upcoming Series rows need Moonbase 3.1.0 or Moonbase for Plex
+- MDBList, JustWatch and TMDB rows show what's popular, including what's trending on Netflix, Prime Video, Disney+ and other streaming services. The Rows editor groups outside lists by source. The JustWatch and TMDB rows need Moonbase 3.1.1
 - **Modern cards on My Media row** is off by default, so My Media shows landscape thumbnails unless you turn it on
 - Home row preferences sync through the plugin
 - A reset button restores the defaults
@@ -428,6 +444,18 @@ Crash reports are captured on the device and uploaded to your own server, never 
 - On Android 11 and later, a crash, ANR, failed start or memory kill from the previous run is reported on the next launch, and Android 12 and later add the crashing thread and its last error logs
 
 </details>
+
+## Privacy
+
+What Moonfin keeps and where is on [Where Your Data Is Stored](Where-Your-Data-Is-Stored), and the privacy policy is at [moonfin.io/privacy](https://moonfin.io/privacy).
+
+- Push notifications only start when your server can send them. Moonfin skips the notification token when notifications are off and deletes it when the last account signs out
+- A self-signed certificate you allow is only trusted for your own servers
+- SponsorBlock lookups are hashed, so the video you're watching isn't sent
+- Logs scrub server addresses, IP addresses and tokens, and the server token stays out of Android TV's Watch Next, preview channel and car screen artwork links
+- Moonfin opts out of Android's cloud backup
+- The cast SDK waits until you cast instead of starting at launch
+- The web app loads its streaming library, CanvasKit and fallback fonts from its own build instead of outside servers
 
 ## After Hours
 

@@ -10,6 +10,7 @@ Once installed, [Getting Started](Getting-Started) walks you through connecting 
 |---|---|---|
 | **Android phone or tablet** | [Google Play](https://play.google.com/store/apps/details?id=org.moonfin.androidtv) | Open the link on the phone, or search for Moonfin in the Play Store |
 | **Android TV, Google TV** (Chromecast with Google TV, Shield, Sony, TCL, Philips and others) | [Google Play](https://play.google.com/store/apps/details?id=org.moonfin.androidtv) | Open the Play Store on the TV and search for Moonfin |
+| **Android, through F-Droid** | [Moonfin's F-Droid repo](https://fdroid.link/#https://fdroid.moonfin.io/repo?fingerprint=E92F0E888A61F60272533D023BE022A570CFA4933D57235EE48732D3742EBE96) | Open the link on the device to add the repo to your F-Droid app, then install Moonfin from it. The same app covers phones, tablets and TVs |
 | **Fire TV, Fire TV Stick, Fire TV Cube** | [Amazon Appstore](https://www.amazon.com/Moonfin/dp/B0H76BG3DW) | Search for Moonfin on the Fire TV home screen, or send it from the link |
 | **iPhone, iPad** | [App Store](https://apps.apple.com/app/moonfin/id6761283970) | Open the link on the device |
 | **Apple TV** | [App Store](https://apps.apple.com/app/moonfin/id6761283970) | Open the App Store on the Apple TV and search for Moonfin |
@@ -129,6 +130,7 @@ Moonfin runs on both Wayland and X11 sessions. Before 2.8.0, video on X11 played
 <summary><b>Advanced:</b> Linux notes</summary>
 
 - The AppImage bundles libmpv and updates itself in place through zsync, so an update only downloads what changed.
+- The rpm bundles libmpv and FFmpeg too, so HEVC plays on Fedora.
 - The Flatpak uses the GNOME 50 runtime (`org.gnome.Platform`), which carries the WebKitGTK the in-app web views need. Flatpak fetches it from Flathub on first install.
 - The generic build also runs on openSUSE.
 - The AUR package `moonfin-bin` repackages the release tarball and is updated automatically on every release.
@@ -141,7 +143,7 @@ Moonfin runs in the browser as an installable web app served by the [Moonbase se
 
 ## Updating
 
-- **Store installs** (Google Play, Amazon Appstore, App Store) update themselves like any other app.
+- **Store installs** (Google Play, Amazon Appstore, App Store, F-Droid) update themselves like any other app.
 - **Release-file installs** on Android, Windows, macOS and Linux tell you inside the app when a new version is out. Download the new file and install it the same way as before. Your servers, sign-ins and settings are kept.
 - **Homebrew:** `brew upgrade --cask moonfin`. **winget:** `winget upgrade Moonfin.Moonfin`. **AUR:** your normal system update.
 - **Sideloaded iPhone or Apple TV** copies have to be signed again with the new file.

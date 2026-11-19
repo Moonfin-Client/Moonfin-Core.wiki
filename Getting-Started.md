@@ -56,10 +56,10 @@ Right after the first sign-in Moonfin asks how you want it to look. Every choice
 
 | Question | What it decides |
 |---|---|
-| Where should navigation go? | Left Sidebar, Top Bar or Bottom Bar |
+| Where should navigation go? | Left Sidebar, Top Bar or Bottom Bar. A phone or tablet starts on Bottom Bar |
 | How should the bottom bar look? | Only asked on a phone or tablet after picking Bottom Bar. Dock is a floating pill with labels, Split gives Search its own button and shrinks while you scroll, Strip is a full-width bar along the bottom edge |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
-| How should your rows look? | Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
+| How should your rows look? | Classic (compact, more rows on screen), Modern (larger cards with titles underneath) or Carousel (posters with a large details panel underneath). Carousel is the default on TV |
 | How should a movie or show look when you open it? | The detail screen style: Classic (everything centered in one stack), Modern (cinematic, with tabs), Spotlight (hero first, with pop-up cards for cast and extras), Nouveau (full screen, with sections stacked instead of tabs), Minimalist (artwork, one play button and the episodes), Stage (the poster up front with the details beside it), Premiere (the title centered over a full-screen backdrop), Quick Look (a drawer with the basics over the screen you were on) or Frost (the title in a glass window over its blurred art). Frost is the default on TV and desktop, and Modern on phones and tablets |
 | Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero. Under the themes, an optional **Playback languages** section sets your audio language, whether to prefer the default audio track, your subtitle language and when subtitles show |
 
@@ -97,13 +97,13 @@ You don't have to change any of these. They're the ones people most often want.
 
 ## More than one server
 
-Tap your avatar, then **Add Server**, and repeat Steps 1 and 2. Moonfin merges the libraries of all your servers into one view, and each library shows the server's name next to it. Continue Watching and Next Up pull from every server. This works with a mix of Jellyfin and Emby servers.
+Tap your avatar, then **Add Server**, and repeat Steps 1 and 2. Moonfin merges the libraries of all your servers into one view, and each library shows the server's name next to it. Continue Watching and Next Up pull from every server. This works with a mix of Jellyfin and Emby servers. **Merge Movie and TV Show Libraries**, under Appearance > Libraries, goes further and shows one Movies and one TV Shows library for all your servers, Plex and Silo included.
 
 ## Things that need the server side
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, poster labels, Smart Search, and the web version of Moonfin. Watch Parties, the Calendar and the Upcoming rows need Moonbase 3.1.0.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, poster labels, Smart Search, and the web version of Moonfin. Watch Parties, the Calendar and the Upcoming rows need Moonbase 3.1.0. The JustWatch and TMDB rows, game rows on Home and the full Seerr download status need Moonbase 3.1.1.
 - **Seerr** (for requesting new movies and shows) is connected in the Moonbase plugin. In Moonfin you then sign in under Integrations > Seerr and get Request buttons on titles you don't have yet.
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
 - **On a Plex server**, Moonbase for Plex, a companion service that runs next to Plex Media Server, brings Settings Sync, MDBList and TMDB ratings, themes, messages from your admin, Seerr, Smart Search, the Calendar with reminders, Watch Parties, similar titles, IMDb, TMDB and custom list rows, anime markers and retro games. Audiobook bookmarks and notes and personal ratings need Jellyfin or Emby, and the admin panel, SyncPlay and Quick Connect aren't available on Plex. Moonfin finds Moonbase for Plex at the Plex server's address on port 32500, and Settings > Account > Settings Sync > **Moonbase Address** points it somewhere else.

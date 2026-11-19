@@ -6,9 +6,9 @@ If you're only after download folders, [Downloads](Downloads) covers those in mo
 
 ## Why a reinstall still shows your server and profiles
 
-This is the usual surprise, and it isn't a bug. Your server list and the profiles under it are ordinary app settings, not secrets, so they sit in the same place as the rest of your preferences. Uninstalling is supposed to take that with it, and on most platforms it does. Three things bring it back:
+This is the usual surprise, and it isn't a bug. Your server list and the profiles under it are ordinary app settings, not secrets, so they sit in the same place as the rest of your preferences. Uninstalling is supposed to take that with it, and on most platforms it does. These bring it back:
 
-- **Android restores app data from backup.** If your device backs up to Google Drive, reinstalling can restore Moonfin's settings along with it. You'll see your servers and profiles again, but you'll still have to sign in, because the sign-in token is encrypted with a key that never leaves the device and can't be restored.
+- **Android restored app data from backup before 3.1.1.** If your device backed up to Google Drive, reinstalling an older version could restore Moonfin's settings along with it. You'd see your servers and profiles again, but still have to sign in, because the sign-in token is encrypted with a key that never leaves the device and can't be restored. From 3.1.1 Moonfin opts out of Android backup, so a reinstall starts clean.
 - **Desktop uninstallers leave your settings alone.** On Windows and Linux, removing the app removes the program, not your configuration folder. This is deliberate and normal for desktop software, so a reinstall picks up exactly where you left off.
 - **On macOS, dragging the app to the Trash leaves its container behind.** The folder under `~/Library/Containers` stays, and so does the sign-in token, which lives in your login keychain rather than inside the app.
 

@@ -24,7 +24,7 @@ The skip amounts are under Playback > Player > **Skip Forward Length** and **Ski
 
 | Button | What happens |
 |---|---|
-| Left / Right | Skip back or forward by the skip length. Keep pressing and the jumps get bigger. Hold to scrub with a preview of where you'll land |
+| Left / Right | Skip back or forward by the skip length. Keep pressing and the jumps get bigger. Hold to seek in steps that grow from the skip length to 30, 60 and 180 seconds, with a preview of where you'll land |
 | Up / Down | Show the controls and focus the progress bar |
 | OK / Select | Play or pause when the controls are hidden, otherwise activates the highlighted button |
 | Play/Pause | Play or pause |
@@ -34,11 +34,13 @@ The skip amounts are under Playback > Player > **Skip Forward Length** and **Ski
 | Back | Hide the controls first, then leave the player |
 | Menu (Apple TV) | Same as Back |
 
+On Apple TV, Playback > Player > **Allow Clickpad Seeking** picks when Left, Right and swipes on the Siri Remote clickpad seek: **Always**, **When controls are showing**, or **Only while paused**. When seeking isn't allowed, the first click or swipe only brings up the controls.
+
 ### On a computer keyboard
 
 | Key | Action |
 |---|---|
-| Space or K | Play or pause |
+| Space or K | Play or pause. Hold Space to play at 2x until you let go, except during Live TV, SyncPlay or a watch party |
 | Left Arrow or J | Skip back (default 10 seconds). Hold for bigger jumps |
 | Right Arrow or L | Skip forward (default 30 seconds). Hold for bigger jumps |
 | Up / Down Arrow | Volume up or down |
@@ -53,7 +55,7 @@ The skip amounts are under Playback > Player > **Skip Forward Length** and **Ski
 | S | Skip the intro or credits while the skip button is showing |
 | Escape | Exit fullscreen first, then exit playback |
 | Backspace or Delete | Hide one layer at a time: the Next Up card and skip prompts, then open panels, then the controls. A right-click on the video does the same |
-| B | Look for black bars again, while Crop Black Bars is on |
+| B | Look for black bars again, while Crop Black Bars is on, and say whether it found any |
 | Enter | Skip the intro or credits while the skip button is showing, otherwise show the controls if hidden, or play and pause if visible |
 | Media keys | Play and pause, stop, next or previous item, and rewind or fast forward by the skip length |
 | ? or F1 | Show the keyboard shortcuts without leaving the player |
@@ -73,7 +75,7 @@ App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to
 
 ### Speed, skipping intros, and what plays next
 
-- **Playback speed** has its own button in the player. On a keyboard use , and . and on a TV hold Pause for a quick 2x.
+- **Playback speed** has its own button in the player. On a keyboard use , and . or hold Space for a quick 2x, and on a TV hold Pause.
 - **Skip Intro** and **Skip Credits** buttons appear when the server knows where those segments are. Under Playback > **Skipping & Autoplay** you can make each segment type skip on its own, and choose whether the buttons hide themselves.
 - **Next Up** counts down at the end of an episode. The same Skipping & Autoplay screen controls autoplay and the still-watching check.
 - **Cinema Mode** plays trailers or pre-rolls before a film, when the server provides them. **Cinema Mode Skip Button**, on the same screen and off by default, shows a Skip button for ten seconds on each pre-roll longer than that.
@@ -83,13 +85,15 @@ App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to
 
 Playback > Player > **Player Buttons** lets you show, hide and reorder every button in the player, separately per device type. Its **Play buttons** option moves play, skip and seek into the bottom bar on phones, tablets and desktop. **Progress Bar Time** sets what the six time slots around the progress bar show: time elapsed, total duration, time remaining, the clock time the film ends at, the current time, or nothing.
 
-**Hide Controls After**, on the same screen, sets how long the controls stay up after your last press: 1, 3 or 5 seconds, with 5 the default. **Dim Controls in HDR** dims them by up to 70% while HDR plays, since white looks far brighter next to HDR video.
+**Hide Controls After**, on the same screen, sets how long the controls stay up after your last press: 1, 3 or 5 seconds, with 5 the default. **Dim Controls in HDR** dims them by up to 70% while HDR plays, since white looks far brighter next to HDR video. **Show Description on Pause** shows the title's description as soon as you pause, up to 8 lines.
 
 On iPhone, iPad and Apple TV, Playback > Player > **Video player** picks **Standard**, the player with Moonfin's own controls, or **Native Apple style**, the system player.
 
 ### The mini player on a computer
 
 On macOS, Windows and Linux, the **Minimize player** button in the player's top bar shrinks the video into a bar along the bottom of the app, and it keeps playing while you browse. The bar has a seek bar, the play controls, the audio and subtitle pickers, and volume. Click the thumbnail to open the full player again.
+
+In a browser, the **Picture-in-picture** button in the player pops the video out into the browser's floating window, and the page shows **Playing in picture-in-picture** until you bring it back.
 
 ## Watching Live TV
 
@@ -143,6 +147,8 @@ You can also steer another Jellyfin app on your network without playing anything
 </details>
 
 It works the other way round too. Moonfin shows up in the remote control list of other Jellyfin apps, and from there they can pause it, seek, change or mute the volume, switch audio and subtitle tracks, move around the menus with the direction buttons, and type a search. That works on every device Moonfin runs on, not just TVs, and on a computer they can also toggle fullscreen.
+
+On an Android phone, **Remote playback notification** under Settings > General, off by default, shows media controls in the notification shade while another device on your account is playing. Tapping the notification opens Remote Control on that device.
 
 ## Watching together (Watch Parties)
 
@@ -209,11 +215,11 @@ This needs Seerr connected in the Moonbase server plugin by whoever runs your se
 
 1. Go to Settings > Integrations > **Seerr** and sign in. **Jellyfin** as the account type uses your normal server login.
 2. Search for something that isn't in your library. It opens the same page as anything you already have, with a **Request** button (and **Request 4K** if your server offers it).
-3. Under **Requests** you can see the status of everything you asked for, with a progress bar while it downloads, and **Cancel Request** if you change your mind.
+3. Under **Requests** you can see the status of everything you asked for, with a progress bar while it downloads, and **Cancel Request** if you change your mind. A stuck download says why, and admins can **Get a different release**. Before anything downloads, the request says what Radarr or Sonarr is waiting on, such as **Searching indexers**, **Not found yet** or the date it comes out.
 
 On Plex, Moonbase for Plex signs each person in to Seerr with their own Plex account, as long as Seerr uses Plex sign-in. On Silo there's nothing to set up: requests, your watchlist and the admin request queue use Silo's own requests instead of Seerr.
 
-The same Seerr screen in Settings picks the rows on Seerr's Discover page and turns on notifications when a request is approved or arrives. Seerr rows for the home screen (Trending, Popular, Upcoming, Recently Added, and any sliders your admin added to Seerr's own Discover page) are under Settings > Appearance > Home Screen > **Seerr Rows**.
+The same Seerr screen in Settings picks the rows on Seerr's Discover page and turns on notifications when a request is approved or arrives. Under those switches, **Server Push** says whether your server can send push notifications, **Device Push** says whether this phone or tablet is registered for them, and **Send Test Notification** sends one to check, which needs Moonbase 3.1.1. Seerr rows for the home screen (Trending, Popular, Upcoming, Recently Added, and any sliders your admin added to Seerr's own Discover page) are under Settings > Appearance > Home Screen > **Seerr Rows**.
 
 ## The calendar
 
@@ -272,9 +278,9 @@ Everything below is under Settings > **Appearance**.
 |---|---|
 | Colors and overall look | **App Theme**. The **Theme Store** has community themes, **Saved Themes** keeps the ones you liked, and **OLED Mode** gives true blacks |
 | How big everything is | **UI Scaling**: Small, Medium, Large, Extra Large, **Grandparents**, or **Great-Grandparents** for the biggest text and buttons |
-| Where the navigation bar sits and what's on it | **Navigation Bar**: Left Sidebar, Top Bar or Bottom Bar, plus which buttons show, such as Downloads and admin messages. **Show Libraries Individually** gives each library its own button. On a phone or tablet the Bottom Bar comes as Dock, Split or Strip, and **Bottom Bar Tabs** pins up to three tabs between Home and You. Everything else is in the You menu |
-| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, trailer autoplay, trailer sound, and **Peek Home Rows** to show the top of your first row under it |
-| Which rows are on Home and in what order | Home Screen > **Rows**. On Classic rows, **Image Type per Row** picks posters or thumbnails per row |
+| Where the navigation bar sits and what's on it | **Navigation Bar**: Left Sidebar, Top Bar or Bottom Bar (the default on a phone or tablet), plus which buttons show, such as Downloads and admin messages. **Show Libraries Individually** gives each library its own button. On a phone or tablet the Bottom Bar comes as Dock, Split or Strip, and **Bottom Bar Tabs** pins up to three tabs between Home and You. Everything else is in the You menu |
+| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, the **Source** it draws from, new release labels, **Trailer Preview** (off by default), trailer sound, and **Peek Home Rows** to show the top of your first row under it |
+| Which rows are on Home and in what order | Home Screen > **Rows**. **Row Type** picks Classic, Modern or Carousel, which adds a large details panel under each row and is the default on TV. On Classic rows, **Image Type per Row** picks posters or thumbnails per row |
 | The ratings shown on Home | Home Screen > **Ratings** for the rows, and Media Bar > **Ratings** for the banner. They're separate from the Details Page ratings |
 | What the Apple TV Top Shelf shows | Home Screen > **Top Shelf**: your latest media, or a Moonfin banner |
 | How a movie or show page is laid out | **Details Page** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there, **Metadata Row** what the line of details under the title shows, and **Sections** hides whole parts of the page, such as chapters or extras |
@@ -282,7 +288,7 @@ Everything below is under Settings > **Appearance**.
 | How library pages look | Libraries > **Video Library Style** (Classic, Modern or Docked), **Music Library Style** and **Book Library Style** |
 | Which libraries show up at all | Libraries > **Library Visibility** |
 | The order of your libraries | Libraries > **Library Order**. It's saved to your server account, so other apps you sign in to follow it too |
-| The names under library posters | Libraries > **Titles Under Posters**. Turn it off for just the artwork |
+| The names under library posters | Libraries > **Titles Under Posters**. Turn it off for just the artwork. **Hide Watch Progress** and **Hide Unwatched Count** there take the progress bar and episode count off library posters |
 | Labels like 4K or HDR on posters | **Poster Labels**, when your server admin has set labels up in the Moonbase plugin |
 | A screensaver, seasonal effects, the loading animation | Their own entries under Appearance. The screensaver is on TVs only, and its **Let TV Sleep After** hands the TV back to its own screensaver and sleep after 15 minutes to 2 hours of no use. Seasonal effects have a **Density** setting for how much falls at once, and on TV and desktop a **Focus Follower** switch for the holiday piece that follows what you select on Home |
 | Theme music | Details Page > **Theme Music** |
@@ -297,13 +303,13 @@ Moonbase users get most of these synced between their devices.
 | Modern | Cinematic, with tabs for cast and extras. This is the default on phones and tablets |
 | Spotlight | A big hero image with Play and a few buttons up front, and the rest under **More Actions**. Cast, chapters, seasons and similar titles sit on summary cards that open a pop-up grid |
 | Nouveau | Full screen, with every section stacked down the page instead of behind tabs |
-| Minimalist | Artwork, one play button and the episodes. It covers movies, shows, seasons, episodes and videos, and anything else, such as a person or an album, opens in Spotlight |
+| Minimalist | Artwork, one play button and the episodes. It covers movies, shows, seasons, episodes, videos and collections, and anything else, such as a person or an album, opens in Spotlight |
 | Stage | The poster up front, with Play under it and the details beside it |
 | Premiere | The title centered over a full-screen backdrop, with the buttons and ratings under it and every other section further down the page |
 | Quick Look | A drawer over the screen you were on, or a sheet on a phone, with Play and the basics. **Open full page** takes you to Modern |
 | Frost | The title in a glass window over its blurred art, with tabs under the buttons for Overview, Episodes, Cast & Crew, Extras, More Like This and Details. This is the default on TV and desktop |
 
-Spotlight and Minimalist show playlists in the Modern layout. Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes and videos, and open people, albums, collections and books in Modern.
+Spotlight and Minimalist show playlists in the Modern layout. Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes, videos and collections, and open people, albums and books in Modern.
 
 The ratings on the page show as plain text unless you turn on Details Page > Ratings > **Rating Badges**.
 
@@ -337,7 +343,7 @@ Kids Mode is off by default, and it stays on the device you turned it on for rat
 
 ## More than one server
 
-Tap your avatar > **Add Server**. Moonfin shows all libraries together, each labeled with its server, and Continue Watching and Next Up pull from every server. Server management, including removing one, is in the same avatar menu.
+Tap your avatar > **Add Server**. Moonfin shows all libraries together, each labeled with its server, and Continue Watching and Next Up pull from every server. **Merge Movie and TV Show Libraries**, under Appearance > Libraries, goes further and shows one Movies and one TV Shows library for all your servers, Plex and Silo included, with a title several servers hold listed once. Server management, including removing one, is in the same avatar menu.
 
 While you're signed in to Silo, **Approve a sign-in** in the avatar menu, or under **You** with the bottom bar on a phone, takes the code another device shows and signs that device in without a password.
 

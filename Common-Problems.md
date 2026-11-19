@@ -75,6 +75,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 - A library can be hidden under Appearance > Libraries > **Library Visibility**.
 - Pull down to refresh, or use **Retry Home Rows** when it appears.
 - If a whole server's rows are gone, tap your avatar and check the server is still connected.
+- The JustWatch and TMDB rows and game rows on Home need Moonbase 3.1.1 on the server.
 - Upcoming Movies or Upcoming Series gone since updating? See [Upcoming rows or the Calendar are missing](#upcoming-rows-or-the-calendar-are-missing).
 
 ## Upcoming rows or the Calendar are missing
@@ -126,7 +127,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 - **Android:** the game's detail screen has an experimental **Hardware rendering** switch. If games stopped starting after it was turned off, turn it back on, because some cores, Nintendo 64 among them, can only render in hardware.
 - Where the detail screen has a core button, switching the game to **EmulatorJS (WebView)** often gets it running.
 - **PSP in the web app** on Jellyfin needs **Isolate the web app for PSP games** turned on in the Moonbase plugin. See [Retro Games](Retro-Games#platform-support).
-- **PlayStation games** in cue/bin, a big `.zip` or a `.7z` need plugin 2.5.0 on the server. `.7z` only works on Jellyfin, so on Emby use a `.zip` or the loose cue/bin. If the player says **This archive doesn't hold a PlayStation disc image**, the zip holds something no core reads, such as PSN `.pkg` files. Use a `.chd`, a `.pbp`, or a `.cue` with its `.bin` files instead.
+- **PlayStation games** in cue/bin, a big `.zip` or a `.7z` need plugin 2.5.0 on the server. `.7z` works on Emby from Moonbase 3.1.0, so with an older plugin on Emby use a `.zip` or the loose cue/bin. If the player says **This archive doesn't hold a PlayStation disc image**, the zip holds something no core reads, such as PSN `.pkg` files. Use a `.chd`, a `.pbp`, or a `.cue` with its `.bin` files instead.
 
 ## A title shows "4K - Deleted" but the 4K file plays fine
 
@@ -143,7 +144,7 @@ To fix it, open Seerr's Radarr settings and confirm the entry you use for 4K is 
 
 ## Reinstalling still shows my old server and profiles
 
-That data wasn't left behind by accident, and on most platforms an uninstall does remove it. The usual culprits are an Android backup restoring your settings, a desktop uninstaller leaving your configuration folder in place, or on macOS the container under `~/Library/Containers` surviving a drag to the Trash.
+That data wasn't left behind by accident, and on most platforms an uninstall does remove it. The usual culprits are a desktop uninstaller leaving your configuration folder in place, on macOS the container under `~/Library/Containers` surviving a drag to the Trash, or on Android a backup made by a version before 3.1.1.
 
 [Where Your Data Is Stored](Where-Your-Data-Is-Stored) lists the exact path for every platform and how to clear it properly.
 

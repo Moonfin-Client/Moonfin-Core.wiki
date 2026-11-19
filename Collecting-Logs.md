@@ -66,7 +66,7 @@ On Android 11 and later, Moonfin also looks at how the previous run ended when i
 
 ## What a report contains
 
-Every report starts with a short header (app version, device, platform, entry count, and on Android how long the device has been up), then one line per entry in the form `<timestamp> <level> [<category>] <message>`.
+Every report starts with a short header (app version, device, platform, entry count, on Android how long the device has been up, and on Windows and Linux the CPU architecture, including the PC's own when an x64 build runs on ARM), then one line per entry in the form `<timestamp> <level> [<category>] <message>`.
 
 Reports are written for humans, so have a look before you post one publicly. Moonfin blanks out what it recognizes as private before an entry is stored: server addresses in URLs and error messages, IP addresses, and access tokens, API keys and authorization values in logged URLs all come out as `[REDACTED]`. The name of a credential stays, so the report still shows that one was sent. What's left can include your device name, library and media titles, and request paths. Reports never include your password. If you spot something sensitive that slipped through, replace it with `REDACTED` rather than deleting the line, so the surrounding timing still makes sense.
 
