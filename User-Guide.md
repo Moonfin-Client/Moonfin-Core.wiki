@@ -105,7 +105,7 @@ Open Live TV from its library tile, or turn on Appearance > Navigation Bar > **S
 - On channels whose stream keeps at least a minute of rewind window, the player gets **Seek back**, **Seek forward** and **Jump to Live**, with a timeline showing how far behind live you are. That works with Media3 on Android and on iPhone, iPad, Mac and Apple TV. A tuner's raw stream keeps no window, so those channels can't rewind.
 - On a TV remote, Rewind and Fast forward page up and down the channel list a screenful at a time.
 - If you've wandered off through the guide, Back first jumps you to that channel and the current time, then moves to the filters, and then leaves.
-- On a TV remote with them, **Guide** opens the guide, **DVR** opens Recordings, and **Channel Up** and **Channel Down** follow the guide's order and filter. For remotes like the NVIDIA Shield's that keep those buttons for themselves, a remapper such as Button Mapper can open `moonfin://live-tv/guide` and `moonfin://live-tv/recordings`.
+- On a TV remote with them, **Guide** opens the guide, **DVR** opens Recordings, and **Channel Up** and **Channel Down** follow the guide's order and filter. For remotes like the NVIDIA Shield's that keep those buttons for themselves, a remapper such as Button Mapper can open `moonfin://live-tv/guide` and `moonfin://live-tv/recordings`. [Deep Links](Deep-Links) lists every link Moonfin answers.
 
 ### Changing channels on a TV
 
