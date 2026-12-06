@@ -38,18 +38,18 @@ The report has to end up on the GitHub issue itself. Nothing in the app sends it
 <details>
 <summary><b>Advanced:</b> the "Send report to server" button</summary>
 
-This button uploads the report to **your own server**, the one you're signed in to. It sends nothing to the Moonfin developers. The filename it shows afterwards, something like `upload_Moonfin_1.0.0_20260802.log`, is meaningless to anyone who can't read that server, so posting the filename on an issue achieves nothing.
+This button uploads the report to Moonbase on **your own server**, the one you're signed in to. That's the same on every server type: Jellyfin, Emby, Plex and Silo. It sends nothing to the Moonfin developers. The filename it shows afterwards, something like `upload_Moonfin_1.0.0_20260802.log`, is meaningless to anyone who can't read that server, so posting the filename on an issue achieves nothing.
 
-It's worth using in one situation: you administer that server, and you'd rather attach a file than paste a wall of text. Send the report, then open **Administration > Logs**, find the file, and use **Save log file** to write it to disk so you can drag it onto the issue.
+It's worth using in one situation: you administer that server, and you'd rather attach a file than paste a wall of text. Send the report, then fetch the file Moonbase wrote. On Jellyfin and Emby it lands in the server's log folder: open **Administration > Logs**, find the file, and use **Save log file** to write it to disk so you can drag it onto the issue. On Plex and Silo it's in Moonbase's own log.
 
-The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Jellyfin servers accept one out of the box. Emby has no endpoint for this of its own, so an Emby server needs the Moonfin plugin installed, with **Enable client log upload** left on in its settings. Plex has none either, so a Plex server needs Moonbase for Plex running next to it. The button's subtitle tells you which of these applies. On Emby the report lands in the server's log folder, the same as on Jellyfin.
+The button is disabled when logging is off, when no entries have been captured yet, or when the server won't take a report. Whatever the server type, it needs Moonbase installed with **Enable client log upload** left on in its settings, which is the default. On Plex that means Moonbase for Plex running next to the server, and on Silo the Moonbase plugin. The button's subtitle tells you what's missing.
 
 </details>
 
 <details>
 <summary><b>Advanced:</b> crash reports</summary>
 
-When the app hits an error it can't recover from, it saves a short report even with diagnostic logging off: the error itself, plus the last few hundred entries before it if logging was on. **Send Crash Reports to Server**, on the same screen and on by default, sends it to **your own server** the next time the app connects, the same way as Send report to server, so it needs a Jellyfin server, an Emby server with the plugin, or a Plex server with Moonbase for Plex. Nothing goes anywhere else. At most three reports wait at a time and they're dropped after 14 days. Turning the switch off discards any that haven't been sent.
+When the app hits an error it can't recover from, it saves a short report even with diagnostic logging off: the error itself, plus the last few hundred entries before it if logging was on. **Send Crash Reports to Server**, on the same screen and on by default, sends it to Moonbase on **your own server** the next time the app connects, the same way as Send report to server, so it needs Moonbase with client log upload turned on, on any server type. Nothing goes anywhere else. At most three reports wait at a time and they're dropped after 14 days. Turning the switch off discards any that haven't been sent.
 
 On Android 11 and later, Moonfin also looks at how the previous run ended when it starts. A crash, a native crash, an ANR (the app frozen long enough for Android to step in), a failed start, or the system killing it for memory while it was on screen is written into the log and queued as a crash report in the same way. On Android 12 and later a native crash includes the crashing thread, its top frames and its last error logs.
 
@@ -86,7 +86,7 @@ Playback entries carry a lot on their own, which is why a report is worth attach
 <details>
 <summary><b>Advanced:</b> server logs are a different thing</summary>
 
-**Administration > Logs** shows your *server's* logs, not the app's. Those are Jellyfin's or Emby's own, they need admin rights, and they are useful for a different class of problem, transcoding decisions in particular. A client report you uploaded with *Send report to server* also lands there.
+**Administration > Logs** shows your *server's* logs, not the app's. Those are Jellyfin's or Emby's own, they need admin rights, and they are useful for a different class of problem, transcoding decisions in particular. On Jellyfin and Emby, a client report Moonbase took from *Send report to server* also lands there.
 
 </details>
 
