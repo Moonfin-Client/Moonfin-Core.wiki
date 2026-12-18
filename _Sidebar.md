@@ -15,6 +15,7 @@
 - [Playback and Codecs](Playback-and-Codecs)
 - [Downloads](Downloads)
 - [Retro Games](Retro-Games)
+- [Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes)
 - [Custom mpv Configuration](Custom-mpv-Configuration)
 - [Deep Links](Deep-Links)
 

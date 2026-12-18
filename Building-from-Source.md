@@ -441,7 +441,7 @@ Release installers are signed through SignPath on CI. A local installer is unsig
 
 ### Linux
 
-Builds on x86_64 and aarch64. The releases are built on Ubuntu 24.04 and Ubuntu 22.04 (ARM64).
+Builds on x86_64 and aarch64. The releases are built on Ubuntu 24.04 for both, so they need glibc 2.38 or newer.
 
 #### What to install
 
@@ -527,6 +527,17 @@ Extra tools per format. A missing tool skips that format with a message instead 
 
 Output files are `Moonfin_Linux_v<version>.<ext>` in the repo root, `Moonfin_LinuxARM64_...` on aarch64. The AppImage bundles libmpv and everything it pulls in, so it runs on systems without mpv installed.
 
+libva is the exception, since it has to match the system's VA drivers. The script puts it in `lib/libva`, and the AppImage and tarball launchers only add that folder when the system is missing part of libva. The deb depends on the system's libva packages, the rpm lets rpm require them, and the Flatpak uses the runtime's.
+
+The release packages bundle mpv 0.42 in place of the distro's. CI builds it with `scripts/ci/build-libmpv-linux.sh`, which needs the build dependencies of mpv and libplacebo plus `libdisplay-info-dev`, and hands it to the script through `MOONFIN_LIBMPV_DIR`. To do the same locally:
+
+```bash
+scripts/ci/build-libmpv-linux.sh "$PWD/build/libmpv"
+MOONFIN_LIBMPV_DIR="$PWD/build/libmpv/lib" ./build-linux.sh
+```
+
+Without `MOONFIN_LIBMPV_DIR` the script bundles your distro's libmpv.
+
 The script builds with `--dart-define=DISTRIBUTION_CHANNEL=linux`. The AUR package uses `linux_aur`, which turns the in-app updater off. If `flutter build linux` fails on the pdfium download, the script purges that cache and retries on its own.
 
 </details>
@@ -592,7 +603,7 @@ Everything below is passed as `--dart-define=NAME=value`. A local build can leav
 | ios | xcode-27 with Xcode 27.2 |
 | macos, tvos | macos-26 with Xcode 26.3 |
 | windows, windows-arm64 | windows-latest, windows-11-arm |
-| linux | ubuntu-24.04 (x64), ubuntu-22.04-arm (ARM64) |
+| linux | ubuntu-24.04 (x64), ubuntu-24.04-arm (ARM64) |
 | tests, in `checks.yml` | ubuntu-26.04, runs the analyzer and every test suite |
 
 On a pull request, a bot comment lists how each platform build and the tests went, and it's rewritten in place on every new commit.

@@ -75,13 +75,13 @@ Only episodes watched after you turn it on count, it only swaps out episodes it 
 
 The other presets ask the server to convert the file to a smaller one before it downloads:
 
-| Preset | Resolution | Approximate size per hour |
+| Preset | Largest picture | Approximate size per hour |
 |--------|-----------|---------------------------|
 | Original | Source | Varies |
-| High | 1080p | ~1.8 GB |
-| Medium | 720p | ~950 MB |
-| Low | 480p | ~490 MB |
-| Mobile | 360p | ~250 MB |
+| High, 4 Mbps | 1080p | ~1.8 GB |
+| Medium, 2 Mbps | 720p | ~950 MB |
+| Low, 1 Mbps | 480p | ~490 MB |
+| Mobile, 500 kbps | 360p | ~250 MB |
 
 Books and audiobooks always download in their original format, and so does everything from a Plex server, with its subtitles saved as separate files.
 
@@ -92,7 +92,7 @@ On Silo, you pick original quality or one of the qualities Silo converts to, so 
 <details>
 <summary><b>Advanced:</b> what the presets encode</summary>
 
-Transcoded downloads use HEVC (H.265) video and AAC audio in an MP4 container. Compared with H.264, this gives files roughly 50% smaller at the same perceived quality.
+The server picks the best video format your device can play: AV1 on Android devices that decode it in hardware (Jellyfin 10.9 or newer), then HEVC (H.265), then H.264. Audio is stereo AAC, in an MP4 container. AV1 and HEVC look better than H.264 at the same bitrate. A video that's already under the preset's bitrate can be copied as it is instead of being converted.
 
 | Preset | Video bitrate | Audio bitrate |
 |--------|---------------|---------------|
@@ -107,7 +107,7 @@ Transcoded downloads use HEVC (H.265) video and AAC audio in an MP4 container. C
 
 Downloads work on phones, tablets, desktop, and Android TV, which includes Google TV and Fire TV. Apple TV can't download.
 
-On Android TV, the download buttons are off by default. Turn them on under Settings > Storage > **Enable Offline Downloads**. A TV that has removable storage can also save to it.
+On Android TV, the download buttons are off by default. Turn them on under Settings > Storage > **Enable Offline Downloads**, or show the Download button in the details screen's Action Buttons. Both are the same setting, and it syncs, so every TV you sign in on agrees. If you turned downloads on before 3.2, that carries over. A TV that has removable storage can also save to it.
 
 In the web app, **Download** hands the file straight to your browser, which saves it like any other file download. It doesn't show up in Moonfin's Downloads screen and doesn't play offline inside the app.
 
@@ -126,7 +126,7 @@ Downloads run through a concurrency queue rather than all starting at once. Anyt
 
 A transcoded download also shows the server's own transcode progress and an ETA, read from the transcode job the client started. So you can see the server working before the first byte arrives. An Original quality download shows its transfer rate and the time left instead.
 
-A transcoded download that gets interrupted can't resume and starts over from the beginning. Original quality picks up where it stopped.
+A transcoded download that gets interrupted can't resume and starts over from the beginning. Original quality picks up where it stopped, even after you quit the app on a computer.
 
 </details>
 

@@ -13,19 +13,22 @@ Every setting mentioned here can also be found by typing its name into the searc
 | Tap the video | Show or hide the controls |
 | Double tap the **right** half | Skip forward (30 seconds by default) |
 | Double tap the **left** half | Skip back (10 seconds by default) |
+| Tap with two fingers | Play or pause |
+| Slide left or right while the controls are hidden | Go back or ahead |
 | Slide up or down on the **left** half | Screen brightness |
 | Slide up or down on the **right** half | Volume |
 | Press and hold the picture while the controls are hidden | Play at 2x speed while held, back to normal when you let go. Not during Live TV, SyncPlay or a watch party |
 | Tap the lock icon | Lock the controls so a stray touch does nothing. Long press the lock to unlock |
 
-The skip amounts are under Playback > Player > **Skip Forward Length** and **Skip Back Length**. The swipes can be turned off there too (**Volume and Brightness Swipes**), and **Invert Gesture Indicators** draws the brightness and volume indicators on the other side from your swipe, so your thumb doesn't cover them.
+The skip amounts are under Playback > Player > **Skip Forward Length** and **Skip Back Length**. The swipes can be turned off there too (**Swipe to Seek** and **Volume and Brightness Swipes**), and **Invert Gesture Indicators** draws the brightness and volume indicators on the other side from your swipe, so your thumb doesn't cover them.
 
 ### With a TV remote
 
 | Button | What happens |
 |---|---|
 | Left / Right | Skip back or forward by the skip length. Keep pressing and the jumps get bigger. Hold to seek in steps that grow from the skip length to 30, 60 and 180 seconds, with a preview of where you'll land |
-| Up / Down | Show the controls and focus the progress bar |
+| Up / Down | Show the controls and focus the progress bar. With **Quick Subtitle Toggle** on, Up turns subtitles on or off while the controls are hidden |
+| Subtitle (CC) and audio buttons | Open those menus, and a second press closes them. With **Quick Subtitle Toggle** on, a short press of CC turns subtitles on or off, and holding it opens the list |
 | OK / Select | Play or pause when the controls are hidden, otherwise activates the highlighted button |
 | Play/Pause | Play or pause |
 | Rewind / Fast forward | Skip back or forward |
@@ -71,6 +74,9 @@ App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to
 - If audio or subtitles are slightly out of step, the track pickers end with an **Audio Delay** or **Subtitle Delay** row, with minus, Reset and plus in 100 ms steps, so you can line it up while watching. Audio Delay opens a slim bar at the bottom of the screen. Subtitle Delay opens at the top, out of the way of the subtitles, with a timeline of the track's lines sliding past the playhead.
 - While a text subtitle plays, the subtitle menu also has **Subtitle Size** and **Vertical Offset** under the track list.
 - To show two subtitles at once, for example to learn a language, turn on Playback > Subtitles > **Secondary Subtitles**. The subtitle menu then asks for the primary or secondary track first. The secondary has to be an SRT or WebVTT track and has its own delay, size, color and spacing, and **Preferred Secondary Subtitle Language** puts a language at the top of its list.
+- To turn subtitles on and off with one press, turn on Playback > Subtitles > **Quick Subtitle Toggle**. That's Up or CC on a TV remote, a tap on the subtitle button on a phone or tablet, and **C** or a click on a computer. **Subtitle Toggle Notification** shows a short note when you do.
+- Missed a line? With **Subtitles on Short Rewind** on, in the same place, going back 30 seconds or less shows subtitles until playback catches up.
+- If the sound is always early or late by the same amount, set it once for every video with **Audio Delay (Decoded)** under Playback > Audio, or **Audio Delay (Passthrough)** when your receiver decodes the sound. They're on Android, Windows and Linux.
 - The default language and whether subtitles show at all are under Playback > **Subtitles**. Size, position and colors are under **Subtitle Customization** there. The text, its outline and the background each pick from fifteen colors, and **Separate HDR Style** gives HDR films a dimmer style of their own. **Bold Text**, **Text Stroke Width**, **Text Shadow** and **Font**, a choice of 10 Google Fonts that downloads the first time you pick one, are there too.
 
 ### Speed, skipping intros, and what plays next
@@ -80,6 +86,8 @@ App-wide: **Escape** or **Backspace** goes back (or home when there's nothing to
 - **Next Up** counts down at the end of an episode. The same Skipping & Autoplay screen controls autoplay and the still-watching check.
 - **Cinema Mode** plays trailers or pre-rolls before a film, when the server provides them. **Cinema Mode Skip Button**, on the same screen and off by default, shows a Skip button for ten seconds on each pre-roll longer than that.
 - **Episodes**, a button in the player, opens season tabs with every episode of the season you're watching. Picking one plays it and queues the rest of its season.
+- **Playback queue**, next to it when you play a playlist, shows what's coming up.
+- To start something over, hold its poster (hold OK on a remote) and pick **Restart**.
 
 ### Rearranging the player
 
@@ -87,7 +95,9 @@ Playback > Player > **Player Buttons** lets you show, hide and reorder every but
 
 **Hide Controls After**, on the same screen, sets how long the controls stay up after your last press: 1, 3 or 5 seconds, with 5 the default. **Dim Controls in HDR** dims them by up to 70% while HDR plays, since white looks far brighter next to HDR video. **Show Description on Pause** shows the title's description as soon as you pause, up to 8 lines.
 
-On iPhone, iPad and Apple TV, Playback > Player > **Video player** picks **Standard**, the player with Moonfin's own controls, or **Native Apple style**, the system player.
+On iPhone, iPad, Apple TV and Mac, Playback > Player > **Video player** picks **Native Apple style**, the default, or **Standard**, the player with Moonfin's own controls.
+
+**Show Playback Stats**, in the playback information, keeps your network activity and buffer on screen while you watch, on Android and Apple devices. If your connection is weak, **Buffer Ahead** under Playback > Quality & Decoding loads more of the video in advance.
 
 ### The mini player on a computer
 
@@ -100,10 +110,14 @@ In a browser, the **Picture-in-picture** button in the player pops the video out
 Open Live TV from its library tile, or turn on Appearance > Navigation Bar > **Show Live TV Button** to put it in the navigation bar. It has the **Guide**, **Recordings** and **Schedule**.
 
 - The guide opens on the channel you watched last. Pick a program to watch it or record it.
+- If the program on a channel is being recorded, Moonfin asks whether to **Watch from the start** when you tune to it.
+- Closed captions, when a channel has them, are in the player's subtitle menu.
 - **Record Series** asks whether to record **All Episodes**, **Episodes Not Already Recorded** or **New Episodes Only**. **Series Settings** changes that later, from the guide, the player or the Series Recordings tab.
 - While a channel plays, the record button in the player records the program that's airing or its whole series, and turns red while it records.
 - On channels whose stream keeps at least a minute of rewind window, the player gets **Seek back**, **Seek forward** and **Jump to Live**, with a timeline showing how far behind live you are. That works with Media3 on Android and on iPhone, iPad, Mac and Apple TV. A tuner's raw stream keeps no window, so those channels can't rewind.
-- On a TV remote, Rewind and Fast forward page up and down the channel list a screenful at a time.
+- On a TV remote, Rewind and Fast forward page up and down the channel list a screenful at a time. Holding Up or Down does the same.
+- With Moonbase 3.2 on Jellyfin or Emby, **Recordings** switches between **Mine** and **Everyone**. Badges say who else is recording the same thing, **Add to My Recordings** puts someone else's recording in yours, and Moonfin warns you before you cancel one other people want.
+- The record buttons only show if your account is allowed to record.
 - If you've wandered off through the guide, Back first jumps you to that channel and the current time, then moves to the filters, and then leaves.
 - On a TV remote with them, **Guide** opens the guide, **DVR** opens Recordings, and **Channel Up** and **Channel Down** follow the guide's order and filter. For remotes like the NVIDIA Shield's that keep those buttons for themselves, a remapper such as Button Mapper can open `moonfin://live-tv/guide` and `moonfin://live-tv/recordings`. [Deep Links](Deep-Links) lists every link Moonfin answers.
 
@@ -124,7 +138,7 @@ If the picture freezes for a few seconds, or a channel shows nothing for half a 
 ## Casting and playing on another device
 
 1. Open a movie or episode and tap the **Cast** button, or tap it inside the player.
-2. Pick a device. Moonfin lists **Google Cast** devices (Android and desktop), **AirPlay** devices (iPhone, iPad, Mac), **DLNA** receivers, and under **Remote Playback** any other Jellyfin app signed in to your server.
+2. Pick a device. Moonfin lists **Google Cast** devices (Android and desktop), **AirPlay** devices (iPhone, iPad, Mac), **DLNA** receivers, which many smart TVs are, and under **Remote Playback** any other Jellyfin app signed in to your server.
 3. A small player bar controls what's playing on the other screen: play, pause, seek, volume, and Stop.
 
 ### Remote Control
@@ -154,9 +168,9 @@ On an Android phone, **Remote playback notification** under Settings > General, 
 
 A watch party plays the same movie or episode for everyone in it, each on their own device, and keeps you all in step. Jellyfin and Emby servers need Moonbase 3.1.0, and Plex servers need Moonbase for Plex. Without it, Jellyfin servers use SyncPlay instead. Silo has watch parties of its own, see [Watch parties on Silo](#watch-parties-on-silo).
 
-Everything is under Settings > Playback > **Watch Parties**. The **Watch Parties** switch at the top is on by default, unless you'd turned SyncPlay off before. **Open Watch Parties** there opens the Watch Parties screen, and **Watch Parties button** under Settings > Appearance > Navigation Bar puts it in the navigation.
+Everything is under Settings > Playback > **Watch Parties**. The **Watch Parties** switch at the top is on by default, unless you'd turned SyncPlay off before. **Open Watch Parties** there opens the Watch Parties screen, and **Show Watch Parties button** under Settings > Appearance > Navigation Bar puts it in the navigation.
 
-On iPhone, iPad and Apple TV, parties work in both video players, **Standard** and **Native Apple style**.
+On iPhone, iPad, Apple TV and Mac, parties work in both video players, **Standard** and **Native Apple style**.
 
 ### Starting a party
 
@@ -182,6 +196,8 @@ You only see, and can only join, parties for something you're allowed to play.
 ### During the party
 
 - A note at the top names whoever paused, resumed, skipped, joined or left.
+- When the host goes to the next episode, or it starts by itself, everyone goes with them.
+- You start in your own audio language, and can pick another track without changing it for anyone else.
 - The **Watch Party** button in the player controls opens the party. On a computer it's a side panel with **Chat** and **People** tabs, and on a phone the same tabs come up in a sheet. On a TV the sheet has the reactions, the quick replies **Haha**, **No way**, **Pause please**, **Brb** and **Again!**, **Type** for your own message, and then the people.
 - Reactions (Love, Haha, Wow, Sad, Fire and Popcorn) float up over the video for everyone.
 - New messages show over the video for a few seconds. Turn that off with **Show chat over the video** under Settings > Playback > Watch Parties.
@@ -219,7 +235,25 @@ This needs Seerr connected in the Moonbase server plugin by whoever runs your se
 
 On Plex, Moonbase for Plex signs each person in to Seerr with their own Plex account, as long as Seerr uses Plex sign-in. On Silo there's nothing to set up: requests, your watchlist and the admin request queue use Silo's own requests instead of Seerr.
 
-The same Seerr screen in Settings picks the rows on Seerr's Discover page and turns on notifications when a request is approved or arrives. Under those switches, **Server Push** says whether your server can send push notifications, **Device Push** says whether this phone or tablet is registered for them, and **Send Test Notification** sends one to check, which needs Moonbase 3.1.1. Seerr rows for the home screen (Trending, Popular, Upcoming, Recently Added, and any sliders your admin added to Seerr's own Discover page) are under Settings > Appearance > Home Screen > **Seerr Rows**.
+The same Seerr screen in Settings picks the rows on Seerr's Discover page. Alerts about your requests are on the [Notifications](#notifications) page. Seerr rows for the home screen (Trending, Popular, Upcoming, Recently Added, and any sliders your admin added to Seerr's own Discover page) are under Settings > Appearance > Home Screen > **Seerr Rows**.
+
+## Notifications
+
+Settings > Integrations > **Notifications** is where you choose what Moonfin tells you about. It needs Moonbase on your server, and it isn't there on Silo.
+
+| Setting | What it does |
+|---|---|
+| **New Media Added** | New movies and episodes on your server. **New Episodes** picks between **All shows** and **Only shows I watch**, which are the ones you favorited or started, and **Libraries** limits it to the ones you pick |
+| **Recordings** | When a recording you scheduled finishes or fails |
+| **Request Updates** and **Issue Updates** | What happens to your Seerr requests, and replies to issues. People who manage requests also get **New Request Notifications** |
+| **Quiet Hours** | Holds phone notifications between **Starts** and **Ends**, then sends one summary |
+| **Party alerts** | When someone starts a watch party you can join |
+| **Notification History** | Everything you were sent |
+| **Send Test Notification** | Sends one to check that it works. **Server Push** below it says whether your server can send push notifications, and **Device Push** whether this phone or tablet is registered for them |
+
+**New Episodes**, the library choice, **Recordings**, **Quiet Hours** and **Notification History** need Moonbase 3.2. On Plex the whole page does, and Plex has no recording alerts.
+
+Push notifications go to phones and tablets. A computer or TV shows a banner while Moonfin is open.
 
 ## The calendar
 
@@ -235,6 +269,12 @@ Everything else, like which entries show, **Spoiler safe**, **My shows** and the
 ## Searching in plain words (Smart Search)
 
 When your server admin has turned on Smart Search in the Moonbase plugin, you can search with a sentence instead of a title, like "90s movie about a kid pulled into a board game". A **Smart Search** row then leads the results. With a TMDB key and Seerr on the server, a second row adds matching titles you don't have yet, ready to request. It only kicks in for two or more words, so typing a title works the same as before.
+
+## Can't decide? Surprise Me
+
+The **Surprise Me** button in the navigation asks a few quick questions: a movie or a show, which library, what genre, how much time you have, and whether it can be something you've seen. Then it picks for you. **Not this one** tries again, **Also fits** has other titles that match, and **Start over** goes back to the questions. If nothing fits, it drops an answer and tells you which.
+
+**Show Surprise Me Button** under Settings > Appearance > Navigation Bar hides it.
 
 ## Downloads for offline viewing
 
@@ -276,14 +316,17 @@ Everything below is under Settings > **Appearance**.
 
 | You want to change | Go to |
 |---|---|
-| Colors and overall look | **App Theme**. The **Theme Store** has community themes, **Saved Themes** keeps the ones you liked, and **OLED Mode** gives true blacks |
+| Colors and overall look | **App Theme**. The **Theme Store** has community themes, **Saved Themes** keeps the ones you liked, and **OLED Mode** darkens backgrounds, all the way to true black on Vivid |
+| Let a theme lay out the details page and the media bar | **Use the Theme's Layout** under Details Page and Home Screen > Media Bar, shown while your theme has a layout for that screen. **Restore my previous layout** under App Theme puts your own layout back. See [Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes) in the Plugin wiki |
 | How big everything is | **UI Scaling**: Small, Medium, Large, Extra Large, **Grandparents**, or **Great-Grandparents** for the biggest text and buttons |
-| Where the navigation bar sits and what's on it | **Navigation Bar**: Left Sidebar, Top Bar or Bottom Bar (the default on a phone or tablet), plus which buttons show, such as Downloads and admin messages. **Show Libraries Individually** gives each library its own button. On a phone or tablet the Bottom Bar comes as Dock, Split or Strip, and **Bottom Bar Tabs** pins up to three tabs between Home and You. Everything else is in the You menu |
-| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, the **Source** it draws from, new release labels, **Trailer Preview** (off by default), trailer sound, and **Peek Home Rows** to show the top of your first row under it |
-| Which rows are on Home and in what order | Home Screen > **Rows**. **Row Type** picks Classic, Modern or Carousel, which adds a large details panel under each row and is the default on TV. On Classic rows, **Image Type per Row** picks posters or thumbnails per row |
+| Where the navigation bar sits and what's on it | **Navigation Bar**: Left Sidebar, Top Bar or Bottom Bar (the default on a phone or tablet), plus which buttons show, such as Downloads and admin messages. **Top Bar Style** picks Classic, Tabline or Atlas, and **Sidebar Style** picks Classic, Reel or Mosaic. **Show Libraries Individually** gives each library its own button. On a phone or tablet the Bottom Bar comes as Dock, Split or Strip, and **Bottom Bar Tabs** pins up to three tabs between Home and You. Everything else is in the You menu |
+| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, the **Source** it draws from, its **Sort Order**, **Followed Series First** to lead with shows you've started or favorited, new release labels, the overlay color, **Trailer Preview** (off by default), trailer sound, and **Peek Home Rows** to show the top of your first row under it |
+| Which rows are on Home and in what order | Home Screen > **Rows**. **All rows** picks Classic, Modern or Carousel for every row. Carousel adds a large details panel under each row and is the default on TV. Open a row to give it its own type and image, or leave it on **Follow All rows**. **Arrange Rows** turns rows on and off and changes the order |
 | The ratings shown on Home | Home Screen > **Ratings** for the rows, and Media Bar > **Ratings** for the banner. They're separate from the Details Page ratings |
 | What the Apple TV Top Shelf shows | Home Screen > **Top Shelf**: your latest media, or a Moonfin banner |
-| How a movie or show page is laid out | **Details Page** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there, **Metadata Row** what the line of details under the title shows, and **Sections** hides whole parts of the page, such as chapters or extras |
+| How a movie or show page is laid out | **Details Page** > **Details Screen Style** (see below). **Action Buttons** picks which buttons appear there, **Metadata Row** what the line of details under the title shows, and **Sections** hides whole parts of the page, such as chapters or extras. **Show Original Title**, **Show Full Date** and **Toggle Media Description Visibility** are there too |
+| How stars and scores go up | **Details Page** > Ratings > **Rating Intervals**: Whole, Half or Quarter. Not on Plex |
+| The app's icon | **App Icon**: twelve to pick from on iPhone, iPad, Apple TV, Android and Android TV. Android closes Moonfin to change it |
 | The background art | **Home Screen Backdrop** under Home Screen, **Details Screen Backdrop** under Details Page, and **Library Backdrops** under Libraries |
 | How library pages look | Libraries > **Video Library Style** (Classic, Modern or Docked), **Music Library Style** and **Book Library Style** |
 | Which libraries show up at all | Libraries > **Library Visibility** |
@@ -294,6 +337,14 @@ Everything below is under Settings > **Appearance**.
 | Theme music | Details Page > **Theme Music** |
 
 Moonbase users get most of these synced between their devices.
+
+### Your profile picture
+
+Open your avatar's menu. On a phone, hold your picture or tap the camera button on it, and on a computer right-click it or use the camera button. From there you can **Upload a photo** or **Remove picture**. With Moonbase 3.2, **Choose an avatar** has a set of people and animals to pick from, and that works on a TV too. On Plex, profile pictures are changed on plex.tv instead.
+
+### Widgets on iPhone and iPad
+
+Hold an empty spot on your Home Screen, add a widget and search for Moonfin. There's one each for Continue Watching, Next Up, Recently Added and Favorites, and a Continue Watching one for the Lock Screen. They update when Moonfin runs, so open the app now and then to keep them fresh.
 
 ### Detail screen styles
 
@@ -308,8 +359,9 @@ Moonbase users get most of these synced between their devices.
 | Premiere | The title centered over a full-screen backdrop, with the buttons and ratings under it and every other section further down the page |
 | Quick Look | A drawer over the screen you were on, or a sheet on a phone, with Play and the basics. **Open full page** takes you to Modern |
 | Frost | The title in a glass window over its blurred art, with tabs under the buttons for Overview, Episodes, Cast & Crew, Extras, More Like This and Details. This is the default on TV and desktop |
+| Marquee | Lit tabs over the title, a ticket to play, and each part of the page behind its own tab. It covers people, albums, books and playlists too |
 
-Spotlight and Minimalist show playlists in the Modern layout. Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes, videos and collections, and open people, albums and books in Modern.
+Every style but Classic and Marquee shows playlists in the Modern layout, and Nouveau also opens albums, artists, books and audiobooks there. Stage, Premiere, Quick Look and Frost cover movies, shows, seasons, episodes, videos and collections, and open people, albums and books in Modern.
 
 The ratings on the page show as plain text unless you turn on Details Page > Ratings > **Rating Badges**.
 
@@ -325,21 +377,33 @@ A blocked title is hidden everywhere: home rows, the media bar, search, librarie
 
 ### Kids Mode
 
-Kids Mode strips Moonfin back to what a child needs and puts a PIN on the way out.
+Kids Mode turns Moonfin into an app for children and puts a PIN on the way out.
 
 1. Go to Settings > Account > **Kids Mode**.
 2. Pick a PIN. It's separate from your sign-in PIN, and you choose a fresh one every time Kids Mode goes on.
-3. Settings shrinks to a single entry, **Exit Kids Mode**. Pick it and enter the PIN to get the full app back.
+3. Settings shrinks to the way out. Pick **Exit Kids Mode** and enter the PIN to get the full app back.
 
 While it's on:
 
+- Home says hello and has big buttons for **My Shows**, **My Movies** and **My Games**, one card to carry on watching, new movies, and the shows they watch most.
+- My Shows and My Movies show everything as big pictures, most watched first. **Spell it** opens a big A to Z pad, and **Say it** searches by voice. Say it isn't on Linux, Apple TV or Fire TV.
+- A show or movie opens on one big play button, with every episode as a numbered picture. There are no ratings and no buttons to download, delete or request.
+- The player has big buttons, a bar with a star on it, a switch for **Words on screen**, a button for the spoken language when there's more than one, and an Up Next card.
 - The navigation drops Seerr, Live TV, Watch Parties and the libraries button, and nothing in Settings is reachable apart from the way out.
-- Home keeps your library tiles, the latest additions, and Continue Watching and Next Up merged into one row.
-- Search leaves out Seerr results.
-- Every movie or show opens in the Minimalist style, without ratings, the description, technical details, or buttons to download, delete or request. Trailers play inside the app instead of opening a browser or YouTube.
 - After five wrong PINs, each further guess has to wait, up to 15 minutes.
 
+With Moonbase 3.2, the server admin can do two more things for a child's account:
+
+- **Pick what they see.** My Shows, My Movies and My Games then only list what was picked. With nothing picked, they list everything the account can see.
+- **Name the grown-ups.** The child's settings then also have **Ask**, followed by your names, like Ask Mom or Dad. Picking it sends you a message on your own device, and **Approve** turns Kids Mode off on theirs. They can ask once at a time, and an ask nobody answers ends after 15 minutes.
+
+The admin sets both in the Moonbase plugin, see [Kids Mode](https://github.com/Moonfin-Client/Plugin/wiki/Admin-Guide#kids-mode) in the Plugin wiki. Silo doesn't have either, and Plex has the grown-ups and the games but not the show and movie lists.
+
 Kids Mode is off by default, and it stays on the device you turned it on for rather than syncing. It doesn't hide anything by rating on its own, and Continue Watching still shows whatever anyone on the same account started. Block ratings under **Parental Controls** as well, or give each child their own server user, to keep grown-up titles out of reach on a shared TV.
+
+### When time is up
+
+If your Jellyfin admin set an access schedule for an account, Moonfin shows **Time's up** when it runs out, with the account's name and when it can be used again. In the last hour it counts down the minutes.
 
 ## More than one server
 

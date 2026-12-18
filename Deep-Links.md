@@ -11,12 +11,18 @@ A link works whether Moonfin is already open or not. If nobody is signed in yet,
 | `moonfin://home` | Home |
 | `moonfin://item?id=ITEM_ID` | The item's detail page |
 | `moonfin://play?id=ITEM_ID` | The item's detail page, and starts playing it |
+| `moonfin://library?id=LIBRARY_ID` | A library, the same way its entry in the navigation opens it |
+| `moonfin://favorites` | Favorites |
+| `moonfin://search` | Search |
 | `moonfin://search?query=TEXT` | Search, with that text already filled in |
-| `moonfin://live-tv/guide` | The Live TV guide |
+| `moonfin://settings` | Settings |
+| `moonfin://live-tv` or `moonfin://live-tv/guide` | The Live TV guide |
 | `moonfin://live-tv/recordings` | Live TV recordings |
 | `moonfin://party?code=CODE` | A watch party invite. Moonfin makes these itself when you share a party, see [Watching together](User-Guide#watching-together-watch-parties) |
 
-`ITEM_ID` is the server's ID for a movie, episode, series or anything else. In Jellyfin's web client it's the `id=` in the address bar on a detail page. Encode search text the way you'd encode any URL query, for example `moonfin://search?query=star%20wars`.
+`ITEM_ID` is the server's ID for a movie, episode, series or anything else. In Jellyfin's web client it's the `id=` in the address bar on a detail page. `LIBRARY_ID` is the server's ID for a library, which Jellyfin's web client shows in the address bar while the library is open. If the library isn't on the server you're using, the link opens Home. The `library`, `favorites`, `settings`, plain `search` and plain `live-tv` links are new in 3.2.
+
+Encode search text the way you'd encode any URL query, for example `moonfin://search?query=star%20wars`.
 
 Moonfin ignores any other link. It opens as usual if it was closed, and stays on the current screen if it was already open.
 

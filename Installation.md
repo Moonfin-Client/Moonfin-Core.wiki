@@ -111,11 +111,13 @@ Homebrew users: `brew install --cask moonfin` installs, `brew upgrade --cask moo
 
 ### Linux
 
-Pick one format. If you're unsure: **AppImage** works on any distribution, **deb** on Ubuntu, Mint, Pop!_OS and Debian, **rpm** on Fedora and openSUSE.
+The easiest route is [Flathub](https://flathub.org/apps/io.moonfin.moonfin): `flatpak install flathub io.moonfin.moonfin`, and it updates along with your other Flatpak apps.
+
+To use a release file instead, pick one format. If you're unsure: **AppImage** works on any distribution, **deb** on Ubuntu, Mint, Pop!_OS and Debian, **rpm** on Fedora and openSUSE.
 
 | Format | How to install |
 |---|---|
-| **AppImage** | Right-click the file > Properties > Permissions > tick **Allow executing file as program** (or run `chmod +x Moonfin_Linux_v<version>.AppImage`), then double-click it. On Ubuntu 22.04 and newer you also need `sudo apt install libfuse2` once |
+| **AppImage** | Right-click the file > Properties > Permissions > tick **Allow executing file as program** (or run `chmod +x Moonfin_Linux_v<version>.AppImage`), then double-click it. On Ubuntu you also need `sudo apt install libfuse2` once |
 | **deb** | Double-click it in your software center, or `sudo apt install ./Moonfin_Linux_v<version>.deb` |
 | **rpm** | Double-click it, or `sudo dnf install ./Moonfin_Linux_v<version>.rpm` |
 | **Flatpak** | Set up Flathub first if you haven't ([flatpak.org/setup](https://flatpak.org/setup/)), then `flatpak install --user ./Moonfin_Linux_v<version>.flatpak`. Start it from the app menu or with `flatpak run org.moonfin.linux` |
@@ -124,6 +126,8 @@ Pick one format. If you're unsure: **AppImage** works on any distribution, **deb
 
 On a Raspberry Pi 5 or another 64-bit ARM machine, use the `Moonfin_LinuxARM64_...` files.
 
+The release files need glibc 2.38 or newer, so Ubuntu 24.04, Debian 13, Raspberry Pi OS Trixie or later. On Raspberry Pi OS Bookworm or another Debian 12 system, install from Flathub instead. It's a separate install from the release files, so you'll sign in again there, and offline downloads don't carry over.
+
 Moonfin runs on both Wayland and X11 sessions. Before 2.8.0, video on X11 played in software and could stutter, so update first if you see that.
 
 <details>
@@ -131,6 +135,7 @@ Moonfin runs on both Wayland and X11 sessions. Before 2.8.0, video on X11 played
 
 - The AppImage bundles libmpv and updates itself in place through zsync, so an update only downloads what changed.
 - The rpm bundles libmpv and FFmpeg too, so HEVC plays on Fedora.
+- Hardware decoding uses your system's libva, so it loads the VA driver your distro installed. The deb and rpm depend on the system's libva, and the Flatpak uses its runtime's. On a system without libva, the AppImage and tarball fall back to a copy of their own so Moonfin still starts, but hardware decoding needs your distro's libva and VA driver.
 - The Flatpak uses the GNOME 50 runtime (`org.gnome.Platform`), which carries the WebKitGTK the in-app web views need. Flatpak fetches it from Flathub on first install.
 - The generic build also runs on openSUSE.
 - The AUR package `moonfin-bin` repackages the release tarball and is updated automatically on every release.

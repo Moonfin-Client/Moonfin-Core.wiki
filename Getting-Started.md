@@ -57,10 +57,12 @@ Right after the first sign-in Moonfin asks how you want it to look. Every choice
 | Question | What it decides |
 |---|---|
 | Where should navigation go? | Left Sidebar, Top Bar or Bottom Bar. A phone or tablet starts on Bottom Bar |
+| How should the top bar look? | Only asked after picking Top Bar. Classic is the standard bar, Tabline is plain text tabs with a line under the one you're on, and Atlas has tabs that open a panel with shortcuts and artwork |
+| How should the sidebar look? | Only asked after picking Left Sidebar. Classic is the standard sidebar, Reel is a wheel that turns through your destinations, and Mosaic is a panel of tiles with your library artwork |
 | How should the bottom bar look? | Only asked on a phone or tablet after picking Bottom Bar. Dock is a floating pill with labels, Split gives Search its own button and shrinks while you scroll, Strip is a full-width bar along the bottom edge |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
 | How should your rows look? | Classic (compact, more rows on screen), Modern (larger cards with titles underneath) or Carousel (posters with a large details panel underneath). Carousel is the default on TV |
-| How should a movie or show look when you open it? | The detail screen style: Classic (everything centered in one stack), Modern (cinematic, with tabs), Spotlight (hero first, with pop-up cards for cast and extras), Nouveau (full screen, with sections stacked instead of tabs), Minimalist (artwork, one play button and the episodes), Stage (the poster up front with the details beside it), Premiere (the title centered over a full-screen backdrop), Quick Look (a drawer with the basics over the screen you were on) or Frost (the title in a glass window over its blurred art). Frost is the default on TV and desktop, and Modern on phones and tablets |
+| How should a movie or show look when you open it? | The detail screen style: Classic (everything centered in one stack), Modern (cinematic, with tabs), Spotlight (hero first, with pop-up cards for cast and extras), Nouveau (full screen, with sections stacked instead of tabs), Minimalist (artwork, one play button and the episodes), Stage (the poster up front with the details beside it), Premiere (the title centered over a full-screen backdrop), Quick Look (a drawer with the basics over the screen you were on), Frost (the title in a glass window over its blurred art) or Marquee (lit tabs over the title and a ticket to play). Frost is the default on TV and desktop, and Modern on phones and tablets |
 | Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero. Under the themes, an optional **Playback languages** section sets your audio language, whether to prefer the default audio track, your subtitle language and when subtitles show |
 
 If your server doesn't have Moonbase yet, the last step also has **Add Moonbase to your server**, which lists what it adds. A Jellyfin admin can press **Install** and then **Restart Server** right there. Anyone else gets a link to the install steps to send to whoever runs the server.
@@ -86,10 +88,12 @@ You don't have to change any of these. They're the ones people most often want.
 | Want bigger text and buttons | Appearance > **UI Scaling**. It goes from Small up to Extra Large, and **Grandparents** and **Great-Grandparents** are bigger still |
 | Want different rows on the home screen, or a different order | Appearance > Home Screen > **Rows** |
 | Want the skip buttons to jump a different amount | Playback > Player > **Skip Forward Length** and **Skip Back Length** |
-| Have a soundbar or AV receiver (Android TV, Apple TV) | Playback > Audio > **Passthrough**. Auto is right for most setups |
+| Have a soundbar or AV receiver (Android TV) | Playback > Audio > **Passthrough**. Auto is right for most setups. Apple TV works it out on its own |
 | Want bigger or different-looking subtitles | Playback > Subtitles > **Subtitle Customization** |
 | Want two subtitles at once | Playback > Subtitles > **Secondary Subtitles** |
 | Plan to download for offline viewing | **Storage** for quality and location. On Android TV also turn on **Enable Offline Downloads** at the top of that screen |
+| Want subtitles on and off with one press | Playback > Subtitles > **Quick Subtitle Toggle** |
+| Can't decide what to watch | The **Surprise Me** button in the navigation |
 | Share the device with children | Account > **Kids Mode** and **Parental Controls**. See [Parental controls and Kids Mode](User-Guide#parental-controls-and-kids-mode) |
 | Have Seerr on your server | Integrations > **Seerr**, sign in with your Jellyfin account |
 | Use a game controller to move around the menus | Appearance > **Gamepad Navigation** |
@@ -103,7 +107,7 @@ Tap your avatar, then **Add Server**, and repeat Steps 1 and 2. Moonfin merges t
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, poster labels, Smart Search, and the web version of Moonfin. Watch Parties, the Calendar and the Upcoming rows need Moonbase 3.1.0. The JustWatch and TMDB rows, game rows on Home and the full Seerr download status need Moonbase 3.1.1.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds theme sync between devices, sorting by your personal ratings, retro games, messages from your admin, home row sync, the seasonal holiday row, anime filler and recap markers, poster labels, Smart Search, and the web version of Moonfin. Watch Parties, the Calendar and the Upcoming rows need Moonbase 3.1.0. The JustWatch and TMDB rows, game rows on Home and the full Seerr download status need Moonbase 3.1.1. Quiet hours, notification history, the set of profile pictures, My Recordings and asking a grown-up in Kids Mode need Moonbase 3.2.
 - **Seerr** (for requesting new movies and shows) is connected in the Moonbase plugin. In Moonfin you then sign in under Integrations > Seerr and get Request buttons on titles you don't have yet.
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
 - **On a Plex server**, Moonbase for Plex, a companion service that runs next to Plex Media Server, brings Settings Sync, MDBList and TMDB ratings, themes, messages from your admin, Seerr, Smart Search, the Calendar with reminders, Watch Parties, similar titles, IMDb, TMDB and custom list rows, anime markers and retro games. Audiobook bookmarks and notes and personal ratings need Jellyfin or Emby, and the admin panel, SyncPlay and Quick Connect aren't available on Plex. Moonfin finds Moonbase for Plex at the Plex server's address on port 32500, and Settings > Account > Settings Sync > **Moonbase Address** points it somewhere else.

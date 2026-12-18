@@ -25,14 +25,16 @@ On iOS and Apple TV, deleting the app does remove its data. If it comes back, it
 | Kids Mode, blocked ratings and PIN codes | App settings store, kept per user. PINs are saved as a one-way hash, never the digits. With the Moonbase plugin, the server also keeps a salted hash of your sign-in PIN so it works on your other devices | Yes, unless restored from a backup |
 | Offline database: the list of downloads and the series you follow for auto-download | `Moonfin/DB/offline.db` in the documents folder | Yes |
 | Downloads | See [Downloads](Downloads) | Yes |
-| Saved store themes, cached images and messages | `themes/`, `images/` and `messages/` beside the downloads | Yes |
+| Themes you saved from the Theme Store | App settings store, each kept as the full theme file | Yes, unless restored from a backup |
+| The layout a theme replaced, for **Restore my previous layout** | App settings store, kept per user. It never syncs | Yes, unless restored from a backup |
+| Your server's themes, cached images and messages | `themes/`, `images/` and `messages/` beside the downloads | Yes |
 | Subtitle fonts you picked under Subtitle Customization | `subtitle-fonts/` in the app's own support folder. In the web app the browser keeps them | Yes |
 | Logs | Nothing on disk, they're held in memory only | Nothing to remove |
 | Crash reports waiting to be sent | App settings store, three at most | Yes |
 
 Diagnostic logs are never written to a file. They live in a buffer that's thrown away when the app closes, which is why [Collecting Logs](Collecting-Logs) asks you to reproduce a problem before sending a report. The one exception is a crash report: it waits in the settings store until your own server takes it, and it's dropped after 14 days or as soon as you turn off **Send Crash Reports to Server**.
 
-Kids Mode and blocked ratings don't sync through the Moonbase plugin, so they only apply on the device where you set them.
+Kids Mode and blocked ratings don't sync through the Moonbase plugin, so they only apply on the device where you set them. The shows, movies and games a child may see in Kids Mode, and the grown-ups they can ask, are picked by your server admin and come from the server.
 
 ## Exact locations
 
@@ -50,7 +52,7 @@ The app id is `org.moonfin.androidtv` on phones and TVs, which run the same buil
 
 The `/data/data` paths are private app storage and you can't browse to them without root. To clear them, use **Settings > Apps > Moonfin > Storage > Clear storage**, which wipes everything in one go.
 
-Moonfin doesn't declare any backup rules of its own, so Android's default applies and your settings can be included in a device backup. That's what makes a reinstall remember your servers.
+Since 3.1.1 Moonfin opts out of Android backup, so none of this ends up in a device backup. Versions before that could be backed up, which is what made a reinstall remember your servers.
 
 </details>
 
@@ -114,7 +116,7 @@ To remove everything, delete the app, then delete `~/Library/Containers/org.moon
 | Offline database | `~/Documents/Moonfin/DB/offline.db` |
 | Downloads, themes, images | `~/.local/share/org.moonfin.linux/Downloads/` by default, or wherever you pointed it |
 
-The Flatpak runs without access to your home folder, so it keeps all of this, the offline database included, in its own data folder under `~/.var/app/org.moonfin.linux/`. A Flatpak that had a database under `~/Documents/Moonfin` copies it over once, so existing downloads survive.
+The Flatpak runs without access to your home folder, so it keeps all of this, the offline database included, in its own data folder, `~/.var/app/io.moonfin.moonfin/` from Flathub or `~/.var/app/org.moonfin.linux/` from the Releases page. A Flatpak that had a database under `~/Documents/Moonfin` copies it over once, so existing downloads survive.
 
 Older installs may use `~/.local/share/moonfin` instead, and Moonfin keeps using that folder if it already exists. Check both. Removing the package leaves either one in place, so delete it yourself if you want the app to forget everything.
 
@@ -138,4 +140,4 @@ From inside the app:
 
 Neither of these deletes your downloads, and neither clears the stored sign-in tokens. The tokens are keyed per server and are harmless once the server is gone, but if you want them gone too, clear the app's data using the platform steps above.
 
-For a genuinely clean slate, uninstall and then delete the folder listed for your platform. On Android, turning off backup for Moonfin before you reinstall stops your old settings coming back.
+For a genuinely clean slate, uninstall and then delete the folder listed for your platform. On Android, a backup made by a version before 3.1.1 can still bring your old settings back.

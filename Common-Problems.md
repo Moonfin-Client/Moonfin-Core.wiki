@@ -26,23 +26,24 @@ Usual reasons and what to do:
 
 | Reason | Fix |
 |---|---|
-| Slow Wi-Fi to the TV or phone | Use a network cable on the TV, or move the router. A 4K file needs a steady, fast connection |
+| Slow Wi-Fi to the TV or phone | Use a network cable on the TV, or move the router. A 4K file needs a steady, fast connection. **Buffer Ahead** under Playback > Quality & Decoding loads more of the video in advance |
 | A quality limit is set | Check **Max Streaming Bitrate** and **Max Resolution** under Playback > Quality & Decoding and raise them |
 | The audio track is something the device can't play | Pick another audio track in the player, or set up passthrough if you have a receiver (next section) |
 | Image-based subtitles (PGS, VobSub) on some platforms | Choose a text subtitle track (SRT) instead, or download one from the item's page. On Android, a PGS subtitle in a separate `.sup` file plays without a transcode, only PGS inside the video file still needs one |
 | Dolby Vision Profile 7 files on Android TV | Playback > Quality & Decoding > **Dolby Vision Profile 7 Direct Play**. Auto is the right choice for most devices |
-| The file format is unusual (WMV, AVI) | The server remuxes these. Nothing to do on the client |
+| The file format is unusual (WMV, AVI) | The server remuxes these. Nothing to do on the client. Apple devices play AVI files as they are |
 
 To see what actually happened: on desktop press **I** during playback for the stream information. On any platform, turn on logging (Settings > About > Diagnostics & Logging), play the item again, and the report names who declined direct play and why.
 
 ## No sound, or no sound on some movies
 
 - **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Moonfin normally converts those to something the TV understands. If a film is silent, go to Playback > Audio and set **Passthrough** to **Auto** or **Disabled**.
-- **A soundbar or AV receiver over HDMI (Android TV, Apple TV):** set Passthrough to **Auto**. If Auto guesses wrong for your receiver, choose **Manual** and tick only the formats the receiver supports.
+- **A soundbar or AV receiver over HDMI (Android TV, Windows, Linux):** set Passthrough to **Auto**. If Auto guesses wrong for your receiver, choose **Manual** and tick only the formats the receiver supports.
 - **Passthrough is silent, crackles or drops out on Android TV:** in the same Audio settings, set **Passthrough Output** to **App packer (AudioTrack IEC)**. Some devices pack the bitstream badly, and this has Moonfin do it instead. It shows when the Media3 engine is in use.
+- **TrueHD plays without Atmos on Android TV:** set **Passthrough Output** to **App packer for TrueHD only**. It helps when the full app packer stops other formats from playing.
 - **One codec gives the TV or receiver trouble**, such as DTS: tick it under Playback > Audio > **Transcode Audio Codecs**, and the server converts just that audio while the video plays untouched.
-- **Apple TV:** also check the Apple TV's own Settings > Video and Audio > Audio Format.
-- **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's processing, try the TV's game or PC picture mode.
+- **Apple TV:** there are no passthrough settings, since the Apple TV decides what reaches your receiver. Check its own Settings > Video and Audio > Audio Format.
+- **Sound out of sync:** the audio track menu in the player has an **Audio Delay**. If every video is off by the same amount, set it once under Playback > Audio on Android, Windows and Linux. Small offsets are normally the TV's processing, try the TV's game or PC picture mode.
 
 ## Subtitles missing, wrong, or ugly
 
@@ -59,6 +60,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 - **Android TV:** set Playback > Quality & Decoding > **Dolby Vision Profile 7 Direct Play** to Auto. If the colors are still wrong on that one file, set it to Disabled and let the server handle it.
 - **Fire TV 4K or 4K Max, sound but a black screen** on Dolby Vision files that also carry HDR10+: turn on Playback > Quality & Decoding > **Play Dolby Vision with HDR10+ as HDR10+**. It only shows on the devices that need it.
 - **Windows:** HDR reaches the display untouched only when Windows has the display in HDR mode and **Video Renderer**, under Playback > Quality & Decoding, is on one of the Native window options. **In-app** converts HDR to SDR. The **HDR** line in the playback information (**I**) says *converted from* when HDR went out as SDR. See [Playback and Codecs](Playback-and-Codecs#hdr-on-windows).
+- **Linux:** HDR needs a Wayland desktop with HDR turned on. On X11, or when the desktop can't take HDR, it's converted to SDR. See [Playback and Codecs](Playback-and-Codecs#hdr-on-linux).
 - Check the TV's HDMI input is set to its enhanced or deep color mode, and the HDMI cable is rated for 4K HDR.
 - Some boxes only output HDR when the TV's picture mode allows it. Try another picture mode.
 
@@ -118,7 +120,7 @@ To see what actually happened: on desktop press **I** during playback for the st
 
 ## A controller or remote does nothing in the menus
 
-- Turn on Appearance > **Gamepad Navigation** to move around the app with a controller.
+- Turn on Appearance > **Gamepad Navigation** to move around the app with a controller, on Android TV too. It's off by default everywhere but Apple TV.
 - For controllers inside games, see [Retro Games](Retro-Games#controls). The mapping screen has a test panel that shows what the app receives.
 
 ## A retro game won't start
@@ -148,16 +150,35 @@ That data wasn't left behind by accident, and on most platforms an uninstall doe
 
 [Where Your Data Is Stored](Where-Your-Data-Is-Stored) lists the exact path for every platform and how to clear it properly.
 
+## Hardware decoding doesn't work on Linux
+
+**Hardware Decoding** (Settings > Playback > Quality & Decoding) is off by default on Linux. With it on, Moonfin uses your system's libva and the VA driver your distro installed. If playback still uses a lot of CPU:
+
+- **Check libva and the driver.** `vainfo`, from your distro's `libva-utils` package, should name your GPU's driver and list the codecs it decodes. AMD GPUs use Mesa's driver, Intel GPUs use Intel's media driver, and NVIDIA needs `nvidia-vaapi-driver`.
+- **Check the codec.** A codec missing from that list plays in software. Some GPUs and drivers only decode a few, like AV1 and VP9.
+- **Update Moonfin.** Older AppImage, tarball, deb and rpm releases carried their own libva, which couldn't find or load the drivers on Fedora, Arch, openSUSE and other newer distros.
+
+To see what mpv picked, use the check under [Checking that your settings took effect](Custom-mpv-Configuration#checking-that-your-settings-took-effect) and ask for `hwdec-current`. It says `vaapi` when hardware decoding works and `no` when it doesn't.
+
 ## The clock is hours off in the Linux Flatpak
 
 The clock and "Ends at" use your system's local time. On some distros, mostly NixOS, Flatpak can't pass the host timezone into the sandbox, so every Flatpak app falls back to UTC. The AppImage, .deb and other non-Flatpak installs aren't affected.
 
-To check, run `flatpak run --command=date org.moonfin.linux`. If it prints UTC, the sandbox is the cause. Then either:
+The commands below use the Flathub app ID. If you installed the Flatpak from the Releases page, use `org.moonfin.linux` instead.
 
-- **Fix only Moonfin:** `flatpak override --user --env=TZ=Europe/Berlin org.moonfin.linux`, using your own zone.
+To check, run `flatpak run --command=date io.moonfin.moonfin`. If it prints UTC, the sandbox is the cause. Then either:
+
+- **Fix only Moonfin:** `flatpak override --user --env=TZ=Europe/Berlin io.moonfin.moonfin`, using your own zone.
 - **Fix every Flatpak app on NixOS:** add `environment.etc."timezone".text = config.time.timeZone;` to `configuration.nix`, rebuild, then restart the apps.
 
 Tracked upstream in [nixpkgs#238386](https://github.com/NixOS/nixpkgs/issues/238386) and [flatpak#3338](https://github.com/flatpak/flatpak/issues/3338).
+
+## No notifications, or too many
+
+- Choose what you hear about under Settings > Integrations > **Notifications**. It needs Moonbase on your server, and the page isn't there on Silo. **New Episodes**, **Recordings**, **Quiet Hours** and **Notification History** need Moonbase 3.2, and so does the whole page on Plex.
+- **Send Test Notification** on that page checks that your server can reach your phone.
+- During **Quiet Hours** phone alerts are held, and you get one summary when they end.
+- TVs only show a banner while Moonfin is open.
 
 ## Still stuck
 

@@ -45,8 +45,9 @@ saturation=1.05
 
 Moonfin doesn't hand your file to mpv to load. It reads it line by line and sets each option on the player, so a few things work differently from standalone mpv:
 
-- **No quotes around values.** Write `scale=ewa_lanczossharp`, not `scale="ewa_lanczossharp"`. The quotes are passed through as part of the value, and mpv either rejects it or looks for a file with quotes in its name.
-- **Profiles are ignored.** A `[profile]` header is skipped, but the lines under it still apply, all the time. Move anything you want applied out of profile blocks, and delete what you don't.
+- **Quotes are optional.** One pair of quotes around a value is dropped, the same as in mpv, so `scale="ewa_lanczossharp"` and `scale=ewa_lanczossharp` both work.
+- **Comments start with `#`.** A `;` isn't a comment, so it's safe inside a value, like a Windows shader list.
+- **Profiles are skipped.** Lines under a `[profile]` header don't apply, since Moonfin can't switch profiles the way mpv does. A `[default]` header goes back to the top level, so lines after it apply again. Move anything you want applied out of profile blocks.
 - **Later lines win.** If the same option shows up twice, the last one is the one you get.
 - **Changes apply the next time you start playing something**, not to a video that's already playing.
 
@@ -61,7 +62,6 @@ glsl-shaders=/home/you/.config/mpv/shaders/FSRCNNX_x2_8-0-4-1.glsl:/home/you/.co
 - **Use `glsl-shaders=` only.** `glsl-shaders-append=` and `glsl-shader=` are silently skipped, so a conf that adds shaders one per line loads none of them.
 - **Separate multiple shaders** with `:` on Linux and Android, and `;` on Windows.
 - **Use full paths.** `~~/` doesn't point at your mpv config folder in Moonfin, so `~~/shaders/...` won't be found. On Linux, `~/` for your home folder works.
-- **No quotes** around the paths.
 - `glsl-shader-opts=` works too, if a shader takes parameters.
 
 If you installed Moonfin as a **snap**, it can't read hidden folders like `~/.config`, and `~/` points inside the snap's own folder. Copy your shaders to a normal folder such as `~/Documents/mpv-shaders` and use the full `/home/you/...` path.
@@ -77,10 +77,12 @@ mpv only scales the picture to your screen when it draws into its own window, wh
 - Scaling: `scale`, `cscale`, `dscale`, and the `scale-*`, `cscale-*` and `dscale-*` options
 - Rendering: `sigmoid-upscaling`, `deband`, `deband-*`, `interpolation`, `tscale`, `video-sync`, `dither`, `dither-depth`
 - Color and tone: `tone-mapping`, `tone-mapping-param`, `tone-mapping-mode`, `gamut-mapping-mode`, `brightness`, `contrast`, `saturation`, `gamma`, `sharpen`
-- HDR output: `target-trc`, `target-prim`, `target-peak`, `target-contrast`, `target-colorspace-hint`, `target-colorspace-hint-mode`, `hdr-compute-peak`, `target-inverse-tone-mapping`
+- HDR output: `target-trc`, `target-prim`, `target-peak`, `target-contrast`, `target-colorspace-hint`, `target-colorspace-hint-mode`, `hdr-compute-peak`, `inverse-tone-mapping`
 - Audio: `audio-spdif`, `audio-channels`, `audio-normalize-downmix`, `volume-gain`, `volume-max`, `replaygain`, `replaygain-preamp`, `replaygain-clip`, `replaygain-fallback`
 - Effects: `deinterlace`, `keep-open`
 - GLSL shaders: `glsl-shaders` and `glsl-shader-opts` (see [Shaders](#shaders))
+
+Which of these take effect depends on the mpv version Moonfin ships for your platform. `tone-mapping-mode` was removed in mpv 0.37, so it only works where Moonfin ships an older mpv, such as Android. `inverse-tone-mapping` needs mpv 0.35 or newer and its `gpu-next` renderer. An option your mpv doesn't know is skipped without an error.
 
 On Windows and Linux, Moonfin starts mpv with `dither=fruit`, `scale=spline36`, `dscale=mitchell`, `cscale=spline36`, `sigmoid-upscaling=yes`, `tone-mapping=bt.2390` and `hdr-compute-peak=yes`. Your file is applied after these, so anything you set wins.
 
