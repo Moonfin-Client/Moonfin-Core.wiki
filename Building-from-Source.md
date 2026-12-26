@@ -24,16 +24,16 @@ These are the versions the official releases are built with. They come from `.gi
 
 | Tool | Version | Needed for |
 |---|---|---|
-| Flutter | **3.47.2** stable (3.47.0 is the minimum in `pubspec.yaml`) | Everything |
-| Dart | 3.13 (ships inside Flutter, nothing to install) | Everything |
+| Flutter | **3.50.4** stable (3.47.0 is the minimum in `pubspec.yaml`, but anything older than 3.50 rewrites `pubspec.lock`) | Everything |
+| Dart | 3.14 (ships inside Flutter, nothing to install) | Everything |
 | Xcode | **27.2** for iOS and **26.3** for macOS and tvOS (Flutter itself accepts 15 and recommends 16 or newer) | iOS, macOS, tvOS |
 | CocoaPods | 1.16.2 or newer | iOS, macOS, tvOS. Swift packages resolve through Xcode, nothing extra to install |
-| flutter-tvos toolchain | tag **v3.47.2-tvos.1.10.0** | tvOS |
-| JDK | 17 (Temurin). Gradle 8.14 also accepts 18 to 24 | Android |
-| Android Studio | Current stable. Narwhal 3 Feature Drop (2025.1.3) or newer opens the project without an AGP warning | Android (easiest way to get the SDK) |
-| Android Gradle Plugin | 8.13.2, pinned in `android/settings.gradle.kts` | Android |
-| Gradle | 8.14.5, the wrapper downloads it for you | Android |
-| Kotlin | 2.2.20, pinned | Android |
+| flutter-tvos toolchain | tag **v3.50.4-tvos.1.14.0** | tvOS |
+| JDK | 17 (Temurin). Flutter 3.50 does not build with anything older | Android |
+| Android Studio | Current stable, new enough for the Android Gradle Plugin below | Android (easiest way to get the SDK) |
+| Android Gradle Plugin | 9.1.1, pinned in `android/settings.gradle.kts` | Android |
+| Gradle | 9.3.1, the wrapper downloads it for you | Android |
+| Kotlin | 2.4.10, pinned | Android |
 | Android SDK | compileSdk 36, minSdk 24, NDK 28.2.13676358, CMake 3.22.1 | Android |
 | Visual Studio | 2022 with the **Desktop development with C++** workload | Windows |
 | vcpkg with libarchive | Current | Windows |
@@ -44,7 +44,7 @@ These are the versions the official releases are built with. They come from `.gi
 
 Flutter includes Dart, so this is the only SDK you install by hand.
 
-1. Download Flutter **3.47.2 stable** for your OS from the [Flutter SDK archive](https://docs.flutter.dev/install/archive). The latest stable also works, 3.47.2 is the tested one.
+1. Download Flutter **3.50.4 stable** for your OS from the [Flutter SDK archive](https://docs.flutter.dev/install/archive). The latest stable also works, 3.50.4 is the tested one.
 2. Extract it to a path **without spaces**. Good choices: `~/flutter` on Linux and macOS, `C:\flutter` on Windows. Do not put it inside `Program Files`.
 3. Add the `bin` folder to your PATH.
    - Linux and macOS: add `export PATH="$HOME/flutter/bin:$PATH"` to `~/.bashrc` or `~/.zshrc`, then open a new terminal.
@@ -56,11 +56,11 @@ flutter --version
 flutter doctor
 ```
 
-`flutter --version` must say `3.47.x` and `channel stable`. If it shows another channel run `flutter channel stable` and then `flutter upgrade`.
+`flutter --version` must say `3.50.x` and `channel stable`. If it shows another channel run `flutter channel stable` and then `flutter upgrade`.
 
 `flutter doctor` prints one line per platform. Only the platform you want to build needs a green checkmark. Warnings for the others are fine to ignore.
 
-If you already use Flutter through Homebrew, snap or FVM that is fine too, as long as `flutter --version` prints 3.47.x. FVM users can run `fvm use 3.47.2` in the repo.
+If you already use Flutter through Homebrew, snap or FVM that is fine too, as long as `flutter --version` prints 3.50.x. FVM users can run `fvm use 3.50.4` in the repo.
 
 ## Step 2: Get the code
 
@@ -297,7 +297,7 @@ Needs a Mac, Apple silicon recommended. Regular Flutter cannot build for Apple T
 3. The toolchain, at the exact tag the releases use (`FLUTTER_TVOS_REF` at the top of `.github/workflows/build.yml`):
 
 ```bash
-git clone --depth 1 --branch v3.47.2-tvos.1.10.0 https://github.com/fluttertv/flutter-tvos.git ~/flutter-tvos
+git clone --depth 1 --branch v3.50.4-tvos.1.14.0 https://github.com/fluttertv/flutter-tvos.git ~/flutter-tvos
 export PATH="$HOME/flutter-tvos/bin:$PATH"
 flutter-tvos precache
 flutter-tvos doctor
