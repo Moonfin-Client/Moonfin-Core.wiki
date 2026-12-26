@@ -26,7 +26,7 @@ These are the versions the official releases are built with. They come from `.gi
 |---|---|---|
 | Flutter | **3.50.4** stable (3.47.0 is the minimum in `pubspec.yaml`, but anything older than 3.50 rewrites `pubspec.lock`) | Everything |
 | Dart | 3.14 (ships inside Flutter, nothing to install) | Everything |
-| Xcode | **27.2** for iOS and **26.3** for macOS and tvOS (Flutter itself accepts 15 and recommends 16 or newer) | iOS, macOS, tvOS |
+| Xcode | **27.2** for iOS, macOS and tvOS (Flutter itself accepts 15 and recommends 16 or newer) | iOS, macOS, tvOS |
 | CocoaPods | 1.16.2 or newer | iOS, macOS, tvOS. Swift packages resolve through Xcode, nothing extra to install |
 | flutter-tvos toolchain | tag **v3.50.4-tvos.1.14.0** | tvOS |
 | JDK | 17 (Temurin). Flutter 3.50 does not build with anything older | Android |
@@ -35,7 +35,7 @@ These are the versions the official releases are built with. They come from `.gi
 | Gradle | 9.3.1, the wrapper downloads it for you | Android |
 | Kotlin | 2.4.10, pinned | Android |
 | Android SDK | compileSdk 36, minSdk 24, NDK 28.2.13676358, CMake 3.22.1 | Android |
-| Visual Studio | 2022 with the **Desktop development with C++** workload | Windows |
+| Visual Studio | **2026** with the **Desktop development with C++** workload (Flutter 3.50 also accepts 2022) | Windows |
 | vcpkg with libarchive | Current | Windows |
 | Inno Setup | 6 | Windows installer only |
 | Clang, CMake 3.13+, Ninja, pkg-config | Whatever your distro ships | Linux |
@@ -172,7 +172,7 @@ Needs a Mac.
 
 #### What to install
 
-1. Install Xcode from the Mac App Store. iOS releases use 27.2, for the iOS 27 SDK that gives the app an iPhone Duo's full screen, and macOS and tvOS releases use 26.3. Anything from 16 up builds. Open it once and accept the license, then in Terminal:
+1. Install Xcode from the Mac App Store. Releases use 27.2 on iOS, macOS and tvOS. iOS needs it for the iOS 27 SDK that gives the app an iPhone Duo's full screen. Anything from 16 up builds. Open it once and accept the license, then in Terminal:
 
 ```bash
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
@@ -600,8 +600,7 @@ Everything below is passed as `--dart-define=NAME=value`. A local build can leav
 | Job | Runner |
 |---|---|
 | android | ubuntu-26.04, Temurin JDK 17 |
-| ios | xcode-27 with Xcode 27.2 |
-| macos, tvos | macos-26 with Xcode 26.3 |
+| ios, macos, tvos | xcode-27 with Xcode 27.2 |
 | windows, windows-arm64 | windows-latest, windows-11-arm |
 | linux | ubuntu-24.04 (x64), ubuntu-24.04-arm (ARM64) |
 | tests, in `checks.yml` | ubuntu-26.04, runs the analyzer and every test suite |
